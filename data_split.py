@@ -32,6 +32,17 @@ import numpy as np
 from data_loader import Case
 
 
+def dataset_tag(dataset_root: str) -> str:
+    """
+    Short, filesystem-safe tag derived from a dataset root path, e.g.
+    'data/RE1/RE1-TT' -> 're1-tt'. Used so different datasets (RE1-OB,
+    RE1-TT, RE1-SS, ...) get their own split/knowledge-base/report files
+    instead of silently overwriting or reusing each other's.
+    """
+    name = os.path.basename(os.path.normpath(dataset_root))
+    return name.lower().replace(" ", "-")
+
+
 def case_key(case: Case) -> str:
     """Stable unique id for a case, e.g. 'adservice_cpu/1'. Used on disk."""
     return f"{case.service_fault_dir}/{case.case_id}"
@@ -121,9 +132,20 @@ def get_or_create_split(
     """
     Main entry point. Loads the split from `path` if it exists (so it never
     changes), otherwise creates it, saves it, and returns it.
+
+    Safety check: if a saved split exists but matches ZERO of the currently
+    discovered cases (e.g. it was written during an earlier run where the
+    dataset path was wrong and 0 cases were found), it's stale rather than
+    a real split -- regenerate instead of silently returning empty results.
     """
     if os.path.exists(path):
-        return load_split(cases, path)
+        history, test = load_split(cases, path)
+        if cases and not history and not test:
+            print(f"[warn] {path} exists but matched 0 of {len(cases)} discovered "
+                  f"cases -- treating it as stale (likely from an earlier run "
+                  f"against a different/empty dataset path) and regenerating.")
+        else:
+            return history, test
     history, test = make_split(cases, test_frac, seed, stratify_by)
     save_split(history, test, path, seed, test_frac, stratify_by)
     return history, test
@@ -146,17 +168,20 @@ def summarize_split(history: list[Case], test: list[Case]) -> None:
 
 
 if __name__ == "__main__":
+    import os
     import sys
     from data_loader import discover_cases
 
-    root = sys.argv[1] if len(sys.argv) > 1 else "data/RE1-OB"
+    root = sys.argv[1] if len(sys.argv) > 1 else "data/RE1/RE1-OB"
+    print(f"dataset_root = {root!r}  (resolved: {os.path.abspath(root)})")
     cases = discover_cases(root)
     if not cases:
         print(f"No cases under {root}")
         sys.exit(1)
 
-    history, test = get_or_create_split(cases, path="split.json")
+    split_path = f"split_{dataset_tag(root)}.json"
+    history, test = get_or_create_split(cases, path=split_path)
     print(f"Loaded/created split for {len(cases)} cases -> "
           f"{len(history)} history, {len(test)} test\n")
     summarize_split(history, test)
-    print("\nSplit saved to split.json (reused on every future run).")
+    print(f"\nSplit saved to {split_path} (reused on every future run).")

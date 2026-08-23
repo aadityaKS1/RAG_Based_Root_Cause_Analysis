@@ -31,7 +31,7 @@ import csv
 from data_loader import discover_cases, Case
 from anamoly_detection import detect_anomalous_points, form_incidents
 from incident_summary import build_incident_summary
-from data_split import get_or_create_split
+from data_split import get_or_create_split, dataset_tag
 from knowledge_base import build_knowledge_base, _pick_representative
 from vector_retrieval import VectorRetriever
 from vectorless_retrieval import VectorlessRetriever
@@ -69,7 +69,12 @@ def build_query(case: Case, buffer_seconds: int = 60) -> str | None:
     if not incidents:
         return None
     inc = _pick_representative(incidents, None)   # inject_time=None -> no peeking
-    return build_incident_summary(inc, df, buffer_seconds=buffer_seconds)
+    logs_df = case.load_logs()      # None for RE1 cases -- summary just omits the section
+    traces_df = case.load_traces()  # None for RE1 cases
+    return build_incident_summary(
+        inc, df, buffer_seconds=buffer_seconds,
+        logs_df=logs_df, traces_df=traces_df,
+    )
 
 
 # ---------- the harness ----------
@@ -84,10 +89,24 @@ def run_evaluation(
     vector_embed_fn=None,
     vectorless_choose_fn=None,
     llm_fn=None,
-    out_csv: str = "evaluation_results.csv",
+    out_csv: str | None = None,
+    split_path: str | None = None,
 ):
+    # Namespace split/report files by dataset (e.g. RE1-OB vs RE1-TT vs
+    # RE1-SS) so switching datasets never reuses another dataset's split
+    # or silently overwrites its results.
+    tag = dataset_tag(dataset_root)
+    split_path = split_path or f"split_{tag}.json"
+    out_csv = out_csv or f"evaluation_results_{tag}.csv"
+
     cases = discover_cases(dataset_root)
-    history_cases, test_cases = get_or_create_split(cases, path="split.json")
+    if not cases:
+        raise RuntimeError(
+            f"No cases found under dataset_root={dataset_root!r} (resolved from "
+            f"cwd={__import__('os').getcwd()!r}). Check the path -- it should "
+            f"point at a folder containing subfolders like 'frontend_cpu/1/data.csv'."
+        )
+    history_cases, test_cases = get_or_create_split(cases, path=split_path)
     if limit:
         test_cases = test_cases[:limit]
 
@@ -108,7 +127,7 @@ def run_evaluation(
         if query is None:
             continue
         true_service = case.root_cause_service
-        row = {"case": f"{case.service_fault_dir}/{case.case_id}",
+        row = {"dataset": tag, "case": f"{case.service_fault_dir}/{case.case_id}",
                "true_service": true_service, "true_fault": case.fault_type}
 
         for cfg in configs:
@@ -131,6 +150,14 @@ def run_evaluation(
         print(f"  [{n}/{len(test_cases)}] {row['case']:<22} "
               f"vec={'OK' if row['vector_ac1'] else 'x'} "
               f"vl={'OK' if row['vectorless_ac1'] else 'x'}")
+
+    if not rows:
+        raise RuntimeError(
+            f"No test cases produced results for dataset_root={dataset_root!r} "
+            f"(tag={tag!r}, split={split_path!r}). If you switched datasets, "
+            f"delete/rename the old split file rather than reusing it -- "
+            f"case keys from a different dataset won't match here."
+        )
 
     _print_report(rows, configs)
     with open(out_csv, "w", newline="") as fh:
@@ -178,7 +205,66 @@ def _print_report(rows, configs):
     print("=" * 58)
 
 
+def _print_per_dataset_summary(all_rows, configs):
+    """AC@1 per config, broken out by dataset -- the cross-system comparison."""
+    datasets = sorted({r["dataset"] for r in all_rows})
+    print("\n" + "=" * 58)
+    print("AC@1 BY DATASET")
+    print("=" * 58)
+    header = f"{'dataset':<14}" + "".join(f"{cfg:>14}" for cfg in configs)
+    print(header)
+    for ds in datasets:
+        sub = [r for r in all_rows if r["dataset"] == ds]
+        vals = "".join(f"{_mean([r[f'{cfg}_ac1'] for r in sub]):>14.2f}" for cfg in configs)
+        print(f"{ds:<14}{vals}  (n={len(sub)})")
+    print("=" * 58)
+
+
 if __name__ == "__main__":
-    import sys
-    root = sys.argv[1] if len(sys.argv) > 1 else "data/RE1-OB"
-    run_evaluation(root, model=MODEL)
+    import argparse
+    import os
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "dataset_root", nargs="*", default=["data/RE1/RE1-OB"],
+        help="One or more dataset folders, e.g. "
+             "data/RE1/RE1-OB data/RE1/RE1-TT data/RE1/RE1-SS. "
+             "Each gets its own split/report files (by folder name); "
+             "passing more than one also prints a combined cross-dataset "
+             "summary and writes evaluation_results_combined.csv.",
+    )
+    parser.add_argument("--model", default=MODEL, help="Ollama model tag")
+    parser.add_argument("--k", type=int, default=5, help="Retrieval top-k")
+    parser.add_argument("--limit", type=int, default=None,
+                         help="Only evaluate the first N test cases per dataset")
+    args = parser.parse_args()
+
+    all_rows = []
+    configs = ["no_retrieval", "vector", "vectorless"]
+
+    for root in args.dataset_root:
+        resolved = os.path.abspath(root)
+        print(f"\ndataset_root = {root!r}  (resolved: {resolved})")
+        if not os.path.isdir(resolved):
+            print(f"  [skip] '{resolved}' is not a directory.")
+            continue
+        try:
+            rows = run_evaluation(root, model=args.model, k=args.k, limit=args.limit)
+        except Exception as e:
+            print(f"  [error] {root}: {e}")
+            continue
+        all_rows.extend(rows)
+
+    if not all_rows:
+        raise SystemExit(
+            "No datasets produced results. Check the path(s) you passed, e.g.:\n"
+            "  python Evaluate.py \"data/RE1/RE1-TT\" \"data/RE1/RE1-SS\""
+        )
+
+    if len(args.dataset_root) > 1:
+        _print_per_dataset_summary(all_rows, configs)
+        _print_report(all_rows, configs)   # overall pooled across all datasets
+        with open("evaluation_results_combined.csv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(all_rows[0].keys()))
+            w.writeheader(); w.writerows(all_rows)
+        print("\nCombined per-case results saved to evaluation_results_combined.csv")

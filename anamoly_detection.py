@@ -67,11 +67,17 @@ def detect_anomalous_points(
       - "anomaly_columns": list of metric names that triggered
     """
     metric_cols = [c for c in df.columns if c != time_col and c not in exclude_cols]
-    z_scores = pd.DataFrame(index=df.index)
-    z_scores[time_col] = df[time_col]
 
-    for col in metric_cols:
-        z_scores[f"{col}_z"] = rolling_zscore(df[col], window=window)
+    # Build every z-score series first, then assemble the DataFrame in one
+    # shot (pd.concat) instead of inserting columns one at a time -- the
+    # per-column insert pattern fragments the DataFrame's internal block
+    # layout and gets quadratically slower as metric_cols grows (pandas
+    # warns about exactly this: "highly fragmented ... calling frame.insert
+    # many times").
+    z_series = {f"{col}_z": rolling_zscore(df[col], window=window) for col in metric_cols}
+    z_scores = pd.concat(
+        [df[[time_col]], pd.DataFrame(z_series, index=df.index)], axis=1
+    ).copy()  # de-fragment: consolidate into a single contiguous block
 
     z_cols = [f"{c}_z" for c in metric_cols]
     exceed = z_scores[z_cols].abs() > theta

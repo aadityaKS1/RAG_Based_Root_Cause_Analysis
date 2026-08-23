@@ -122,7 +122,8 @@ def discover_cases(dataset_root: str) -> list[Case]:
 
 if __name__ == "__main__":
     import sys
-    root = sys.argv[1] if len(sys.argv) > 1 else "data/RE1-OB"
+    root = sys.argv[1] if len(sys.argv) > 1 else "data/RE1/RE1-OB"
+    print(f"dataset_root = {root!r}  (resolved: {os.path.abspath(root)})")
     cases = discover_cases(root)
     print(f"Found {len(cases)} cases under {root}")
     for c in cases[:5]:

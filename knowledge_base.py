@@ -81,7 +81,12 @@ def build_knowledge_base(
             continue
 
         inc = _pick_representative(incidents, case.inject_time)
-        summary = build_incident_summary(inc, df, buffer_seconds=buffer_seconds)
+        logs_df = case.load_logs()      # None for RE1 cases -- summary just omits the section
+        traces_df = case.load_traces()  # None for RE1 cases
+        summary = build_incident_summary(
+            inc, df, buffer_seconds=buffer_seconds,
+            logs_df=logs_df, traces_df=traces_df,
+        )
         entries.append(KBEntry(
             entry_id=case_key(case),
             summary=summary,
@@ -111,21 +116,25 @@ def load_kb(path: str = "knowledge_base.json") -> list[KBEntry]:
 if __name__ == "__main__":
     import sys
     from data_loader import discover_cases
-    from data_split import get_or_create_split
+    from data_split import get_or_create_split, dataset_tag
 
-    root = sys.argv[1] if len(sys.argv) > 1 else "data/RE1-OB"
+    root = sys.argv[1] if len(sys.argv) > 1 else "data/RE1/RE1-OB"
+    tag = dataset_tag(root)
+    split_path = f"split_{tag}.json"
+    kb_path = f"knowledge_base_{tag}.json"
+
     cases = discover_cases(root)
     if not cases:
         print(f"No cases under {root}")
         sys.exit(1)
 
-    history, test = get_or_create_split(cases, path="split.json")
+    history, test = get_or_create_split(cases, path=split_path)
     print(f"{len(cases)} cases -> {len(history)} history, {len(test)} test")
     print("Building knowledge base from HISTORY only...\n")
 
     entries = build_knowledge_base(history)
-    save_kb(entries, "knowledge_base.json")
-    print(f"\nSaved {len(entries)} entries to knowledge_base.json")
+    save_kb(entries, kb_path)
+    print(f"\nSaved {len(entries)} entries to {kb_path}")
     if entries:
         print("\n--- example entry ---")
         e = entries[0]

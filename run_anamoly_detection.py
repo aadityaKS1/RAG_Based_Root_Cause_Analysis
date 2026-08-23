@@ -17,6 +17,7 @@ import argparse
 import pandas as pd
 
 from data_loader import discover_cases
+from data_split import dataset_tag
 from anamoly_detection import detect_anomalous_points, form_incidents, evaluate_against_ground_truth
 
 
@@ -93,7 +94,7 @@ def main():
     print(f"Median delay when detected: "
           f"{report.loc[report['detected'], 'delay_seconds'].median()}s")
 
-    out_path = "anamoly_detection_report.csv"
+    out_path = f"anamoly_detection_report_{dataset_tag(args.dataset_root)}.csv"
     report.to_csv(out_path, index=False)
     print(f"\nFull per-case report written to {out_path}")
 

@@ -160,6 +160,166 @@
     "t_end": 1685247421
   },
   {
+    "entry_id": "carts_cpu/1",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 677915.0x (baseline 138 to peak 9.33e+07).\nOther anomalies: user-db_container-memory-cache rose 6.9x; orders-db_container-memory-cache rose 5.5x; 192-168-76-116-9100_node-memory-active-bytes rose 4.0x; carts_istio-latency-90 rose 3.8x; 192-168-37-154-9100_node-disk-read-bytes-total rose 0 to 9.84e+03.\nServices involved: 192-168-15-8-9100, user-db, orders-db, 192-168-76-116-9100, carts.",
+    "root_cause_service": "carts",
+    "fault_type": "cpu",
+    "t_start": 1693068339,
+    "t_end": 1693069029
+  },
+  {
+    "entry_id": "carts_cpu/2",
+    "summary": "Primary anomaly: user-db_container-memory-cache rose 6.9x (baseline 9.46e+05 to peak 6.49e+06).\nOther anomalies: carts-db_container-cpu-user-seconds-total rose 3.6x; 192-168-15-8-9100_node-disk-read-bytes-total rose 0 to 1.86e+03; 192-168-15-8-9100_node-disk-reads-completed-total rose 0 to 0.0168; 192-168-33-0-9100_node-disk-read-bytes-total rose 0 to 1.79e+03; 192-168-33-0-9100_node-disk-reads-completed-total rose 0 to 0.0672.\nServices involved: user-db, carts-db, 192-168-15-8-9100, 192-168-33-0-9100, 192-168-76-116-9100.",
+    "root_cause_service": "carts",
+    "fault_type": "cpu",
+    "t_start": 1693090762,
+    "t_end": 1693091452
+  },
+  {
+    "entry_id": "carts_cpu/3",
+    "summary": "Primary anomaly: 192-168-76-116-9100_node-memory-active-bytes rose 690864.0x (baseline 68.8 to peak 4.76e+07).\nOther anomalies: carts_container-memory-failures-total rose 74.4x; carts_container-memory-cache rose 17.0x; carts_container-memory-mapped-file rose 17.0x; queue-master_istio-latency-99 rose 8.1x; 192-168-15-8-9100_node-memory-active-bytes rose 0 to 6.54e+07.\nServices involved: 192-168-76-116-9100, carts, queue-master, 192-168-15-8-9100, 192-168-33-0-9100.",
+    "root_cause_service": "carts",
+    "fault_type": "cpu",
+    "t_start": 1693091531,
+    "t_end": 1693092219
+  },
+  {
+    "entry_id": "carts_cpu/4",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 356751.4x (baseline 138 to peak 4.91e+07).\nOther anomalies: queue-master_istio-latency-99 rose 7.3x; user-db_container-memory-cache rose 7.0x; carts-db_container-memory-cache rose 5.4x; carts-db_container-cpu-user-seconds-total rose 4.2x; carts_istio-latency-90 rose 4.0x.\nServices involved: 192-168-15-8-9100, queue-master, user-db, carts-db, carts.",
+    "root_cause_service": "carts",
+    "fault_type": "cpu",
+    "t_start": 1693092663,
+    "t_end": 1693093353
+  },
+  {
+    "entry_id": "carts_delay/2",
+    "summary": "Primary anomaly: carts_istio-latency-50 rose 189.1x (baseline 0.00806 to peak 1.52).\nOther anomalies: carts_istio-latency-90 rose 110.9x; carts_istio-latency-95 rose 101.5x; orders_istio-latency-50 rose 40.5x; carts_istio-latency-99 rose 38.3x; front-end_istio-latency-90 rose 29.1x.\nServices involved: carts, orders, front-end, carts-db.",
+    "root_cause_service": "carts",
+    "fault_type": "delay",
+    "t_start": 1693094555,
+    "t_end": 1693095245
+  },
+  {
+    "entry_id": "carts_delay/3",
+    "summary": "Primary anomaly: carts_istio-latency-50 rose 129.4x (baseline 0.0118 to peak 1.53).\nOther anomalies: orders_istio-latency-50 rose 42.8x; front-end_istio-latency-90 rose 28.7x; 192-168-33-0-9100_node-disk-read-bytes-total rose 0 to 68.8; 192-168-33-0-9100_node-disk-reads-completed-total rose 0 to 0.0168; 192-168-37-154-9100_node-disk-read-bytes-total rose 0 to 551.\nServices involved: carts, orders, front-end, 192-168-33-0-9100, 192-168-37-154-9100.",
+    "root_cause_service": "carts",
+    "fault_type": "delay",
+    "t_start": 1693095328,
+    "t_end": 1693096018
+  },
+  {
+    "entry_id": "carts_delay/4",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 237871.5x (baseline 138 to peak 3.28e+07).\nOther anomalies: carts_istio-latency-50 rose 187.6x; carts_istio-latency-90 rose 106.1x; carts_istio-latency-95 rose 97.4x; orders_istio-latency-50 rose 40.8x; carts_istio-latency-99 rose 34.8x.\nServices involved: 192-168-15-8-9100, carts, orders, carts-db, front-end.",
+    "root_cause_service": "carts",
+    "fault_type": "delay",
+    "t_start": 1693096455,
+    "t_end": 1693097145
+  },
+  {
+    "entry_id": "carts_delay/5",
+    "summary": "Primary anomaly: carts_istio-latency-50 rose 119.5x (baseline 0.0127 to peak 1.52).\nOther anomalies: orders_istio-latency-50 rose 43.3x; queue-master_container-memory-failures-total rose 31.4x; front-end_istio-latency-90 rose 29.0x; shipping_istio-latency-99 rose 4.0x; 192-168-15-8-9100_node-memory-active-bytes rose 0 to 6.55e+07.\nServices involved: carts, orders, queue-master, front-end, shipping.",
+    "root_cause_service": "carts",
+    "fault_type": "delay",
+    "t_start": 1693097226,
+    "t_end": 1693097916
+  },
+  {
+    "entry_id": "carts_disk/1",
+    "summary": "Primary anomaly: session-db_container-memory-failures-total rose 195.6x (baseline 0.135 to peak 26.4).\nOther anomalies: carts_container-cpu-system-seconds-total rose 88.8x; carts_container-memory-mapped-file rose 68.5x; 10-192-15-195-9100_node-disk-writes-completed-total rose 48.4x; carts_container-memory-cache rose 46.0x; carts_container-cpu-usage-seconds-total rose 16.6x.\nServices involved: session-db, carts, 10-192-15-195-9100, 10-192-15-197-9100, catalogue-db.",
+    "root_cause_service": "carts",
+    "fault_type": "disk",
+    "t_start": 1702360762,
+    "t_end": 1702361451
+  },
+  {
+    "entry_id": "carts_disk/3",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 363.3x (baseline 0.487 to peak 177).\nOther anomalies: carts_container-cpu-system-seconds-total rose 79.2x; carts_container-memory-mapped-file rose 68.5x; 10-192-15-195-9100_node-disk-writes-completed-total rose 49.1x; carts_container-memory-cache rose 46.0x; carts_container-cpu-usage-seconds-total rose 15.9x.\nServices involved: queue-master, carts, 10-192-15-195-9100, 10-192-15-196-9100, 10-192-15-197-9100.",
+    "root_cause_service": "carts",
+    "fault_type": "disk",
+    "t_start": 1702365358,
+    "t_end": 1702366048
+  },
+  {
+    "entry_id": "carts_disk/4",
+    "summary": "Primary anomaly: carts_container-cpu-system-seconds-total rose 75.7x (baseline 0.602 to peak 45.6).\nOther anomalies: carts_container-memory-mapped-file rose 68.5x; carts_container-memory-cache rose 46.0x; carts_container-memory-failures-total rose 16.8x; carts_container-cpu-usage-seconds-total rose 15.9x; 10-192-15-195-9100_node-disk-read-bytes-total rose 0 to 5.3e+03.\nServices involved: carts, 10-192-15-195-9100, 10-192-15-197-9100, catalogue.",
+    "root_cause_service": "carts",
+    "fault_type": "disk",
+    "t_start": 1702366133,
+    "t_end": 1702366823
+  },
+  {
+    "entry_id": "carts_disk/5",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 857.0x (baseline 0.647 to peak 554).\nOther anomalies: carts_container-cpu-system-seconds-total rose 78.4x; carts_container-memory-mapped-file rose 68.5x; carts_container-memory-cache rose 46.0x; queue-master_istio-latency-99 rose 16.5x; orders-db_container-memory-failures-total rose 16.5x.\nServices involved: queue-master, carts, orders-db, shipping, 10-192-15-195-9100.",
+    "root_cause_service": "carts",
+    "fault_type": "disk",
+    "t_start": 1702366908,
+    "t_end": 1702367598
+  },
+  {
+    "entry_id": "carts_loss/1",
+    "summary": "Primary anomaly: carts_istio-latency-90 rose 18.2x (baseline 0.0225 to peak 0.41).\nOther anomalies: queue-master_istio-latency-99 rose 7.0x; front-end_istio-latency-95 rose 4.6x; 192-168-15-8-9100_node-memory-active-bytes rose 0 to 1.11e+08; carts_container-memory-cache rose 0 to 7.97e+06; payment_container-memory-failures-total rose 0 to 2.65.\nServices involved: carts, queue-master, front-end, 192-168-15-8-9100, payment.",
+    "root_cause_service": "carts",
+    "fault_type": "loss",
+    "t_start": 1693071031,
+    "t_end": 1693071721
+  },
+  {
+    "entry_id": "carts_loss/3",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 330.3x (baseline 3.81 to peak 1.26e+03).\nOther anomalies: carts_istio-latency-90 rose 16.5x; orders_istio-latency-90 rose 10.0x; shipping_istio-latency-99 rose 8.8x; queue-master_istio-latency-99 rose 7.3x; queue-master_container-cpu-user-seconds-total rose 6.9x.\nServices involved: queue-master, carts, orders, shipping, front-end.",
+    "root_cause_service": "carts",
+    "fault_type": "loss",
+    "t_start": 1693102920,
+    "t_end": 1693103609
+  },
+  {
+    "entry_id": "carts_loss/4",
+    "summary": "Primary anomaly: carts_istio-latency-95 rose 24.6x (baseline 0.0238 to peak 0.586).\nOther anomalies: carts_istio-latency-90 rose 18.7x; carts_istio-latency-99 rose 14.2x; front-end_istio-latency-99 rose 8.3x; 192-168-15-8-9100_node-memory-active-bytes rose 8.0x; front-end_istio-latency-95 rose 4.4x.\nServices involved: carts, front-end, 192-168-15-8-9100, orders, session-db.",
+    "root_cause_service": "carts",
+    "fault_type": "loss",
+    "t_start": 1693104048,
+    "t_end": 1693104738
+  },
+  {
+    "entry_id": "carts_loss/5",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 188.4x (baseline 4.86 to peak 915).\nOther anomalies: orders_istio-latency-90 rose 9.3x; front-end_istio-latency-95 rose 4.7x; 192-168-15-8-9100_node-disk-read-bytes-total rose 0 to 4.17e+03; 192-168-15-8-9100_node-disk-reads-completed-total rose 0 to 0.169; 192-168-15-8-9100_node-memory-active-bytes rose 0 to 1.66e+07.\nServices involved: queue-master, orders, front-end, 192-168-15-8-9100, 192-168-33-0-9100.",
+    "root_cause_service": "carts",
+    "fault_type": "loss",
+    "t_start": 1693104820,
+    "t_end": 1693105509
+  },
+  {
+    "entry_id": "carts_mem/1",
+    "summary": "Primary anomaly: catalogue_istio-latency-99 rose 73.9x (baseline 0.00499 to peak 0.369).\nOther anomalies: carts_container-memory-failures-total rose 49.0x; 192-168-76-116-9100_node-disk-writes-completed-total rose 44.5x; carts_istio-latency-95 rose 39.3x; carts_istio-latency-90 rose 39.1x; carts_istio-latency-99 rose 38.9x.\nServices involved: catalogue, carts, 192-168-76-116-9100, user, front-end.",
+    "root_cause_service": "carts",
+    "fault_type": "mem",
+    "t_start": 1693070251,
+    "t_end": 1693070941
+  },
+  {
+    "entry_id": "carts_mem/2",
+    "summary": "Primary anomaly: 192-168-76-116-9100_node-disk-writes-completed-total rose 58.3x (baseline 0.588 to peak 34.3).\nOther anomalies: catalogue_istio-latency-99 rose 57.5x; carts_container-memory-failures-total rose 56.1x; carts_istio-latency-95 rose 38.2x; carts_istio-latency-90 rose 37.9x; carts-db_container-memory-failures-total rose 27.6x.\nServices involved: 192-168-76-116-9100, catalogue, carts, carts-db, orders.",
+    "root_cause_service": "carts",
+    "fault_type": "mem",
+    "t_start": 1693098351,
+    "t_end": 1693099041
+  },
+  {
+    "entry_id": "carts_mem/3",
+    "summary": "Primary anomaly: carts_container-memory-failures-total rose 2114.1x (baseline 79.9 to peak 1.69e+05).\nOther anomalies: queue-master_container-memory-failures-total rose 204.4x; carts_container-cpu-system-seconds-total rose 40.9x; catalogue_istio-latency-99 rose 39.7x; user_istio-latency-99 rose 23.7x; carts_istio-latency-50 rose 21.7x.\nServices involved: carts, queue-master, catalogue, user, orders.",
+    "root_cause_service": "carts",
+    "fault_type": "mem",
+    "t_start": 1693099121,
+    "t_end": 1693099811
+  },
+  {
+    "entry_id": "carts_mem/5",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 95190.0x (baseline 344 to peak 3.28e+07).\nOther anomalies: queue-master_container-memory-failures-total rose 58.0x; catalogue_istio-latency-99 rose 51.8x; carts_istio-latency-50 rose 21.5x; queue-master_istio-latency-99 rose 8.2x; orders_istio-latency-50 rose 5.7x.\nServices involved: 192-168-15-8-9100, queue-master, catalogue, carts, orders.",
+    "root_cause_service": "carts",
+    "fault_type": "mem",
+    "t_start": 1693101018,
+    "t_end": 1693101708
+  },
+  {
     "entry_id": "cartservice_cpu/1",
     "summary": "Primary anomaly: cartservice_cpu rose 14.6x (baseline 6.83 to peak 100).\nOther anomalies: checkoutservice_latency rose 3.8x; cartservice_latency rose 3.5x; productcatalogservice_latency fell 0.0x; currencyservice_latency fell 0.0x; recommendationservice_latency fell 0.0x.\nServices involved: cartservice, checkoutservice, productcatalogservice, currencyservice, recommendationservice.",
     "root_cause_service": "cartservice",
@@ -176,14 +336,6 @@
     "t_end": 1685255826
   },
   {
-    "entry_id": "cartservice_cpu/3",
-    "summary": "Primary anomaly: cartservice_cpu rose 18.9x (baseline 5.3 to peak 100).\nOther anomalies: currencyservice_latency fell 0.0x; productcatalogservice_latency fell 0.0x; frontend_latency fell 0.0x; redis_cpu rose 2.4x; adservice_latency fell 0.1x.\nServices involved: cartservice, currencyservice, productcatalogservice, frontend, redis.",
-    "root_cause_service": "cartservice",
-    "fault_type": "cpu",
-    "t_start": 1685260124,
-    "t_end": 1685260312
-  },
-  {
     "entry_id": "cartservice_cpu/4",
     "summary": "Primary anomaly: cartservice_cpu rose 15.5x (baseline 6.44 to peak 100).\nOther anomalies: cartservice_latency rose 2.7x; redis_cpu rose 2.2x; productcatalogservice_latency fell 0.0x; currencyservice_latency fell 0.0x; recommendationservice_latency fell 0.0x.\nServices involved: cartservice, redis, productcatalogservice, currencyservice, recommendationservice.",
     "root_cause_service": "cartservice",
@@ -192,12 +344,20 @@
     "t_end": 1685265403
   },
   {
-    "entry_id": "cartservice_delay/2",
-    "summary": "Primary anomaly: emailservice_cpu fell 0.6x (baseline 0.604 to peak 0.363).\nOther anomalies: adservice_cpu fell 0.6x; redis_cpu fell 0.6x; checkoutservice_workload rose 13.0x; emailservice_workload rose 13.0x; frontend_cpu fell 0.6x.\nServices involved: emailservice, adservice, redis, checkoutservice, frontend.",
+    "entry_id": "cartservice_cpu/5",
+    "summary": "Primary anomaly: cartservice_cpu rose 18.4x (baseline 5.43 to peak 100).\nOther anomalies: cartservice_latency rose 2.6x; shippingservice_latency rose 2.0x; productcatalogservice_latency fell 0.0x; currencyservice_latency fell 0.0x; redis_cpu rose 2.2x.\nServices involved: cartservice, shippingservice, productcatalogservice, currencyservice, redis.",
+    "root_cause_service": "cartservice",
+    "fault_type": "cpu",
+    "t_start": 1685268804,
+    "t_end": 1685269870
+  },
+  {
+    "entry_id": "cartservice_delay/1",
+    "summary": "Primary anomaly: cartservice_latency rose 127.4x (baseline 0.00454 to peak 0.578).\nOther anomalies: checkoutservice_latency rose 23.8x; frontend_latency rose 11.7x; recommendationservice_latency rose 1.9x; currencyservice_cpu fell 0.6x; cartservice_cpu rose 1.4x.\nServices involved: cartservice, checkoutservice, frontend, recommendationservice, currencyservice.",
     "root_cause_service": "cartservice",
     "fault_type": "delay",
-    "t_start": 1692628556,
-    "t_end": 1692629135
+    "t_start": 1692627782,
+    "t_end": 1692628255
   },
   {
     "entry_id": "cartservice_delay/3",
@@ -232,20 +392,20 @@
     "t_end": 1702355948
   },
   {
+    "entry_id": "cartservice_disk/2",
+    "summary": "Primary anomaly: cartservice_latency rose 33.4x (baseline 0.00833 to peak 0.278).\nOther anomalies: recommendationservice_latency rose 3.9x; cartservice_cpu rose 3.1x; checkoutservice_latency rose 3.0x; frontend_latency rose 2.7x; currencyservice_latency rose 2.6x.\nServices involved: cartservice, recommendationservice, checkoutservice, frontend, currencyservice.",
+    "root_cause_service": "cartservice",
+    "fault_type": "disk",
+    "t_start": 1702362005,
+    "t_end": 1702362478
+  },
+  {
     "entry_id": "cartservice_disk/3",
     "summary": "Primary anomaly: cartservice_latency rose 24.8x (baseline 0.00917 to peak 0.228).\nOther anomalies: cartservice_cpu rose 3.6x; frontend-check_mem rose 0 to 2.68e+06; checkoutservice_latency rose 2.7x; frontend_cpu fell 0.1x; main_cpu fell 0.2x.\nServices involved: cartservice, frontend-check, checkoutservice, frontend, main.",
     "root_cause_service": "cartservice",
     "fault_type": "disk",
     "t_start": 1702362622,
     "t_end": 1702363285
-  },
-  {
-    "entry_id": "cartservice_disk/4",
-    "summary": "Primary anomaly: checkoutservice_latency rose 2.9x (baseline 0.0823 to peak 0.239).\nOther anomalies: cartservice_latency rose 26.9x; cartservice_cpu rose 3.4x; emailservice_latency rose 1.6x; adservice_cpu rose 1.6x; main_cpu fell 0.6x.\nServices involved: checkoutservice, cartservice, emailservice, adservice, main.",
-    "root_cause_service": "cartservice",
-    "fault_type": "disk",
-    "t_start": 1702363401,
-    "t_end": 1702364046
   },
   {
     "entry_id": "cartservice_disk/5",
@@ -288,14 +448,6 @@
     "t_end": 1692643394
   },
   {
-    "entry_id": "cartservice_mem/1",
-    "summary": "Primary anomaly: cartservice_cpu rose 13.1x (baseline 7.02 to peak 91.7).\nOther anomalies: cartservice_mem rose 8.9x; cartservice_latency rose 8.4x; checkoutservice_latency rose 3.3x; shippingservice_latency rose 2.3x; adservice_latency rose 2.0x.\nServices involved: cartservice, checkoutservice, shippingservice, adservice, recommendationservice.",
-    "root_cause_service": "cartservice",
-    "fault_type": "mem",
-    "t_start": 1685273015,
-    "t_end": 1685273521
-  },
-  {
     "entry_id": "cartservice_mem/2",
     "summary": "Primary anomaly: cartservice_latency rose 10.4x (baseline 0.215 to peak 2.23).\nOther anomalies: shippingservice_latency rose 2.9x; cartservice_cpu rose 14.7x; checkoutservice_latency rose 3.7x; recommendationservice_latency rose 2.1x; adservice_latency rose 2.0x.\nServices involved: cartservice, shippingservice, checkoutservice, recommendationservice, adservice.",
     "root_cause_service": "cartservice",
@@ -312,12 +464,180 @@
     "t_end": 1685283921
   },
   {
+    "entry_id": "cartservice_mem/4",
+    "summary": "Primary anomaly: cartservice_cpu rose 16.6x (baseline 5.41 to peak 89.7).\nOther anomalies: cartservice_mem rose 8.9x; adservice_cpu rose 3.3x; recommendationservice_latency fell 0.0x; productcatalogservice_latency fell 0.0x; frontend_latency fell 0.1x.\nServices involved: cartservice, adservice, recommendationservice, productcatalogservice, frontend.",
+    "root_cause_service": "cartservice",
+    "fault_type": "mem",
+    "t_start": 1685285300,
+    "t_end": 1685286237
+  },
+  {
     "entry_id": "cartservice_mem/5",
     "summary": "Primary anomaly: cartservice_cpu rose 12.6x (baseline 7.29 to peak 91.6).\nOther anomalies: cartservice_mem rose 8.9x; shippingservice_latency rose 5.4x; checkoutservice_latency rose 3.8x; recommendationservice_latency rose 2.6x; redis_cpu rose 2.2x.\nServices involved: cartservice, shippingservice, checkoutservice, recommendationservice, redis.",
     "root_cause_service": "cartservice",
     "fault_type": "mem",
     "t_start": 1685288969,
     "t_end": 1685292608
+  },
+  {
+    "entry_id": "catalogue_cpu/1",
+    "summary": "Primary anomaly: 192-168-33-0-9100_node-memory-active-bytes rose 452.5x (baseline 7.48e+04 to peak 3.38e+07).\nOther anomalies: catalogue_container-cpu-user-seconds-total rose 120.6x; catalogue_container-cpu-usage-seconds-total rose 60.6x; catalogue_istio-latency-99 rose 17.8x; catalogue_istio-latency-95 rose 10.2x; catalogue_istio-latency-90 rose 9.6x.\nServices involved: 192-168-33-0-9100, catalogue, 192-168-37-154-9100, session-db.",
+    "root_cause_service": "catalogue",
+    "fault_type": "cpu",
+    "t_start": 1693072179,
+    "t_end": 1693072869
+  },
+  {
+    "entry_id": "catalogue_cpu/2",
+    "summary": "Primary anomaly: catalogue_container-memory-failures-total rose 58.8x (baseline 2.64 to peak 155).\nOther anomalies: catalogue_container-cpu-usage-seconds-total rose 57.4x; catalogue_container-cpu-user-seconds-total rose 49.0x; catalogue_istio-latency-95 rose 9.8x; catalogue_istio-latency-99 rose 9.6x; catalogue_istio-latency-90 rose 9.0x.\nServices involved: catalogue, user-db, orders-db, 192-168-76-116-9100, carts-db.",
+    "root_cause_service": "catalogue",
+    "fault_type": "cpu",
+    "t_start": 1693105947,
+    "t_end": 1693106637
+  },
+  {
+    "entry_id": "catalogue_cpu/3",
+    "summary": "Primary anomaly: catalogue_container-cpu-user-seconds-total rose 190.9x (baseline 0.258 to peak 49.4).\nOther anomalies: catalogue_container-memory-failures-total rose 66.8x; catalogue_container-cpu-usage-seconds-total rose 58.8x; catalogue_istio-latency-99 rose 13.8x; catalogue_istio-latency-95 rose 9.7x; catalogue_istio-latency-90 rose 7.5x.\nServices involved: catalogue, 192-168-10-83-9100, 192-168-56-14-9100, 192-168-60-79-9100.",
+    "root_cause_service": "catalogue",
+    "fault_type": "cpu",
+    "t_start": 1693233113,
+    "t_end": 1693233803
+  },
+  {
+    "entry_id": "catalogue_cpu/4",
+    "summary": "Primary anomaly: catalogue_container-cpu-usage-seconds-total rose 60.4x (baseline 0.829 to peak 50).\nOther anomalies: catalogue_container-cpu-user-seconds-total rose 58.3x; catalogue_istio-latency-99 rose 11.0x; catalogue_istio-latency-95 rose 9.9x; orders-db_container-memory-cache rose 7.3x; catalogue_istio-latency-90 rose 7.1x.\nServices involved: catalogue, orders-db, user-db, carts-db, 192-168-60-79-9100.",
+    "root_cause_service": "catalogue",
+    "fault_type": "cpu",
+    "t_start": 1693245453,
+    "t_end": 1693246143
+  },
+  {
+    "entry_id": "catalogue_delay/1",
+    "summary": "Primary anomaly: catalogue_container-memory-failures-total rose 108.2x (baseline 2.82 to peak 305).\nOther anomalies: catalogue_istio-latency-95 rose 86.8x; catalogue_istio-latency-90 rose 73.5x; catalogue_istio-latency-99 rose 73.4x; catalogue_istio-latency-50 rose 59.5x; carts-db_container-memory-failures-total rose 11.0x.\nServices involved: catalogue, carts-db, user-db, front-end, orders-db.",
+    "root_cause_service": "catalogue",
+    "fault_type": "delay",
+    "t_start": 1693185626,
+    "t_end": 1693186316
+  },
+  {
+    "entry_id": "catalogue_delay/2",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 370.1x (baseline 2.34 to peak 867).\nOther anomalies: catalogue_container-memory-failures-total rose 188.0x; catalogue_istio-latency-50 rose 58.9x; carts_container-memory-failures-total rose 41.3x; queue-master_container-cpu-user-seconds-total rose 4.5x; queue-master_container-cpu-usage-seconds-total rose 3.8x.\nServices involved: queue-master, catalogue, carts, 192-168-33-39-9100, 192-168-61-95-9100.",
+    "root_cause_service": "catalogue",
+    "fault_type": "delay",
+    "t_start": 1693186400,
+    "t_end": 1693187089
+  },
+  {
+    "entry_id": "catalogue_delay/3",
+    "summary": "Primary anomaly: catalogue_istio-latency-95 rose 85.5x (baseline 0.00487 to peak 0.416).\nOther anomalies: catalogue_istio-latency-90 rose 71.2x; catalogue_istio-latency-99 rose 63.1x; catalogue_istio-latency-50 rose 59.1x; front-end_istio-latency-99 rose 6.8x; user-db_container-memory-cache rose 5.9x.\nServices involved: catalogue, front-end, user-db, carts-db, 192-168-2-165-9100.",
+    "root_cause_service": "catalogue",
+    "fault_type": "delay",
+    "t_start": 1693187534,
+    "t_end": 1693188224
+  },
+  {
+    "entry_id": "catalogue_delay/5",
+    "summary": "Primary anomaly: catalogue_istio-latency-95 rose 84.8x (baseline 0.00492 to peak 0.417).\nOther anomalies: catalogue_istio-latency-90 rose 70.8x; catalogue_container-memory-failures-total rose 68.2x; catalogue_istio-latency-50 rose 58.6x; catalogue_istio-latency-99 rose 49.3x; catalogue-db_container-memory-failures-total rose 5.7x.\nServices involved: catalogue, catalogue-db, carts-db, user-db, 192-168-2-165-9100.",
+    "root_cause_service": "catalogue",
+    "fault_type": "delay",
+    "t_start": 1693189432,
+    "t_end": 1693190122
+  },
+  {
+    "entry_id": "catalogue_disk/2",
+    "summary": "Primary anomaly: queue-master_container-fs-reads-total rose 1314.5x (baseline 0.0586 to peak 77).\nOther anomalies: queue-master_container-fs-writes-total rose 1314.5x; queue-master_container-fs-reads-bytes-total rose 568.2x; queue-master_container-fs-writes-bytes-total rose 568.2x; catalogue_container-cpu-system-seconds-total rose 146.6x; catalogue_container-memory-cache rose 78.0x.\nServices involved: queue-master, catalogue, 10-192-15-196-9100, carts.",
+    "root_cause_service": "catalogue",
+    "fault_type": "disk",
+    "t_start": 1702367685,
+    "t_end": 1702368373
+  },
+  {
+    "entry_id": "catalogue_disk/3",
+    "summary": "Primary anomaly: queue-master_container-fs-reads-total rose 2056.4x (baseline 0.0354 to peak 72.8).\nOther anomalies: queue-master_container-fs-writes-total rose 2056.4x; queue-master_container-fs-reads-bytes-total rose 514.1x; queue-master_container-fs-writes-bytes-total rose 514.1x; catalogue_container-cpu-system-seconds-total rose 168.7x; catalogue_container-memory-cache rose 78.0x.\nServices involved: queue-master, catalogue, 10-192-15-196-9100, carts.",
+    "root_cause_service": "catalogue",
+    "fault_type": "disk",
+    "t_start": 1702368463,
+    "t_end": 1702369079
+  },
+  {
+    "entry_id": "catalogue_disk/4",
+    "summary": "Primary anomaly: carts_container-memory-failures-total rose 334.6x (baseline 30.7 to peak 1.03e+04).\nOther anomalies: queue-master_container-fs-reads-total rose 152.0x; queue-master_container-fs-writes-total rose 152.0x; catalogue_container-cpu-system-seconds-total rose 143.2x; orders_istio-latency-50 rose 103.8x; user-db_container-memory-failures-total rose 81.5x.\nServices involved: carts, queue-master, catalogue, orders, user-db.",
+    "root_cause_service": "catalogue",
+    "fault_type": "disk",
+    "t_start": 1702372910,
+    "t_end": 1702373600
+  },
+  {
+    "entry_id": "catalogue_disk/5",
+    "summary": "Primary anomaly: queue-master_container-fs-reads-total rose 742.0x (baseline 0.03 to peak 22.3).\nOther anomalies: queue-master_container-fs-writes-total rose 742.0x; catalogue_container-cpu-system-seconds-total rose 222.3x; queue-master_container-fs-reads-bytes-total rose 196.1x; queue-master_container-fs-writes-bytes-total rose 196.1x; catalogue_container-memory-cache rose 108.8x.\nServices involved: queue-master, catalogue, front-end, orders, 10-192-15-195-9100.",
+    "root_cause_service": "catalogue",
+    "fault_type": "disk",
+    "t_start": 1702373695,
+    "t_end": 1702374385
+  },
+  {
+    "entry_id": "catalogue_loss/2",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 257100.9x (baseline 138 to peak 3.54e+07).\nOther anomalies: catalogue_istio-latency-99 rose 967.8x; catalogue_istio-latency-95 rose 195.2x; catalogue_istio-latency-90 rose 57.8x; front-end_istio-latency-99 rose 9.2x; queue-master_istio-latency-99 rose 7.0x.\nServices involved: 192-168-15-8-9100, catalogue, front-end, queue-master, 192-168-27-60-9100.",
+    "root_cause_service": "catalogue",
+    "fault_type": "loss",
+    "t_start": 1693117351,
+    "t_end": 1693118041
+  },
+  {
+    "entry_id": "catalogue_loss/3",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 428.1x (baseline 2.72 to peak 1.16e+03).\nOther anomalies: catalogue_istio-latency-90 rose 54.9x; queue-master_istio-latency-99 rose 8.1x; queue-master_container-cpu-usage-seconds-total rose 5.1x; 192-168-15-8-9100_node-memory-active-bytes rose 0 to 1.06e+08; catalogue-db_container-memory-failures-total rose 0 to 16.6.\nServices involved: queue-master, catalogue, 192-168-15-8-9100, catalogue-db, orders-db.",
+    "root_cause_service": "catalogue",
+    "fault_type": "loss",
+    "t_start": 1693118122,
+    "t_end": 1693118812
+  },
+  {
+    "entry_id": "catalogue_loss/4",
+    "summary": "Primary anomaly: catalogue_istio-latency-99 rose 845.6x (baseline 0.00951 to peak 8.04).\nOther anomalies: catalogue_istio-latency-95 rose 356.4x; catalogue_istio-latency-90 rose 51.3x; front-end_istio-latency-99 rose 8.1x; user-db_container-memory-cache rose 6.7x; carts-db_container-memory-cache rose 5.4x.\nServices involved: catalogue, front-end, user-db, carts-db, session-db.",
+    "root_cause_service": "catalogue",
+    "fault_type": "loss",
+    "t_start": 1693119260,
+    "t_end": 1693119949
+  },
+  {
+    "entry_id": "catalogue_loss/5",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 284.5x (baseline 4.93 to peak 1.4e+03).\nOther anomalies: catalogue_istio-latency-90 rose 49.3x; carts_container-memory-failures-total rose 25.6x; queue-master_istio-latency-99 rose 14.6x; shipping_istio-latency-99 rose 10.6x; catalogue-db_container-memory-failures-total rose 8.7x.\nServices involved: queue-master, catalogue, carts, shipping, catalogue-db.",
+    "root_cause_service": "catalogue",
+    "fault_type": "loss",
+    "t_start": 1693120034,
+    "t_end": 1693120722
+  },
+  {
+    "entry_id": "catalogue_mem/2",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 625936.5x (baseline 138 to peak 8.62e+07).\nOther anomalies: catalogue_container-cpu-system-seconds-total rose 187.4x; catalogue_istio-latency-95 rose 170.0x; catalogue_istio-latency-90 rose 142.9x; catalogue_istio-latency-99 rose 112.3x; catalogue_container-cpu-usage-seconds-total rose 60.6x.\nServices involved: 192-168-15-8-9100, catalogue.",
+    "root_cause_service": "catalogue",
+    "fault_type": "mem",
+    "t_start": 1693113550,
+    "t_end": 1693114240
+  },
+  {
+    "entry_id": "catalogue_mem/3",
+    "summary": "Primary anomaly: 192-168-76-116-9100_node-memory-active-bytes rose 265800.3x (baseline 207 to peak 5.49e+07).\nOther anomalies: queue-master_container-memory-failures-total rose 423.2x; catalogue_istio-latency-50 rose 55.4x; user_istio-latency-99 rose 21.8x; catalogue_container-memory-rss rose 20.0x; carts_container-memory-failures-total rose 19.7x.\nServices involved: 192-168-76-116-9100, queue-master, catalogue, user, carts.",
+    "root_cause_service": "catalogue",
+    "fault_type": "mem",
+    "t_start": 1693114320,
+    "t_end": 1693115010
+  },
+  {
+    "entry_id": "catalogue_mem/4",
+    "summary": "Primary anomaly: catalogue_container-memory-failures-total rose 27513.4x (baseline 2.95 to peak 8.12e+04).\nOther anomalies: catalogue_istio-latency-95 rose 164.9x; catalogue_istio-latency-90 rose 132.5x; catalogue_container-cpu-system-seconds-total rose 123.8x; catalogue_istio-latency-99 rose 113.9x; catalogue_container-cpu-usage-seconds-total rose 59.1x.\nServices involved: catalogue.",
+    "root_cause_service": "catalogue",
+    "fault_type": "mem",
+    "t_start": 1693115444,
+    "t_end": 1693116134
+  },
+  {
+    "entry_id": "catalogue_mem/5",
+    "summary": "Primary anomaly: catalogue_istio-latency-50 rose 56.9x (baseline 0.00307 to peak 0.174).\nOther anomalies: user_istio-latency-99 rose 20.5x; catalogue_container-memory-rss rose 19.8x; catalogue_container-memory-usage-bytes rose 19.3x; catalogue_container-memory-working-set-bytes rose 19.3x; front-end_istio-latency-95 rose 5.1x.\nServices involved: catalogue, user, front-end, 192-168-27-60-9100, 192-168-15-8-9100.",
+    "root_cause_service": "catalogue",
+    "fault_type": "mem",
+    "t_start": 1693116214,
+    "t_end": 1693116904
   },
   {
     "entry_id": "checkoutservice_cpu/1",
@@ -328,12 +648,12 @@
     "t_end": 1685295755
   },
   {
-    "entry_id": "checkoutservice_cpu/2",
-    "summary": "Primary anomaly: checkoutservice_cpu rose 65.6x (baseline 1.52 to peak 99.9).\nOther anomalies: cartservice_latency rose 3.0x; checkoutservice_latency rose 2.0x; paymentservice_load rose 24.0x; emailservice_cpu rose 1.7x; emailservice_latency rose 1.7x.\nServices involved: checkoutservice, cartservice, paymentservice, emailservice, productcatalogservice.",
+    "entry_id": "checkoutservice_cpu/3",
+    "summary": "Primary anomaly: checkoutservice_cpu rose 93.9x (baseline 1.07 to peak 100).\nOther anomalies: currencyservice_latency fell 0.0x; productcatalogservice_latency fell 0.0x; recommendationservice_latency fell 0.0x; adservice_latency fell 0.1x; shippingservice_latency fell 0.1x.\nServices involved: checkoutservice, currencyservice, productcatalogservice, recommendationservice, adservice.",
     "root_cause_service": "checkoutservice",
     "fault_type": "cpu",
-    "t_start": 1685550777,
-    "t_end": 1685552594
+    "t_start": 1685303309,
+    "t_end": 1685304438
   },
   {
     "entry_id": "checkoutservice_cpu/4",
@@ -360,6 +680,14 @@
     "t_end": 1692603306
   },
   {
+    "entry_id": "checkoutservice_delay/2",
+    "summary": "Primary anomaly: cartservice_latency rose 6.7x (baseline 0.00489 to peak 0.0325).\nOther anomalies: frontend_latency rose 3.9x; adservice_workload rose 2.9x; recommendationservice_latency fell 0.6x; frontend_workload rose 2.9x; recommendationservice_cpu fell 0.6x.\nServices involved: cartservice, frontend, adservice, recommendationservice, redis.",
+    "root_cause_service": "checkoutservice",
+    "fault_type": "delay",
+    "t_start": 1692603410,
+    "t_end": 1692604100
+  },
+  {
     "entry_id": "checkoutservice_delay/3",
     "summary": "Primary anomaly: frontend_latency rose 6.8x (baseline 0.0645 to peak 0.436).\nOther anomalies: cartservice_latency rose 2.2x; recommendationservice_latency rose 1.8x; adservice_cpu rose 1.4x; frontend-external_workload rose 3.1x; main_cpu fell 0.6x.\nServices involved: frontend, cartservice, recommendationservice, adservice, frontend-external.",
     "root_cause_service": "checkoutservice",
@@ -374,22 +702,6 @@
     "fault_type": "delay",
     "t_start": 1692604948,
     "t_end": 1692605624
-  },
-  {
-    "entry_id": "checkoutservice_delay/5",
-    "summary": "Primary anomaly: cartservice_latency rose 2.3x (baseline 0.00473 to peak 0.0109).\nOther anomalies: frontend_latency rose 2.5x; adservice_workload rose 2.6x; recommendationservice_workload rose 3.0x; cartservice_cpu rose 1.4x; productcatalogservice_workload rose 2.5x.\nServices involved: cartservice, frontend, adservice, recommendationservice, productcatalogservice.",
-    "root_cause_service": "checkoutservice",
-    "fault_type": "delay",
-    "t_start": 1692605712,
-    "t_end": 1692606142
-  },
-  {
-    "entry_id": "checkoutservice_disk/1",
-    "summary": "Primary anomaly: checkoutservice_cpu rose 22.3x (baseline 1.31 to peak 29.3).\nOther anomalies: checkoutservice_latency rose 2.3x; frontend_latency rose 2.1x; emailservice_latency rose 1.7x; adservice_latency rose 1.7x; currencyservice_latency rose 1.6x.\nServices involved: checkoutservice, frontend, emailservice, adservice, currencyservice.",
-    "root_cause_service": "checkoutservice",
-    "fault_type": "disk",
-    "t_start": 1702356041,
-    "t_end": 1702356720
   },
   {
     "entry_id": "checkoutservice_disk/2",
@@ -408,6 +720,14 @@
     "t_end": 1702366377
   },
   {
+    "entry_id": "checkoutservice_disk/4",
+    "summary": "Primary anomaly: checkoutservice_cpu rose 20.8x (baseline 1.37 to peak 28.5).\nOther anomalies: checkoutservice_latency rose 2.3x; emailservice_latency rose 1.9x; adservice_cpu fell 0.6x; recommendationservice_cpu fell 0.6x; redis_cpu fell 0.7x.\nServices involved: checkoutservice, emailservice, adservice, recommendationservice, redis.",
+    "root_cause_service": "checkoutservice",
+    "fault_type": "disk",
+    "t_start": 1702366780,
+    "t_end": 1702367154
+  },
+  {
     "entry_id": "checkoutservice_disk/5",
     "summary": "Primary anomaly: cartservice_latency rose 2.4x (baseline 0.0088 to peak 0.0215).\nOther anomalies: checkoutservice_cpu rose 18.0x; checkoutservice_latency rose 2.2x; productcatalogservice_latency rose 1.9x; adservice_cpu rose 1.9x; emailservice_latency rose 1.8x.\nServices involved: cartservice, checkoutservice, productcatalogservice, adservice, emailservice.",
     "root_cause_service": "checkoutservice",
@@ -416,12 +736,12 @@
     "t_end": 1702367912
   },
   {
-    "entry_id": "checkoutservice_loss/1",
-    "summary": "Primary anomaly: cartservice_latency rose 41.2x (baseline 0.00453 to peak 0.187).\nOther anomalies: paymentservice_latency rose 27.6x; frontend-external_error rose 0 to 2; recommendationservice_latency rose 1.8x; recommendationservice_cpu fell 0.6x; frontend_cpu fell 0.6x.\nServices involved: cartservice, paymentservice, frontend-external, recommendationservice, frontend.",
+    "entry_id": "checkoutservice_loss/2",
+    "summary": "Primary anomaly: emailservice_latency rose 27.3x (baseline 0.00453 to peak 0.124).\nOther anomalies: frontend-external_error rose 0 to 2; checkoutservice_cpu rose 1.6x; checkoutservice_latency fell 0.5x; shippingservice_cpu fell 0.6x; main_cpu fell 0.6x.\nServices involved: emailservice, frontend-external, checkoutservice, shippingservice, main.",
     "root_cause_service": "checkoutservice",
     "fault_type": "loss",
-    "t_start": 1692634035,
-    "t_end": 1692634707
+    "t_start": 1692634806,
+    "t_end": 1692635494
   },
   {
     "entry_id": "checkoutservice_loss/3",
@@ -448,6 +768,14 @@
     "t_end": 1692637802
   },
   {
+    "entry_id": "checkoutservice_mem/1",
+    "summary": "Primary anomaly: checkoutservice_cpu rose 62.2x (baseline 1.46 to peak 90.8).\nOther anomalies: checkoutservice_mem rose 48.9x; cartservice_latency rose 40.5x; checkoutservice_latency rose 37.6x; currencyservice_latency rose 19.6x; productcatalogservice_latency rose 19.4x.\nServices involved: checkoutservice, cartservice, currencyservice, productcatalogservice, recommendationservice.",
+    "root_cause_service": "checkoutservice",
+    "fault_type": "mem",
+    "t_start": 1685500202,
+    "t_end": 1685503210
+  },
+  {
     "entry_id": "checkoutservice_mem/2",
     "summary": "Primary anomaly: checkoutservice_cpu rose 62.5x (baseline 1.45 to peak 90.6).\nOther anomalies: cartservice_latency rose 54.6x; checkoutservice_mem rose 44.5x; checkoutservice_latency rose 25.3x; productcatalogservice_latency rose 20.3x; adservice_latency rose 14.6x.\nServices involved: checkoutservice, cartservice, productcatalogservice, adservice, recommendationservice.",
     "root_cause_service": "checkoutservice",
@@ -470,22 +798,6 @@
     "fault_type": "mem",
     "t_start": 1685324914,
     "t_end": 1685327994
-  },
-  {
-    "entry_id": "checkoutservice_mem/5",
-    "summary": "Primary anomaly: cartservice_latency rose 78.5x (baseline 0.0048 to peak 0.377).\nOther anomalies: checkoutservice_cpu rose 60.7x; checkoutservice_mem rose 45.2x; checkoutservice_latency rose 30.2x; frontend_latency rose 3.0x; recommendationservice_latency rose 2.4x.\nServices involved: cartservice, checkoutservice, frontend, recommendationservice, shippingservice.",
-    "root_cause_service": "checkoutservice",
-    "fault_type": "mem",
-    "t_start": 1685507959,
-    "t_end": 1685511888
-  },
-  {
-    "entry_id": "currencyservice_cpu/1",
-    "summary": "Primary anomaly: cartservice_latency rose 95.2x (baseline 0.00494 to peak 0.47).\nOther anomalies: productcatalogservice_latency rose 42.6x; recommendationservice_latency rose 25.2x; adservice_latency rose 17.4x; frontend_latency rose 17.0x; currencyservice_latency rose 15.1x.\nServices involved: cartservice, productcatalogservice, recommendationservice, adservice, frontend.",
-    "root_cause_service": "currencyservice",
-    "fault_type": "cpu",
-    "t_start": 1685512064,
-    "t_end": 1685515112
   },
   {
     "entry_id": "currencyservice_cpu/2",
@@ -512,12 +824,12 @@
     "t_end": 1685527673
   },
   {
-    "entry_id": "currencyservice_delay/1",
-    "summary": "Primary anomaly: currencyservice_latency rose 51.2x (baseline 0.00434 to peak 0.222).\nOther anomalies: frontend_latency rose 17.9x; emailservice_cpu fell 0.6x; checkoutservice_cpu fell 0.6x; currencyservice_cpu fell 0.6x; shippingservice_cpu fell 0.7x.\nServices involved: currencyservice, frontend, emailservice, checkoutservice, shippingservice.",
+    "entry_id": "currencyservice_cpu/5",
+    "summary": "Primary anomaly: currencyservice_cpu rose 21.9x (baseline 4.57 to peak 99.9).\nOther anomalies: checkoutservice_latency rose 2.1x; productcatalogservice_latency fell 0.0x; recommendationservice_latency fell 0.0x; currencyservice_latency fell 0.0x; frontend_latency fell 0.0x.\nServices involved: currencyservice, checkoutservice, productcatalogservice, recommendationservice, frontend.",
     "root_cause_service": "currencyservice",
-    "fault_type": "delay",
-    "t_start": 1692575947,
-    "t_end": 1692576608
+    "fault_type": "cpu",
+    "t_start": 1685530182,
+    "t_end": 1685531835
   },
   {
     "entry_id": "currencyservice_delay/2",
@@ -536,6 +848,14 @@
     "t_end": 1692610987
   },
   {
+    "entry_id": "currencyservice_delay/4",
+    "summary": "Primary anomaly: cartservice_latency rose 11.5x (baseline 0.00474 to peak 0.0548).\nOther anomalies: adservice_cpu rose 1.7x; frontend_latency rose 19.1x; cartservice_cpu fell 0.6x; main_cpu fell 0.6x; redis_cpu fell 0.6x.\nServices involved: cartservice, adservice, frontend, main, redis.",
+    "root_cause_service": "currencyservice",
+    "fault_type": "delay",
+    "t_start": 1692611096,
+    "t_end": 1692611777
+  },
+  {
     "entry_id": "currencyservice_delay/5",
     "summary": "Primary anomaly: frontend_latency rose 13.6x (baseline 0.136 to peak 1.86).\nOther anomalies: currencyservice_cpu fell 0.6x; checkoutservice_latency rose 43.2x; redis_cpu fell 0.6x; recommendationservice_cpu fell 0.5x; cartservice_cpu rose 1.6x.\nServices involved: frontend, currencyservice, checkoutservice, redis, recommendationservice.",
     "root_cause_service": "currencyservice",
@@ -544,12 +864,12 @@
     "t_end": 1692579675
   },
   {
-    "entry_id": "currencyservice_disk/2",
-    "summary": "Primary anomaly: currencyservice_latency rose 14.1x (baseline 0.00599 to peak 0.0846).\nOther anomalies: cartservice_latency rose 10.7x; checkoutservice_latency rose 2.9x; frontend_latency rose 2.1x; currencyservice_cpu rose 1.7x; emailservice_latency rose 1.6x.\nServices involved: currencyservice, cartservice, checkoutservice, frontend, emailservice.",
+    "entry_id": "currencyservice_disk/1",
+    "summary": "Primary anomaly: currencyservice_latency rose 17.7x (baseline 0.00496 to peak 0.0879).\nOther anomalies: cartservice_latency rose 14.3x; checkoutservice_latency rose 11.1x; frontend_latency rose 3.3x; recommendationservice_latency rose 2.8x; emailservice_latency rose 1.9x.\nServices involved: currencyservice, cartservice, checkoutservice, frontend, recommendationservice.",
     "root_cause_service": "currencyservice",
     "fault_type": "disk",
-    "t_start": 1702368011,
-    "t_end": 1702368697
+    "t_start": 1702357035,
+    "t_end": 1702357492
   },
   {
     "entry_id": "currencyservice_disk/3",
@@ -576,6 +896,14 @@
     "t_end": 1702374284
   },
   {
+    "entry_id": "currencyservice_loss/1",
+    "summary": "Primary anomaly: cartservice_latency rose 59.7x (baseline 0.00487 to peak 0.291).\nOther anomalies: checkoutservice_latency rose 10.1x; frontend_latency rose 8.3x; recommendationservice_latency rose 6.0x; currencyservice_latency rose 4.0x; cartservice_cpu fell 0.5x.\nServices involved: cartservice, checkoutservice, frontend, recommendationservice, currencyservice.",
+    "root_cause_service": "currencyservice",
+    "fault_type": "loss",
+    "t_start": 1693313896,
+    "t_end": 1693314574
+  },
+  {
     "entry_id": "currencyservice_loss/2",
     "summary": "Primary anomaly: currencyservice_latency rose 4.1x (baseline 0.00432 to peak 0.0176).\nOther anomalies: recommendationservice_latency rose 2.0x; cartservice_latency rose 1.7x; cartservice_cpu rose 1.6x; productcatalogservice_cpu fell 0.5x; shippingservice_cpu fell 0.6x.\nServices involved: currencyservice, recommendationservice, cartservice, productcatalogservice, shippingservice.",
     "root_cause_service": "currencyservice",
@@ -590,14 +918,6 @@
     "fault_type": "loss",
     "t_start": 1692647472,
     "t_end": 1692648022
-  },
-  {
-    "entry_id": "currencyservice_loss/4",
-    "summary": "Primary anomaly: currencyservice_latency rose 5.4x (baseline 0.00431 to peak 0.0233).\nOther anomalies: recommendationservice_latency rose 2.1x; cartservice_latency rose 2.0x; checkoutservice_latency fell 0.5x; currencyservice_cpu fell 0.6x; checkoutservice_cpu fell 0.6x.\nServices involved: currencyservice, recommendationservice, cartservice, checkoutservice, frontend.",
-    "root_cause_service": "currencyservice",
-    "fault_type": "loss",
-    "t_start": 1692648145,
-    "t_end": 1692648815
   },
   {
     "entry_id": "currencyservice_loss/5",
@@ -640,12 +960,340 @@
     "t_end": 1685540739
   },
   {
+    "entry_id": "orders_cpu/1",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 813735.5x (baseline 138 to peak 1.12e+08).\nOther anomalies: orders_container-cpu-user-seconds-total rose 7.4x; orders_container-cpu-usage-seconds-total rose 6.9x; 192-168-33-0-9100_node-disk-read-bytes-total rose 0 to 5.37e+03; 192-168-33-0-9100_node-disk-reads-completed-total rose 0 to 0.118; catalogue_container-memory-failures-total rose 0 to 10.4.\nServices involved: 192-168-15-8-9100, orders, 192-168-33-0-9100, catalogue, session-db.",
+    "root_cause_service": "orders",
+    "fault_type": "cpu",
+    "t_start": 1693075997,
+    "t_end": 1693076687
+  },
+  {
+    "entry_id": "orders_cpu/2",
+    "summary": "Primary anomaly: queue-master_istio-latency-99 rose 8.0x (baseline 0.00499 to peak 0.04).\nOther anomalies: 192-168-27-60-9100_node-memory-active-bytes rose 7.0x; carts-db_container-memory-cache rose 6.0x; orders-db_container-memory-cache rose 6.0x; orders_container-memory-cache rose 0 to 2.16e+06; orders_container-memory-mapped-file rose 0 to 2.16e+06.\nServices involved: queue-master, 192-168-27-60-9100, carts-db, orders-db, orders.",
+    "root_cause_service": "orders",
+    "fault_type": "cpu",
+    "t_start": 1693121161,
+    "t_end": 1693121851
+  },
+  {
+    "entry_id": "orders_cpu/3",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 345.4x (baseline 3.94 to peak 1.36e+03).\nOther anomalies: carts_container-memory-failures-total rose 13.0x; queue-master_istio-latency-99 rose 8.1x; queue-master_container-cpu-user-seconds-total rose 7.1x; queue-master_container-cpu-usage-seconds-total rose 4.8x; 192-168-27-60-9100_node-memory-active-bytes rose 0 to 4.84e+07.\nServices involved: queue-master, carts, 192-168-27-60-9100, catalogue, orders.",
+    "root_cause_service": "orders",
+    "fault_type": "cpu",
+    "t_start": 1693121930,
+    "t_end": 1693122620
+  },
+  {
+    "entry_id": "orders_cpu/5",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 747.4x (baseline 1.55 to peak 1.16e+03).\nOther anomalies: carts_container-memory-failures-total rose 66.9x; shipping_istio-latency-99 rose 11.1x; orders_container-cpu-user-seconds-total rose 9.2x; orders_container-cpu-usage-seconds-total rose 8.0x; queue-master_container-cpu-user-seconds-total rose 5.2x.\nServices involved: queue-master, carts, shipping, orders, 192-168-27-60-9100.",
+    "root_cause_service": "orders",
+    "fault_type": "cpu",
+    "t_start": 1693123823,
+    "t_end": 1693124513
+  },
+  {
+    "entry_id": "orders_delay/1",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 171.3x (baseline 8.49 to peak 1.45e+03).\nOther anomalies: orders_istio-latency-50 rose 109.1x; orders_istio-latency-90 rose 98.4x; orders_istio-latency-95 rose 97.5x; carts_container-memory-failures-total rose 33.1x; orders_istio-latency-99 rose 27.4x.\nServices involved: queue-master, orders, carts, front-end.",
+    "root_cause_service": "orders",
+    "fault_type": "delay",
+    "t_start": 1693076770,
+    "t_end": 1693077459
+  },
+  {
+    "entry_id": "orders_delay/2",
+    "summary": "Primary anomaly: orders_istio-latency-50 rose 99.5x (baseline 0.0176 to peak 1.75).\nOther anomalies: orders_istio-latency-90 rose 49.6x; orders_istio-latency-95 rose 33.2x; orders_istio-latency-99 rose 25.6x; front-end_istio-latency-99 rose 23.4x; front-end_istio-latency-95 rose 18.6x.\nServices involved: orders, front-end, user-db, orders-db, session-db.",
+    "root_cause_service": "orders",
+    "fault_type": "delay",
+    "t_start": 1693124949,
+    "t_end": 1693125639
+  },
+  {
+    "entry_id": "orders_delay/4",
+    "summary": "Primary anomaly: orders_istio-latency-50 rose 97.3x (baseline 0.018 to peak 1.75).\nOther anomalies: orders_istio-latency-90 rose 50.2x; orders_istio-latency-95 rose 32.9x; front-end_istio-latency-99 rose 18.9x; front-end_istio-latency-95 rose 17.6x; orders_istio-latency-99 rose 12.7x.\nServices involved: orders, front-end, user-db, orders-db, carts-db.",
+    "root_cause_service": "orders",
+    "fault_type": "delay",
+    "t_start": 1693126847,
+    "t_end": 1693127537
+  },
+  {
+    "entry_id": "orders_delay/5",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 515090.3x (baseline 68.8 to peak 3.55e+07).\nOther anomalies: orders_istio-latency-50 rose 108.2x; carts_container-memory-failures-total rose 45.3x; front-end_istio-latency-95 rose 18.0x; queue-master_container-cpu-user-seconds-total rose 3.7x; carts-db_container-memory-failures-total rose 0 to 16.7.\nServices involved: 192-168-15-8-9100, orders, carts, front-end, queue-master.",
+    "root_cause_service": "orders",
+    "fault_type": "delay",
+    "t_start": 1693127618,
+    "t_end": 1693128308
+  },
+  {
+    "entry_id": "orders_disk/1",
+    "summary": "Primary anomaly: queue-master_container-fs-reads-total rose 157.0x (baseline 0.528 to peak 82.8).\nOther anomalies: queue-master_container-fs-writes-total rose 157.0x; queue-master_container-fs-reads-bytes-total rose 139.8x; queue-master_container-fs-writes-bytes-total rose 139.8x; orders_container-cpu-system-seconds-total rose 102.5x; carts-db_container-memory-failures-total rose 68.5x.\nServices involved: queue-master, orders, carts-db, shipping.",
+    "root_cause_service": "orders",
+    "fault_type": "disk",
+    "t_start": 1702362311,
+    "t_end": 1702363001
+  },
+  {
+    "entry_id": "orders_disk/2",
+    "summary": "Primary anomaly: orders_container-cpu-system-seconds-total rose 108.8x (baseline 0.441 to peak 48).\nOther anomalies: orders_container-memory-mapped-file rose 68.4x; 10-192-15-196-9100_node-disk-writes-completed-total rose 52.5x; orders_container-memory-cache rose 50.0x; payment_container-memory-failures-total rose 29.7x; rabbitmq_container-memory-failures-total rose 29.3x.\nServices involved: orders, 10-192-15-196-9100, payment, rabbitmq.",
+    "root_cause_service": "orders",
+    "fault_type": "disk",
+    "t_start": 1702374490,
+    "t_end": 1702375180
+  },
+  {
+    "entry_id": "orders_disk/3",
+    "summary": "Primary anomaly: orders_container-cpu-system-seconds-total rose 81.6x (baseline 0.575 to peak 46.9).\nOther anomalies: orders_container-memory-mapped-file rose 68.4x; 10-192-15-196-9100_node-disk-writes-completed-total rose 53.2x; orders_container-memory-cache rose 50.0x; user_container-memory-failures-total rose 49.3x; carts-db_container-memory-failures-total rose 37.5x.\nServices involved: orders, 10-192-15-196-9100, user, carts-db, rabbitmq.",
+    "root_cause_service": "orders",
+    "fault_type": "disk",
+    "t_start": 1702375270,
+    "t_end": 1702375960
+  },
+  {
+    "entry_id": "orders_disk/4",
+    "summary": "Primary anomaly: carts_container-memory-failures-total rose 127.1x (baseline 9.76 to peak 1.24e+03).\nOther anomalies: orders_container-cpu-system-seconds-total rose 90.0x; queue-master_container-memory-failures-total rose 70.2x; orders_container-memory-mapped-file rose 68.4x; 10-192-15-196-9100_node-disk-writes-completed-total rose 52.9x; orders_container-memory-cache rose 50.0x.\nServices involved: carts, orders, queue-master, 10-192-15-196-9100, catalogue.",
+    "root_cause_service": "orders",
+    "fault_type": "disk",
+    "t_start": 1702376051,
+    "t_end": 1702376740
+  },
+  {
+    "entry_id": "orders_loss/2",
+    "summary": "Primary anomaly: payment_istio-latency-95 rose 42.2x (baseline 0.00474 to peak 0.2).\nOther anomalies: shipping_istio-latency-95 rose 40.0x; carts_container-memory-failures-total rose 27.7x; shipping_istio-latency-90 rose 25.5x; payment_istio-latency-90 rose 23.6x; orders_istio-latency-50 rose 14.8x.\nServices involved: payment, shipping, carts, orders, front-end.",
+    "root_cause_service": "orders",
+    "fault_type": "loss",
+    "t_start": 1693235415,
+    "t_end": 1693236105
+  },
+  {
+    "entry_id": "orders_loss/3",
+    "summary": "Primary anomaly: 192-168-22-131-9100_node-disk-reads-completed-total rose 949.5x (baseline 0.0336 to peak 31.9).\nOther anomalies: 192-168-90-135-9100_node-memory-active-bytes rose 690.3x; payment_istio-latency-99 rose 122.9x; shipping_istio-latency-99 rose 76.7x; orders_istio-latency-90 rose 70.2x; 192-168-22-131-9100_node-disk-read-bytes-total rose 56.5x.\nServices involved: 192-168-22-131-9100, 192-168-90-135-9100, payment, shipping, orders.",
+    "root_cause_service": "orders",
+    "fault_type": "loss",
+    "t_start": 1693236542,
+    "t_end": 1693237232
+  },
+  {
+    "entry_id": "orders_loss/4",
+    "summary": "Primary anomaly: payment_istio-latency-99 rose 265.2x (baseline 0.00496 to peak 1.32).\nOther anomalies: orders_istio-latency-99 rose 96.5x; orders_istio-latency-95 rose 64.5x; payment_istio-latency-95 rose 57.8x; orders_istio-latency-90 rose 57.5x; user_istio-latency-99 rose 48.3x.\nServices involved: payment, orders, user, shipping, front-end.",
+    "root_cause_service": "orders",
+    "fault_type": "loss",
+    "t_start": 1693195133,
+    "t_end": 1693195823
+  },
+  {
+    "entry_id": "orders_loss/5",
+    "summary": "Primary anomaly: shipping_istio-latency-99 rose 322.8x (baseline 0.0216 to peak 6.99).\nOther anomalies: queue-master_container-memory-failures-total rose 279.4x; payment_istio-latency-95 rose 49.7x; user_istio-latency-99 rose 49.4x; shipping_istio-latency-95 rose 37.3x; payment_istio-latency-90 rose 34.2x.\nServices involved: shipping, queue-master, payment, user, orders.",
+    "root_cause_service": "orders",
+    "fault_type": "loss",
+    "t_start": 1693195904,
+    "t_end": 1693196594
+  },
+  {
+    "entry_id": "orders_mem/1",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 467093.0x (baseline 138 to peak 6.43e+07).\nOther anomalies: catalogue_istio-latency-99 rose 47.9x; orders_container-memory-failures-total rose 25.6x; orders_istio-latency-95 rose 23.9x; orders_istio-latency-90 rose 21.5x; orders_container-cpu-system-seconds-total rose 18.3x.\nServices involved: 192-168-15-8-9100, catalogue, orders, rabbitmq-exporter, queue-master.",
+    "root_cause_service": "orders",
+    "fault_type": "mem",
+    "t_start": 1693077913,
+    "t_end": 1693078603
+  },
+  {
+    "entry_id": "orders_mem/2",
+    "summary": "Primary anomaly: orders_container-memory-failures-total rose 54.8x (baseline 2.34e+03 to peak 1.28e+05).\nOther anomalies: catalogue_istio-latency-99 rose 46.4x; orders_container-cpu-system-seconds-total rose 21.7x; orders_istio-latency-99 rose 21.0x; orders_istio-latency-90 rose 19.3x; orders_istio-latency-95 rose 14.4x.\nServices involved: orders, catalogue, carts-db, front-end, user.",
+    "root_cause_service": "orders",
+    "fault_type": "mem",
+    "t_start": 1693128741,
+    "t_end": 1693129431
+  },
+  {
+    "entry_id": "orders_mem/3",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 332.0x (baseline 2.34 to peak 776).\nOther anomalies: orders_istio-latency-95 rose 252.4x; orders_istio-latency-90 rose 215.4x; orders_istio-latency-99 rose 114.1x; orders_container-memory-failures-total rose 80.5x; front-end_istio-latency-99 rose 55.1x.\nServices involved: queue-master, orders, front-end, 192-168-33-39-9100, carts.",
+    "root_cause_service": "orders",
+    "fault_type": "mem",
+    "t_start": 1693190204,
+    "t_end": 1693190894
+  },
+  {
+    "entry_id": "orders_mem/4",
+    "summary": "Primary anomaly: orders_istio-latency-90 rose 24.3x (baseline 0.043 to peak 1.04).\nOther anomalies: orders_istio-latency-95 rose 22.9x; orders_container-memory-failures-total rose 22.6x; orders_container-cpu-system-seconds-total rose 21.3x; catalogue_istio-latency-99 rose 20.5x; orders_istio-latency-50 rose 19.3x.\nServices involved: orders, catalogue, front-end, user-db, carts-db.",
+    "root_cause_service": "orders",
+    "fault_type": "mem",
+    "t_start": 1693130634,
+    "t_end": 1693131324
+  },
+  {
+    "entry_id": "payment_cpu/1",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 593194.8x (baseline 138 to peak 8.17e+07).\nOther anomalies: payment_container-cpu-user-seconds-total rose 38.1x; payment_istio-latency-99 rose 35.2x; payment_istio-latency-95 rose 18.1x; payment_container-cpu-usage-seconds-total rose 15.6x; payment_istio-latency-90 rose 14.0x.\nServices involved: 192-168-15-8-9100, payment, carts-db, 192-168-33-0-9100.",
+    "root_cause_service": "payment",
+    "fault_type": "cpu",
+    "t_start": 1693079835,
+    "t_end": 1693080524
+  },
+  {
+    "entry_id": "payment_cpu/2",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 128631.0x (baseline 138 to peak 1.77e+07).\nOther anomalies: payment_istio-latency-99 rose 31.0x; payment_istio-latency-95 rose 17.9x; payment_container-cpu-usage-seconds-total rose 16.1x; payment_container-cpu-user-seconds-total rose 14.4x; payment_istio-latency-90 rose 14.3x.\nServices involved: 192-168-15-8-9100, payment, user-db, orders-db, carts-db.",
+    "root_cause_service": "payment",
+    "fault_type": "cpu",
+    "t_start": 1693136336,
+    "t_end": 1693137025
+  },
+  {
+    "entry_id": "payment_cpu/3",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 210.9x (baseline 4.28 to peak 902).\nOther anomalies: carts_container-memory-failures-total rose 62.0x; payment_container-cpu-usage-seconds-total rose 16.3x; payment_istio-latency-90 rose 15.2x; payment_container-cpu-user-seconds-total rose 8.8x; 192-168-76-116-9100_node-disk-read-bytes-total rose 0 to 1.45e+03.\nServices involved: queue-master, carts, payment, 192-168-76-116-9100, catalogue.",
+    "root_cause_service": "payment",
+    "fault_type": "cpu",
+    "t_start": 1693137105,
+    "t_end": 1693137795
+  },
+  {
+    "entry_id": "payment_cpu/5",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 218.2x (baseline 3.67 to peak 801).\nOther anomalies: payment_container-memory-failures-total rose 99.2x; carts_container-memory-failures-total rose 26.2x; catalogue_container-memory-failures-total rose 0 to 6.27; orders-db_container-memory-failures-total rose 0 to 4.41; payment_container-memory-cache rose 0 to 2.16e+06.\nServices involved: queue-master, payment, carts, catalogue, orders-db.",
+    "root_cause_service": "payment",
+    "fault_type": "cpu",
+    "t_start": 1693138998,
+    "t_end": 1693139688
+  },
+  {
+    "entry_id": "payment_delay/1",
+    "summary": "Primary anomaly: payment_container-memory-failures-total rose 168.5x (baseline 1.35 to peak 227).\nOther anomalies: payment_istio-latency-90 rose 20.2x; payment_istio-latency-95 rose 20.1x; payment_istio-latency-99 rose 20.0x; orders-db_container-memory-cache rose 5.8x; carts-db_container-memory-cache rose 5.4x.\nServices involved: payment, orders-db, carts-db, orders, 192-168-85-112-9100.",
+    "root_cause_service": "payment",
+    "fault_type": "delay",
+    "t_start": 1693197030,
+    "t_end": 1693197720
+  },
+  {
+    "entry_id": "payment_delay/2",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 771859.9x (baseline 207 to peak 1.59e+08).\nOther anomalies: payment_container-memory-failures-total rose 127.4x; payment_istio-latency-90 rose 50.4x; payment_istio-latency-95 rose 50.3x; payment_istio-latency-99 rose 50.3x; orders_istio-latency-50 rose 9.2x.\nServices involved: 192-168-15-8-9100, payment, orders, orders-db, carts-db.",
+    "root_cause_service": "payment",
+    "fault_type": "delay",
+    "t_start": 1693140134,
+    "t_end": 1693140824
+  },
+  {
+    "entry_id": "payment_delay/3",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 184.9x (baseline 4.87 to peak 900).\nOther anomalies: carts_container-memory-failures-total rose 57.6x; orders_istio-latency-50 rose 10.3x; 192-168-15-8-9100_node-memory-active-bytes rose 0 to 1.77e+07; 192-168-33-0-9100_node-memory-active-bytes rose 0 to 3.48e+07; catalogue_container-memory-failures-total rose 0 to 3.47.\nServices involved: queue-master, carts, orders, 192-168-15-8-9100, 192-168-33-0-9100.",
+    "root_cause_service": "payment",
+    "fault_type": "delay",
+    "t_start": 1693140905,
+    "t_end": 1693141595
+  },
+  {
+    "entry_id": "payment_delay/4",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 102902.2x (baseline 344 to peak 3.54e+07).\nOther anomalies: payment_istio-latency-99 rose 50.1x; payment_istio-latency-95 rose 50.0x; payment_istio-latency-90 rose 49.9x; orders_istio-latency-50 rose 9.4x; orders-db_container-memory-cache rose 7.3x.\nServices involved: 192-168-15-8-9100, payment, orders, orders-db, carts-db.",
+    "root_cause_service": "payment",
+    "fault_type": "delay",
+    "t_start": 1693142032,
+    "t_end": 1693142721
+  },
+  {
+    "entry_id": "payment_disk/1",
+    "summary": "Primary anomaly: session-db_container-memory-failures-total rose 355.1x (baseline 0.0715 to peak 25.4).\nOther anomalies: payment_container-cpu-system-seconds-total rose 69.6x; payment_container-memory-cache rose 54.9x; payment_istio-latency-99 rose 24.1x; payment_istio-latency-95 rose 19.2x; payment_istio-latency-90 rose 16.8x.\nServices involved: session-db, payment, 10-192-15-195-9100, carts.",
+    "root_cause_service": "payment",
+    "fault_type": "disk",
+    "t_start": 1702363085,
+    "t_end": 1702363775
+  },
+  {
+    "entry_id": "payment_disk/3",
+    "summary": "Primary anomaly: payment_container-memory-failures-total rose 1203.8x (baseline 0.0832 to peak 100).\nOther anomalies: shipping_container-memory-failures-total rose 972.6x; queue-master_container-memory-failures-total rose 799.4x; 10-192-15-197-9100_node-disk-reads-completed-total rose 549.8x; 10-192-15-197-9100_node-disk-read-bytes-total rose 318.2x; payment_container-memory-cache rose 108.8x.\nServices involved: payment, shipping, queue-master, 10-192-15-197-9100.",
+    "root_cause_service": "payment",
+    "fault_type": "disk",
+    "t_start": 1702378392,
+    "t_end": 1702379082
+  },
+  {
+    "entry_id": "payment_disk/4",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 205.3x (baseline 0.64 to peak 131).\nOther anomalies: payment_container-memory-cache rose 108.8x; payment_container-cpu-system-seconds-total rose 60.9x; payment_istio-latency-99 rose 19.3x; carts-db_container-memory-failures-total rose 17.3x; payment_istio-latency-90 rose 16.8x.\nServices involved: queue-master, payment, carts-db, 10-192-15-196-9100, catalogue.",
+    "root_cause_service": "payment",
+    "fault_type": "disk",
+    "t_start": 1702379172,
+    "t_end": 1702379862
+  },
+  {
+    "entry_id": "payment_disk/5",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 1080.6x (baseline 0.748 to peak 809).\nOther anomalies: payment_container-memory-cache rose 108.8x; payment_container-cpu-system-seconds-total rose 59.4x; carts_container-memory-failures-total rose 25.7x; payment_istio-latency-99 rose 22.7x; payment_istio-latency-95 rose 19.2x.\nServices involved: queue-master, payment, carts, user, 10-192-15-196-9100.",
+    "root_cause_service": "payment",
+    "fault_type": "disk",
+    "t_start": 1702379952,
+    "t_end": 1702380642
+  },
+  {
+    "entry_id": "payment_loss/2",
+    "summary": "Primary anomaly: payment_istio-latency-99 rose 77.9x (baseline 0.00487 to peak 0.38).\nOther anomalies: payment_istio-latency-95 rose 27.5x; orders_istio-latency-95 rose 5.4x; orders_istio-latency-90 rose 4.7x; queue-master_istio-latency-90 rose 3.8x; 192-168-2-165-9100_node-disk-read-bytes-total rose 0 to 689.\nServices involved: payment, orders, queue-master, 192-168-2-165-9100, carts-db.",
+    "root_cause_service": "payment",
+    "fault_type": "loss",
+    "t_start": 1693219034,
+    "t_end": 1693219724
+  },
+  {
+    "entry_id": "payment_loss/3",
+    "summary": "Primary anomaly: payment_istio-latency-99 rose 95.8x (baseline 0.00496 to peak 0.476).\nOther anomalies: payment_istio-latency-95 rose 41.9x; queue-master_istio-latency-99 rose 14.5x; user-db_container-memory-cache rose 6.1x; carts-db_container-memory-cache rose 5.8x; payment_container-memory-failures-total rose 0 to 229.\nServices involved: payment, queue-master, user-db, carts-db, rabbitmq.",
+    "root_cause_service": "payment",
+    "fault_type": "loss",
+    "t_start": 1693230089,
+    "t_end": 1693230779
+  },
+  {
+    "entry_id": "payment_loss/4",
+    "summary": "Primary anomaly: payment_istio-latency-99 rose 60.7x (baseline 0.00489 to peak 0.297).\nOther anomalies: 192-168-61-95-9100_node-disk-written-bytes-total rose 36.9x; 192-168-61-95-9100_node-disk-writes-completed-total rose 32.0x; payment_istio-latency-95 rose 24.1x; carts_container-memory-failures-total rose 10.3x; orders_istio-latency-95 rose 7.9x.\nServices involved: payment, 192-168-61-95-9100, carts, orders, shipping.",
+    "root_cause_service": "payment",
+    "fault_type": "loss",
+    "t_start": 1693216667,
+    "t_end": 1693217357
+  },
+  {
+    "entry_id": "payment_loss/5",
+    "summary": "Primary anomaly: payment_istio-latency-99 rose 48.5x (baseline 0.00486 to peak 0.236).\nOther anomalies: carts_container-memory-failures-total rose 43.6x; payment_istio-latency-95 rose 29.4x; queue-master_container-memory-failures-total rose 26.0x; shipping_container-memory-failures-total rose 16.3x; orders_istio-latency-95 rose 7.9x.\nServices involved: payment, carts, queue-master, shipping, orders.",
+    "root_cause_service": "payment",
+    "fault_type": "loss",
+    "t_start": 1693217441,
+    "t_end": 1693218131
+  },
+  {
+    "entry_id": "payment_mem/1",
+    "summary": "Primary anomaly: payment_istio-latency-95 rose 964.8x (baseline 0.0047 to peak 4.53).\nOther anomalies: payment_istio-latency-90 rose 931.6x; payment_istio-latency-50 rose 498.1x; queue-master_container-memory-failures-total rose 135.4x; payment_container-cpu-system-seconds-total rose 68.4x; orders_istio-latency-50 rose 30.8x.\nServices involved: payment, queue-master, orders.",
+    "root_cause_service": "payment",
+    "fault_type": "mem",
+    "t_start": 1693237311,
+    "t_end": 1693238001
+  },
+  {
+    "entry_id": "payment_mem/3",
+    "summary": "Primary anomaly: payment_istio-latency-50 rose 472.2x (baseline 0.00156 to peak 0.738).\nOther anomalies: queue-master_container-memory-failures-total rose 276.7x; carts_container-memory-failures-total rose 26.3x; orders_istio-latency-50 rose 22.1x; payment_container-memory-rss rose 15.7x; payment_container-memory-usage-bytes rose 15.5x.\nServices involved: payment, queue-master, carts, orders, shipping.",
+    "root_cause_service": "payment",
+    "fault_type": "mem",
+    "t_start": 1693144712,
+    "t_end": 1693145402
+  },
+  {
+    "entry_id": "payment_mem/4",
+    "summary": "Primary anomaly: payment_container-memory-failures-total rose 11501.1x (baseline 1.42 to peak 1.63e+04).\nOther anomalies: payment_istio-latency-99 rose 981.5x; payment_istio-latency-95 rose 911.5x; payment_istio-latency-90 rose 810.3x; payment_istio-latency-50 rose 576.7x; orders_istio-latency-90 rose 75.6x.\nServices involved: payment, orders, front-end.",
+    "root_cause_service": "payment",
+    "fault_type": "mem",
+    "t_start": 1693145836,
+    "t_end": 1693146526
+  },
+  {
+    "entry_id": "payment_mem/5",
+    "summary": "Primary anomaly: payment_istio-latency-50 rose 514.3x (baseline 0.00163 to peak 0.838).\nOther anomalies: queue-master_container-memory-failures-total rose 89.0x; orders_istio-latency-50 rose 39.5x; payment_container-cpu-system-seconds-total rose 24.6x; queue-master_istio-latency-99 rose 16.5x; payment_container-memory-rss rose 15.1x.\nServices involved: payment, queue-master, orders, shipping, front-end.",
+    "root_cause_service": "payment",
+    "fault_type": "mem",
+    "t_start": 1693146608,
+    "t_end": 1693147298
+  },
+  {
     "entry_id": "productcatalogservice_cpu/1",
     "summary": "Primary anomaly: cartservice_latency rose 24.6x (baseline 0.00492 to peak 0.121).\nOther anomalies: productcatalogservice_cpu rose 9.9x; frontend_latency rose 1.7x; productcatalogservice_mem rose 1.6x; shippingservice_cpu fell 0.5x; frontend_cpu fell 0.6x.\nServices involved: cartservice, productcatalogservice, frontend, shippingservice, recommendationservice.",
     "root_cause_service": "productcatalogservice",
     "fault_type": "cpu",
     "t_start": 1685362508,
     "t_end": 1685366659
+  },
+  {
+    "entry_id": "productcatalogservice_cpu/2",
+    "summary": "Primary anomaly: cartservice_latency rose 20.4x (baseline 0.00486 to peak 0.0988).\nOther anomalies: productcatalogservice_cpu rose 9.5x; recommendationservice_latency rose 2.8x; recommendationservice_cpu rose 2.3x; checkoutservice_latency rose 2.0x; frontend_latency rose 1.9x.\nServices involved: cartservice, productcatalogservice, recommendationservice, checkoutservice, frontend.",
+    "root_cause_service": "productcatalogservice",
+    "fault_type": "cpu",
+    "t_start": 1685366846,
+    "t_end": 1685368985
   },
   {
     "entry_id": "productcatalogservice_cpu/3",
@@ -662,14 +1310,6 @@
     "fault_type": "cpu",
     "t_start": 1685544586,
     "t_end": 1685545565
-  },
-  {
-    "entry_id": "productcatalogservice_cpu/5",
-    "summary": "Primary anomaly: productcatalogservice_cpu rose 9.1x (baseline 10.9 to peak 100).\nOther anomalies: cartservice_latency rose 2.8x; currencyservice_cpu rose 2.2x; adservice_latency rose 2.1x; productcatalogservice_latency fell 0.0x; recommendationservice_latency fell 0.0x.\nServices involved: productcatalogservice, cartservice, currencyservice, adservice, recommendationservice.",
-    "root_cause_service": "productcatalogservice",
-    "fault_type": "cpu",
-    "t_start": 1685562803,
-    "t_end": 1685563903
   },
   {
     "entry_id": "productcatalogservice_delay/1",
@@ -704,6 +1344,14 @@
     "t_end": 1692706771
   },
   {
+    "entry_id": "productcatalogservice_disk/1",
+    "summary": "Primary anomaly: cartservice_latency rose 15.7x (baseline 0.0142 to peak 0.224).\nOther anomalies: productcatalogservice_latency rose 8.8x; recommendationservice_latency rose 4.0x; checkoutservice_latency rose 6.7x; productcatalogservice_cpu rose 2.4x; emailservice_latency rose 1.8x.\nServices involved: cartservice, productcatalogservice, recommendationservice, checkoutservice, emailservice.",
+    "root_cause_service": "productcatalogservice",
+    "fault_type": "disk",
+    "t_start": 1702357595,
+    "t_end": 1702358261
+  },
+  {
     "entry_id": "productcatalogservice_disk/2",
     "summary": "Primary anomaly: cartservice_latency rose 28.6x (baseline 0.00987 to peak 0.282).\nOther anomalies: productcatalogservice_latency rose 14.0x; recommendationservice_latency rose 4.5x; productcatalogservice_cpu rose 2.5x; frontend_latency rose 2.9x; checkoutservice_latency rose 7.2x.\nServices involved: cartservice, productcatalogservice, recommendationservice, frontend, checkoutservice.",
     "root_cause_service": "productcatalogservice",
@@ -720,14 +1368,6 @@
     "t_end": 1702375824
   },
   {
-    "entry_id": "productcatalogservice_disk/4",
-    "summary": "Primary anomaly: productcatalogservice_latency rose 12.5x (baseline 0.00478 to peak 0.0596).\nOther anomalies: cartservice_latency rose 3.3x; frontend_latency rose 2.0x; productcatalogservice_cpu rose 2.5x; currencyservice_cpu fell 0.6x; checkoutservice_latency rose 2.4x.\nServices involved: productcatalogservice, cartservice, frontend, currencyservice, checkoutservice.",
-    "root_cause_service": "productcatalogservice",
-    "fault_type": "disk",
-    "t_start": 1702375917,
-    "t_end": 1702376598
-  },
-  {
     "entry_id": "productcatalogservice_disk/5",
     "summary": "Primary anomaly: cartservice_latency rose 15.9x (baseline 0.0137 to peak 0.217).\nOther anomalies: productcatalogservice_latency rose 12.7x; productcatalogservice_cpu rose 2.6x; frontend_latency rose 2.5x; redis_cpu fell 0.6x; currencyservice_cpu fell 0.6x.\nServices involved: cartservice, productcatalogservice, frontend, redis, currencyservice.",
     "root_cause_service": "productcatalogservice",
@@ -736,12 +1376,12 @@
     "t_end": 1702377360
   },
   {
-    "entry_id": "productcatalogservice_loss/2",
-    "summary": "Primary anomaly: recommendationservice_latency rose 18.3x (baseline 0.00756 to peak 0.139).\nOther anomalies: checkoutservice_latency rose 6.5x; frontend-external_error rose 0 to 2; frontend_latency rose 7.4x; productcatalogservice_latency rose 1.9x; adservice_workload rose 3.3x.\nServices involved: recommendationservice, checkoutservice, frontend-external, frontend, productcatalogservice.",
+    "entry_id": "productcatalogservice_loss/1",
+    "summary": "Primary anomaly: cartservice_latency rose 47.7x (baseline 0.00466 to peak 0.222).\nOther anomalies: adservice_workload rose 5.3x; frontend_cpu fell 0.6x; cartservice_cpu rose 1.4x; frontend_workload rose 4.4x; recommendationservice_workload rose 3.8x.\nServices involved: cartservice, adservice, frontend, recommendationservice, frontend-external.",
     "root_cause_service": "productcatalogservice",
     "fault_type": "loss",
-    "t_start": 1692665990,
-    "t_end": 1692666664
+    "t_start": 1692665231,
+    "t_end": 1692665882
   },
   {
     "entry_id": "productcatalogservice_loss/3",
@@ -784,19 +1424,979 @@
     "t_end": 1685388610
   },
   {
-    "entry_id": "productcatalogservice_mem/3",
-    "summary": "Primary anomaly: productcatalogservice_latency rose 141.4x (baseline 0.00491 to peak 0.695).\nOther anomalies: recommendationservice_latency rose 68.3x; productcatalogservice_mem rose 53.6x; cartservice_latency rose 49.6x; checkoutservice_latency rose 30.5x; productcatalogservice_cpu rose 8.6x.\nServices involved: productcatalogservice, recommendationservice, cartservice, checkoutservice, frontend-external.",
-    "root_cause_service": "productcatalogservice",
-    "fault_type": "mem",
-    "t_start": 1685389758,
-    "t_end": 1685393581
-  },
-  {
     "entry_id": "productcatalogservice_mem/4",
     "summary": "Primary anomaly: productcatalogservice_latency rose 116.1x (baseline 0.00477 to peak 0.553).\nOther anomalies: recommendationservice_latency rose 72.5x; productcatalogservice_mem rose 54.5x; cartservice_latency rose 53.2x; checkoutservice_latency rose 24.1x; frontend_latency rose 9.4x.\nServices involved: productcatalogservice, recommendationservice, cartservice, checkoutservice, frontend.",
     "root_cause_service": "productcatalogservice",
     "fault_type": "mem",
     "t_start": 1685394084,
     "t_end": 1685398252
+  },
+  {
+    "entry_id": "productcatalogservice_mem/5",
+    "summary": "Primary anomaly: productcatalogservice_mem rose 53.9x (baseline 9.73e+06 to peak 5.24e+08).\nOther anomalies: recommendationservice_latency rose 8.5x; productcatalogservice_latency rose 8.0x; productcatalogservice_cpu rose 7.6x; frontend_error rose 0 to 6; cartservice_latency rose 11.9x.\nServices involved: productcatalogservice, recommendationservice, frontend, cartservice, adservice.",
+    "root_cause_service": "productcatalogservice",
+    "fault_type": "mem",
+    "t_start": 1685400270,
+    "t_end": 1685401700
+  },
+  {
+    "entry_id": "ts-auth-service_cpu/1",
+    "summary": "Primary anomaly: 192-168-29-237-9100_node-memory-active-bytes rose 80595.0x (baseline 417 to peak 3.36e+07).\nOther anomalies: ts-consign-price-service_container-memory-failures-total rose 317.5x; ts-payment-service_container-memory-failures-total rose 227.6x; ts-contacts-service_container-memory-failures-total rose 163.3x; ts-user-service_container-memory-failures-total rose 97.5x; ts-travel2-service_container-memory-failures-total rose 49.6x.\nServices involved: 192-168-29-237-9100, ts-consign-price-service, ts-payment-service, ts-contacts-service, ts-user-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "cpu",
+    "t_start": 1693186968,
+    "t_end": 1693187898
+  },
+  {
+    "entry_id": "ts-auth-service_cpu/2",
+    "summary": "Primary anomaly: ts-price-service_container-memory-failures-total rose 180.6x (baseline 1.38 to peak 249).\nOther anomalies: ts-user-service_container-memory-failures-total rose 111.6x; ts-preserve-service_container-cpu-user-seconds-total rose 100.0x; ts-preserve-service_container-cpu-usage-seconds-total rose 49.4x; ts-inside-payment-service_container-memory-failures-total rose 45.3x; ts-payment-service_container-cpu-user-seconds-total rose 37.3x.\nServices involved: ts-price-service, ts-user-service, ts-preserve-service, ts-inside-payment-service, ts-payment-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "cpu",
+    "t_start": 1693224096,
+    "t_end": 1693225026
+  },
+  {
+    "entry_id": "ts-auth-service_cpu/3",
+    "summary": "Primary anomaly: ts-assurance-service_container-memory-failures-total rose 395.3x (baseline 3.06 to peak 1.21e+03).\nOther anomalies: ts-consign-service_container-memory-failures-total rose 156.5x; ts-station-service_container-memory-failures-total rose 110.7x; ts-travel2-service_container-memory-failures-total rose 96.9x; ts-contacts-service_container-memory-failures-total rose 89.6x; ts-payment-service_container-memory-failures-total rose 67.7x.\nServices involved: ts-assurance-service, ts-consign-service, ts-station-service, ts-travel2-service, ts-contacts-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "cpu",
+    "t_start": 1693249119,
+    "t_end": 1693250049
+  },
+  {
+    "entry_id": "ts-auth-service_cpu/4",
+    "summary": "Primary anomaly: ts-consign-price-service_container-memory-failures-total rose 378.5x (baseline 2.83 to peak 1.07e+03).\nOther anomalies: ts-assurance-service_container-memory-failures-total rose 373.2x; ts-admin-travel-service_container-memory-failures-total rose 232.8x; ts-consign-service_container-memory-failures-total rose 30.1x; ts-config-service_container-cpu-user-seconds-total rose 21.1x; ts-assurance-service_container-cpu-user-seconds-total rose 19.9x.\nServices involved: ts-consign-price-service, ts-assurance-service, ts-admin-travel-service, ts-consign-service, ts-config-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "cpu",
+    "t_start": 1693276109,
+    "t_end": 1693277039
+  },
+  {
+    "entry_id": "ts-auth-service_delay/1",
+    "summary": "Primary anomaly: ts-assurance-service_container-memory-failures-total rose 424.9x (baseline 1.57 to peak 666).\nOther anomalies: ts-user-service_container-memory-failures-total rose 296.8x; ts-security-service_container-memory-failures-total rose 132.6x; ts-inside-payment-service_container-memory-failures-total rose 102.3x; ts-consign-service_container-memory-failures-total rose 98.8x; ts-notification-service_container-memory-failures-total rose 84.7x.\nServices involved: ts-assurance-service, ts-user-service, ts-security-service, ts-inside-payment-service, ts-consign-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "delay",
+    "t_start": 1693188150,
+    "t_end": 1693189080
+  },
+  {
+    "entry_id": "ts-auth-service_delay/2",
+    "summary": "Primary anomaly: 192-168-29-237-9100_node-memory-active-bytes rose 404502.0x (baseline 139 to peak 5.62e+07).\nOther anomalies: ts-payment-service_container-memory-failures-total rose 304.9x; ts-user-service_container-memory-failures-total rose 249.3x; ts-inside-payment-service_container-memory-failures-total rose 128.7x; ts-food-map-service_container-memory-failures-total rose 68.9x; ts-food-service_container-memory-failures-total rose 51.9x.\nServices involved: 192-168-29-237-9100, ts-payment-service, ts-user-service, ts-inside-payment-service, ts-food-map-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "delay",
+    "t_start": 1693258159,
+    "t_end": 1693259089
+  },
+  {
+    "entry_id": "ts-auth-service_delay/3",
+    "summary": "Primary anomaly: ts-notification-service_container-memory-failures-total rose 115.5x (baseline 2.41 to peak 278).\nOther anomalies: ts-travel-service_container-memory-failures-total rose 93.5x; ts-order-service_istio-latency-95 rose 70.7x; ts-admin-travel-service_container-memory-failures-total rose 67.6x; ts-order-service_istio-latency-90 rose 43.7x; ts-security-service_container-memory-failures-total rose 39.7x.\nServices involved: ts-notification-service, ts-travel-service, ts-order-service, ts-admin-travel-service, ts-security-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "delay",
+    "t_start": 1693250336,
+    "t_end": 1693251266
+  },
+  {
+    "entry_id": "ts-auth-service_delay/4",
+    "summary": "Primary anomaly: ts-auth-service_container-memory-failures-total rose 1832.5x (baseline 1.48 to peak 2.72e+03).\nOther anomalies: ts-station-service_container-memory-failures-total rose 354.1x; ts-route-service_container-memory-failures-total rose 191.3x; ts-config-service_container-cpu-user-seconds-total rose 60.4x; ts-config-service_container-cpu-usage-seconds-total rose 53.7x; ts-food-service_container-cpu-user-seconds-total rose 13.7x.\nServices involved: ts-auth-service, ts-station-service, ts-route-service, ts-config-service, ts-food-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "delay",
+    "t_start": 1693277314,
+    "t_end": 1693278244
+  },
+  {
+    "entry_id": "ts-auth-service_disk/2",
+    "summary": "Primary anomaly: ts-auth-service_container-fs-reads-total rose 63946.6x (baseline 0.0284 to peak 1.82e+03).\nOther anomalies: ts-auth-service_container-fs-writes-total rose 63946.6x; ts-preserve-other-service_container-fs-reads-total rose 1389.4x; ts-preserve-other-service_container-fs-writes-total rose 1389.4x; ts-train-service_container-fs-reads-total rose 862.2x; ts-train-service_container-fs-writes-total rose 862.2x.\nServices involved: ts-auth-service, ts-preserve-other-service, ts-train-service, ts-route-plan-service, ts-consign-price-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "disk",
+    "t_start": 1702385777,
+    "t_end": 1702386467
+  },
+  {
+    "entry_id": "ts-auth-service_disk/3",
+    "summary": "Primary anomaly: ts-auth-service_container-fs-reads-total rose 45305.8x (baseline 0.0424 to peak 1.92e+03).\nOther anomalies: ts-auth-service_container-fs-writes-total rose 45305.8x; ts-train-service_container-fs-reads-bytes-total rose 758.6x; ts-train-service_container-fs-writes-bytes-total rose 758.6x; ts-consign-price-service_container-fs-reads-total rose 729.3x; ts-consign-price-service_container-fs-writes-total rose 729.3x.\nServices involved: ts-auth-service, ts-train-service, ts-consign-price-service, ts-preserve-other-service, ts-admin-user-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "disk",
+    "t_start": 1702386757,
+    "t_end": 1702387447
+  },
+  {
+    "entry_id": "ts-auth-service_disk/4",
+    "summary": "Primary anomaly: ts-auth-service_container-fs-reads-total rose 52098.5x (baseline 0.036 to peak 1.88e+03).\nOther anomalies: ts-auth-service_container-fs-writes-total rose 52098.5x; ts-consign-price-service_container-fs-reads-total rose 868.9x; ts-consign-price-service_container-fs-writes-total rose 868.9x; ts-admin-user-service_container-memory-failures-total rose 780.8x; ts-admin-user-service_container-fs-reads-bytes-total rose 778.8x.\nServices involved: ts-auth-service, ts-consign-price-service, ts-admin-user-service, ts-preserve-other-service, ts-train-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "disk",
+    "t_start": 1702387725,
+    "t_end": 1702388415
+  },
+  {
+    "entry_id": "ts-auth-service_disk/5",
+    "summary": "Primary anomaly: ts-auth-service_container-fs-reads-total rose 43429.3x (baseline 0.0408 to peak 1.77e+03).\nOther anomalies: ts-auth-service_container-fs-writes-total rose 43429.3x; ts-train-service_container-fs-reads-total rose 994.2x; ts-train-service_container-fs-writes-total rose 994.2x; ts-preserve-other-service_container-fs-reads-total rose 580.5x; ts-preserve-other-service_container-fs-writes-total rose 580.5x.\nServices involved: ts-auth-service, ts-train-service, ts-preserve-other-service, ts-consign-price-service, ts-route-plan-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "disk",
+    "t_start": 1702388719,
+    "t_end": 1702389409
+  },
+  {
+    "entry_id": "ts-auth-service_loss/1",
+    "summary": "Primary anomaly: ts-admin-travel-service_container-memory-failures-total rose 586.2x (baseline 1.58 to peak 924).\nOther anomalies: ts-payment-service_container-memory-failures-total rose 472.1x; ts-route-service_container-memory-failures-total rose 47.5x; ts-preserve-other-service_container-memory-failures-total rose 37.2x; ts-order-other-service_container-memory-failures-total rose 34.0x; ts-food-map-service_container-memory-failures-total rose 26.9x.\nServices involved: ts-admin-travel-service, ts-payment-service, ts-route-service, ts-preserve-other-service, ts-order-other-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "loss",
+    "t_start": 1693190536,
+    "t_end": 1693191466
+  },
+  {
+    "entry_id": "ts-auth-service_loss/2",
+    "summary": "Primary anomaly: 192-168-45-158-9100_node-memory-active-bytes rose 546427.0x (baseline 69.4 to peak 3.79e+07).\nOther anomalies: ts-inside-payment-service_container-memory-failures-total rose 114.5x; ts-inside-payment-service_container-cpu-user-seconds-total rose 33.5x; ts-inside-payment-service_container-cpu-usage-seconds-total rose 27.4x; ts-preserve-other-service_container-memory-failures-total rose 24.5x; ts-order-other-service_istio-latency-99 rose 14.2x.\nServices involved: 192-168-45-158-9100, ts-inside-payment-service, ts-preserve-other-service, ts-order-other-service, ts-travel2-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "loss",
+    "t_start": 1693228415,
+    "t_end": 1693229345
+  },
+  {
+    "entry_id": "ts-auth-service_loss/3",
+    "summary": "Primary anomaly: ts-user-service_container-memory-failures-total rose 138.0x (baseline 2.38 to peak 329).\nOther anomalies: ts-notification-service_container-memory-failures-total rose 64.2x; ts-basic-service_container-memory-failures-total rose 50.8x; ts-inside-payment-service_container-memory-failures-total rose 45.6x; ts-preserve-service_container-memory-failures-total rose 39.0x; ts-ticketinfo-service_container-memory-failures-total rose 31.7x.\nServices involved: ts-user-service, ts-notification-service, ts-basic-service, ts-inside-payment-service, ts-preserve-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "loss",
+    "t_start": 1693253192,
+    "t_end": 1693254122
+  },
+  {
+    "entry_id": "ts-auth-service_loss/4",
+    "summary": "Primary anomaly: ts-train-service_container-memory-failures-total rose 155.5x (baseline 1.56 to peak 242).\nOther anomalies: ts-inside-payment-service_container-memory-failures-total rose 97.7x; ts-assurance-service_container-memory-failures-total rose 73.3x; ts-order-service_container-memory-failures-total rose 58.6x; ts-consign-price-service_container-memory-failures-total rose 33.7x; ts-order-other-service_container-memory-failures-total rose 32.6x.\nServices involved: ts-train-service, ts-inside-payment-service, ts-assurance-service, ts-order-service, ts-consign-price-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "loss",
+    "t_start": 1693279776,
+    "t_end": 1693280706
+  },
+  {
+    "entry_id": "ts-auth-service_mem/1",
+    "summary": "Primary anomaly: ts-auth-service_container-memory-failures-total rose 56200.0x (baseline 1.56 to peak 8.77e+04).\nOther anomalies: ts-order-service_container-memory-failures-total rose 212.6x; ts-train-service_container-memory-failures-total rose 178.8x; ts-travel-service_container-memory-failures-total rose 167.5x; ts-admin-travel-service_container-memory-failures-total rose 105.8x; ts-user-service_container-memory-failures-total rose 86.0x.\nServices involved: ts-auth-service, ts-order-service, ts-train-service, ts-travel-service, ts-admin-travel-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "mem",
+    "t_start": 1693189344,
+    "t_end": 1693190274
+  },
+  {
+    "entry_id": "ts-auth-service_mem/2",
+    "summary": "Primary anomaly: ts-auth-service_container-memory-failures-total rose 961.2x (baseline 114 to peak 1.1e+05).\nOther anomalies: ts-assurance-service_container-memory-failures-total rose 496.9x; ts-consign-service_container-memory-failures-total rose 200.5x; ts-inside-payment-service_container-memory-failures-total rose 108.5x; ts-auth-service_container-cpu-system-seconds-total rose 69.8x; ts-order-other-service_container-memory-failures-total rose 47.7x.\nServices involved: ts-auth-service, ts-assurance-service, ts-consign-service, ts-inside-payment-service, ts-order-other-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "mem",
+    "t_start": 1693335306,
+    "t_end": 1693336236
+  },
+  {
+    "entry_id": "ts-auth-service_mem/3",
+    "summary": "Primary anomaly: ts-auth-service_container-memory-failures-total rose 61304.3x (baseline 1.42 to peak 8.68e+04).\nOther anomalies: ts-station-service_container-memory-failures-total rose 120.4x; 192-168-29-237-9100_node-disk-writes-completed-total rose 70.3x; ts-auth-service_container-cpu-system-seconds-total rose 44.7x; ts-contacts-service_istio-latency-99 rose 39.5x; ts-contacts-service_istio-latency-95 rose 37.5x.\nServices involved: ts-auth-service, ts-station-service, 192-168-29-237-9100, ts-contacts-service, ts-price-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "mem",
+    "t_start": 1693251546,
+    "t_end": 1693252476
+  },
+  {
+    "entry_id": "ts-auth-service_mem/5",
+    "summary": "Primary anomaly: ts-consign-price-service_container-memory-failures-total rose 689.5x (baseline 1.2 to peak 825).\nOther anomalies: ts-travel-service_container-memory-failures-total rose 463.9x; ts-admin-travel-service_container-memory-failures-total rose 80.4x; ts-auth-service_container-cpu-system-seconds-total rose 50.4x; ts-order-service_container-memory-failures-total rose 37.4x; 192-168-93-129-9100_node-disk-writes-completed-total rose 30.9x.\nServices involved: ts-consign-price-service, ts-travel-service, ts-admin-travel-service, ts-auth-service, ts-order-service.",
+    "root_cause_service": "ts-auth-service",
+    "fault_type": "mem",
+    "t_start": 1693350065,
+    "t_end": 1693350995
+  },
+  {
+    "entry_id": "ts-order-service_cpu/2",
+    "summary": "Primary anomaly: ts-contacts-service_container-memory-failures-total rose 351.9x (baseline 2.42 to peak 851).\nOther anomalies: ts-assurance-service_container-memory-failures-total rose 311.6x; ts-inside-payment-service_container-memory-failures-total rose 185.8x; ts-admin-basic-info-service_container-memory-failures-total rose 105.3x; ts-security-service_container-memory-failures-total rose 94.7x; ts-consign-service_container-memory-failures-total rose 56.8x.\nServices involved: ts-contacts-service, ts-assurance-service, ts-inside-payment-service, ts-admin-basic-info-service, ts-security-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "cpu",
+    "t_start": 1693244357,
+    "t_end": 1693245287
+  },
+  {
+    "entry_id": "ts-order-service_cpu/3",
+    "summary": "Primary anomaly: ts-auth-service_container-memory-failures-total rose 1188.2x (baseline 1.46 to peak 1.74e+03).\nOther anomalies: ts-inside-payment-service_container-memory-failures-total rose 170.5x; ts-order-service_container-cpu-user-seconds-total rose 108.2x; ts-train-service_container-memory-failures-total rose 102.4x; ts-order-service_container-cpu-usage-seconds-total rose 96.6x; ts-admin-travel-service_container-memory-failures-total rose 58.9x.\nServices involved: ts-auth-service, ts-inside-payment-service, ts-order-service, ts-train-service, ts-admin-travel-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "cpu",
+    "t_start": 1693271037,
+    "t_end": 1693271967
+  },
+  {
+    "entry_id": "ts-order-service_cpu/4",
+    "summary": "Primary anomaly: ts-station-service_container-memory-failures-total rose 2093.3x (baseline 1.46 to peak 3.07e+03).\nOther anomalies: ts-auth-service_container-memory-failures-total rose 1285.0x; ts-assurance-service_container-memory-failures-total rose 496.6x; ts-consign-price-service_container-memory-failures-total rose 234.8x; ts-order-service_container-cpu-user-seconds-total rose 209.8x; ts-order-service_container-cpu-usage-seconds-total rose 167.6x.\nServices involved: ts-station-service, ts-auth-service, ts-assurance-service, ts-consign-price-service, ts-order-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "cpu",
+    "t_start": 1693295765,
+    "t_end": 1693296695
+  },
+  {
+    "entry_id": "ts-order-service_cpu/5",
+    "summary": "Primary anomaly: 192-168-29-237-9100_node-memory-active-bytes rose 1318767.0x (baseline 139 to peak 1.83e+08).\nOther anomalies: ts-auth-service_container-memory-failures-total rose 662.4x; ts-order-service_container-cpu-user-seconds-total rose 323.7x; ts-consign-price-service_container-memory-failures-total rose 283.4x; ts-order-service_container-cpu-usage-seconds-total rose 271.2x; ts-assurance-service_container-memory-failures-total rose 155.1x.\nServices involved: 192-168-29-237-9100, ts-auth-service, ts-order-service, ts-consign-price-service, ts-assurance-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "cpu",
+    "t_start": 1693320455,
+    "t_end": 1693321385
+  },
+  {
+    "entry_id": "ts-order-service_delay/2",
+    "summary": "Primary anomaly: ts-admin-travel-service_container-memory-failures-total rose 908.1x (baseline 1.44 to peak 1.31e+03).\nOther anomalies: ts-inside-payment-service_istio-latency-50 rose 69.6x; ts-payment-service_container-cpu-user-seconds-total rose 59.7x; ts-order-service_istio-latency-50 rose 49.0x; ts-order-service_istio-latency-90 rose 44.2x; ts-inside-payment-service_istio-latency-90 rose 35.4x.\nServices involved: ts-admin-travel-service, ts-inside-payment-service, ts-payment-service, ts-order-service, ts-price-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "delay",
+    "t_start": 1693245571,
+    "t_end": 1693246501
+  },
+  {
+    "entry_id": "ts-order-service_delay/3",
+    "summary": "Primary anomaly: ts-travel-service_container-memory-failures-total rose 261.9x (baseline 6.03 to peak 1.58e+03).\nOther anomalies: ts-inside-payment-service_istio-latency-50 rose 40.9x; ts-inside-payment-service_istio-latency-90 rose 38.0x; ts-order-service_istio-latency-90 rose 32.4x; ts-order-service_istio-latency-95 rose 28.4x; ts-inside-payment-service_istio-latency-95 rose 26.0x.\nServices involved: ts-travel-service, ts-inside-payment-service, ts-order-service, ts, ts-station-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "delay",
+    "t_start": 1693272248,
+    "t_end": 1693273178
+  },
+  {
+    "entry_id": "ts-order-service_delay/4",
+    "summary": "Primary anomaly: ts-travel-service_container-memory-failures-total rose 168.2x (baseline 10.1 to peak 1.71e+03).\nOther anomalies: ts-inside-payment-service_istio-latency-99 rose 95.2x; ts-inside-payment-service_istio-latency-95 rose 75.3x; ts-inside-payment-service_istio-latency-90 rose 48.9x; ts-train-service_container-memory-failures-total rose 46.7x; ts-order-service_istio-latency-90 rose 29.1x.\nServices involved: ts-travel-service, ts-inside-payment-service, ts-train-service, ts-order-service, ts-consign-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "delay",
+    "t_start": 1693296966,
+    "t_end": 1693297896
+  },
+  {
+    "entry_id": "ts-order-service_delay/5",
+    "summary": "Primary anomaly: ts-inside-payment-service_istio-latency-90 rose 58.5x (baseline 0.0325 to peak 1.9).\nOther anomalies: ts-inside-payment-service_istio-latency-95 rose 53.3x; ts-inside-payment-service_istio-latency-99 rose 50.6x; ts-order-service_istio-latency-95 rose 36.4x; ts-order-service_istio-latency-90 rose 35.3x; ts-inside-payment-service_istio-latency-50 rose 33.3x.\nServices involved: ts-inside-payment-service, ts-order-service, ts-travel-service, ts-config-service, ts-train-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "delay",
+    "t_start": 1693321656,
+    "t_end": 1693322586
+  },
+  {
+    "entry_id": "ts-order-service_disk/1",
+    "summary": "Primary anomaly: ts-order-service_container-fs-reads-total rose 134279.5x (baseline 0.033 to peak 4.43e+03).\nOther anomalies: ts-order-service_container-fs-writes-total rose 134279.5x; ts-config-service_container-fs-reads-total rose 690.4x; ts-config-service_container-fs-writes-total rose 690.4x; ts-rebook-service_container-memory-failures-total rose 636.0x; ts-rebook-service_container-fs-reads-bytes-total rose 635.8x.\nServices involved: ts-order-service, ts-config-service, ts-rebook-service, ts-food-map-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "disk",
+    "t_start": 1702389689,
+    "t_end": 1702390379
+  },
+  {
+    "entry_id": "ts-order-service_disk/2",
+    "summary": "Primary anomaly: ts-order-service_container-fs-reads-total rose 150695.2x (baseline 0.0292 to peak 4.41e+03).\nOther anomalies: ts-order-service_container-fs-writes-total rose 150695.2x; ts-food-map-service_container-fs-reads-total rose 1589.1x; ts-food-map-service_container-fs-writes-total rose 1589.1x; ts-config-service_container-fs-reads-total rose 829.0x; ts-config-service_container-fs-writes-total rose 829.0x.\nServices involved: ts-order-service, ts-food-map-service, ts-config-service, ts-rebook-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "disk",
+    "t_start": 1702390700,
+    "t_end": 1702391390
+  },
+  {
+    "entry_id": "ts-order-service_disk/3",
+    "summary": "Primary anomaly: ts-order-service_container-fs-reads-total rose 191149.9x (baseline 0.0231 to peak 4.42e+03).\nOther anomalies: ts-order-service_container-fs-writes-total rose 191149.9x; ts-config-service_container-fs-reads-total rose 1323.0x; ts-config-service_container-fs-writes-total rose 1323.0x; ts-order-service_container-fs-reads-bytes-total rose 748.1x; ts-order-service_container-fs-writes-bytes-total rose 748.1x.\nServices involved: ts-order-service, ts-config-service, ts-food-map-service, ts-rebook-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "disk",
+    "t_start": 1702391662,
+    "t_end": 1702392352
+  },
+  {
+    "entry_id": "ts-order-service_disk/4",
+    "summary": "Primary anomaly: ts-order-service_container-fs-reads-total rose 189418.9x (baseline 0.0221 to peak 4.18e+03).\nOther anomalies: ts-order-service_container-fs-writes-total rose 189418.9x; ts-food-map-service_container-fs-reads-total rose 842.6x; ts-food-map-service_container-fs-writes-total rose 842.6x; ts-order-service_container-fs-reads-bytes-total rose 813.1x; ts-order-service_container-fs-writes-bytes-total rose 813.1x.\nServices involved: ts-order-service, ts-food-map-service, ts-config-service, ts-rebook-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "disk",
+    "t_start": 1702392677,
+    "t_end": 1702393367
+  },
+  {
+    "entry_id": "ts-order-service_loss/1",
+    "summary": "Primary anomaly: ts-security-service_istio-latency-90 rose 173.5x (baseline 0.098 to peak 17).\nOther anomalies: ts-security-service_istio-latency-95 rose 154.1x; ts-security-service_istio-latency-99 rose 124.5x; ts-payment-service_container-memory-failures-total rose 116.7x; ts-train-service_container-memory-failures-total rose 62.2x; ts-inside-payment-service_container-cpu-user-seconds-total rose 42.9x.\nServices involved: ts-security-service, ts-payment-service, ts-train-service, ts-inside-payment-service, ts-order-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "loss",
+    "t_start": 1693210117,
+    "t_end": 1693211047
+  },
+  {
+    "entry_id": "ts-order-service_loss/2",
+    "summary": "Primary anomaly: 192-168-29-237-9100_node-memory-active-bytes rose 676967.4x (baseline 139 to peak 9.4e+07).\nOther anomalies: ts-user-service_container-memory-failures-total rose 140.8x; ts-order-service_istio-latency-95 rose 87.7x; ts-order-service_istio-latency-90 rose 66.7x; ts-inside-payment-service_container-memory-failures-total rose 63.7x; ts-order-other-service_container-memory-failures-total rose 39.6x.\nServices involved: 192-168-29-237-9100, ts-user-service, ts-order-service, ts-inside-payment-service, ts-order-other-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "loss",
+    "t_start": 1693247902,
+    "t_end": 1693248832
+  },
+  {
+    "entry_id": "ts-order-service_loss/4",
+    "summary": "Primary anomaly: ts-order-service_istio-latency-90 rose 158.6x (baseline 0.0473 to peak 7.5).\nOther anomalies: ts-order-service_istio-latency-95 rose 152.2x; ts-inside-payment-service_container-memory-failures-total rose 108.4x; ts-order-service_istio-latency-99 rose 106.6x; ts-order-other-service_container-memory-failures-total rose 78.7x; ts-station-service_container-memory-failures-total rose 68.1x.\nServices involved: ts-order-service, ts-inside-payment-service, ts-order-other-service, ts-station-service, ts-consign-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "loss",
+    "t_start": 1693299791,
+    "t_end": 1693300721
+  },
+  {
+    "entry_id": "ts-order-service_loss/5",
+    "summary": "Primary anomaly: ts-order-service_istio-latency-99 rose 200.0x (baseline 0.049 to peak 9.8).\nOther anomalies: ts-order-service_istio-latency-95 rose 200.0x; ts-order-service_istio-latency-90 rose 200.0x; ts-assurance-service_container-memory-failures-total rose 174.3x; ts-order-other-service_container-memory-failures-total rose 153.6x; ts-station-service_container-memory-failures-total rose 130.8x.\nServices involved: ts-order-service, ts-assurance-service, ts-order-other-service, ts-station-service, ts-inside-payment-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "loss",
+    "t_start": 1693324478,
+    "t_end": 1693325408
+  },
+  {
+    "entry_id": "ts-order-service_mem/1",
+    "summary": "Primary anomaly: ts-order-service_container-cpu-system-seconds-total rose 95.6x (baseline 0.161 to peak 15.4).\nOther anomalies: 192-168-29-237-9100_node-disk-writes-completed-total rose 84.0x; ts-consign-price-service_container-memory-failures-total rose 77.3x; ts-travel2-service_container-memory-failures-total rose 57.8x; ts-admin-basic-info-service_container-memory-failures-total rose 40.0x; ts-order-service_container-cpu-usage-seconds-total rose 37.7x.\nServices involved: ts-order-service, 192-168-29-237-9100, ts-consign-price-service, ts-travel2-service, ts-admin-basic-info-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "mem",
+    "t_start": 1693334109,
+    "t_end": 1693335039
+  },
+  {
+    "entry_id": "ts-order-service_mem/3",
+    "summary": "Primary anomaly: ts-order-service_container-memory-failures-total rose 160.7x (baseline 812 to peak 1.3e+05).\nOther anomalies: ts-order-service_container-cpu-system-seconds-total rose 147.2x; 192-168-29-237-9100_node-disk-writes-completed-total rose 65.6x; ts-consign-price-service_container-memory-failures-total rose 49.8x; 192-168-29-237-9100_node-disk-written-bytes-total rose 42.2x; ts-order-service_container-cpu-usage-seconds-total rose 30.0x.\nServices involved: ts-order-service, 192-168-29-237-9100, ts-consign-price-service, ts-food-service, ts-travel2-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "mem",
+    "t_start": 1693273887,
+    "t_end": 1693274704
+  },
+  {
+    "entry_id": "ts-order-service_mem/4",
+    "summary": "Primary anomaly: ts-order-service_container-memory-failures-total rose 375.3x (baseline 355 to peak 1.33e+05).\nOther anomalies: ts-order-service_container-cpu-system-seconds-total rose 268.5x; ts-consign-price-service_container-memory-failures-total rose 91.2x; 192-168-29-237-9100_node-disk-writes-completed-total rose 70.6x; ts-inside-payment-service_container-memory-failures-total rose 57.8x; ts-travel2-service_container-memory-failures-total rose 54.6x.\nServices involved: ts-order-service, ts-consign-price-service, 192-168-29-237-9100, ts-inside-payment-service, ts-travel2-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "mem",
+    "t_start": 1693298585,
+    "t_end": 1693299515
+  },
+  {
+    "entry_id": "ts-order-service_mem/5",
+    "summary": "Primary anomaly: 192-168-51-251-9100_node-memory-active-bytes rose 3063947.7x (baseline 208 to peak 6.38e+08).\nOther anomalies: ts-order-service_container-memory-failures-total rose 235.8x; ts-order-service_container-cpu-system-seconds-total rose 145.8x; 192-168-51-251-9100_node-disk-writes-completed-total rose 91.5x; ts-travel2-service_container-memory-failures-total rose 49.4x; ts-food-map-service_container-memory-failures-total rose 45.2x.\nServices involved: 192-168-51-251-9100, ts-order-service, ts-travel2-service, ts-food-map-service, ts-consign-price-service.",
+    "root_cause_service": "ts-order-service",
+    "fault_type": "mem",
+    "t_start": 1693323275,
+    "t_end": 1693324205
+  },
+  {
+    "entry_id": "ts-route-service_cpu/1",
+    "summary": "Primary anomaly: ts-preserve-service_container-memory-failures-total rose 160.5x (baseline 4.13 to peak 663).\nOther anomalies: ts-consign-price-service_container-memory-failures-total rose 159.0x; ts-payment-service_container-memory-failures-total rose 81.9x; ts-user-service_container-memory-failures-total rose 81.4x; ts-preserve-service_container-cpu-user-seconds-total rose 37.8x; ts-assurance-service_container-memory-failures-total rose 37.4x.\nServices involved: ts-preserve-service, ts-consign-price-service, ts-payment-service, ts-user-service, ts-assurance-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "cpu",
+    "t_start": 1693192148,
+    "t_end": 1693193078
+  },
+  {
+    "entry_id": "ts-route-service_cpu/2",
+    "summary": "Primary anomaly: ts-assurance-service_container-memory-failures-total rose 723.1x (baseline 1.35 to peak 979).\nOther anomalies: ts-consign-price-service_container-memory-failures-total rose 313.6x; ts-security-service_container-memory-failures-total rose 102.9x; ts-inside-payment-service_container-memory-failures-total rose 102.6x; ts-consign-service_container-memory-failures-total rose 82.3x; ts-preserve-other-service_container-memory-failures-total rose 78.4x.\nServices involved: ts-assurance-service, ts-consign-price-service, ts-security-service, ts-inside-payment-service, ts-consign-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "cpu",
+    "t_start": 1693229601,
+    "t_end": 1693230531
+  },
+  {
+    "entry_id": "ts-route-service_cpu/3",
+    "summary": "Primary anomaly: 192-168-51-251-9100_node-memory-active-bytes rose 54763.5x (baseline 1.11e+03 to peak 6.08e+07).\nOther anomalies: ts-contacts-service_container-memory-failures-total rose 446.0x; ts-consign-service_container-memory-failures-total rose 225.7x; ts-assurance-service_container-memory-failures-total rose 221.8x; ts-food-map-service_container-memory-failures-total rose 92.8x; ts-inside-payment-service_container-memory-failures-total rose 58.7x.\nServices involved: 192-168-51-251-9100, ts-contacts-service, ts-consign-service, ts-assurance-service, ts-food-map-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "cpu",
+    "t_start": 1693254414,
+    "t_end": 1693255344
+  },
+  {
+    "entry_id": "ts-route-service_cpu/5",
+    "summary": "Primary anomaly: 192-168-29-237-9100_node-memory-active-bytes rose 410221.0x (baseline 347 to peak 1.42e+08).\nOther anomalies: ts-auth-service_container-memory-failures-total rose 876.3x; ts-assurance-service_container-memory-failures-total rose 369.7x; ts-inside-payment-service_container-memory-failures-total rose 258.3x; ts-consign-price-service_container-memory-failures-total rose 195.1x; ts-station-service_container-memory-failures-total rose 140.7x.\nServices involved: 192-168-29-237-9100, ts-auth-service, ts-assurance-service, ts-inside-payment-service, ts-consign-price-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "cpu",
+    "t_start": 1693305825,
+    "t_end": 1693306755
+  },
+  {
+    "entry_id": "ts-route-service_delay/1",
+    "summary": "Primary anomaly: ts-consign-price-service_container-memory-failures-total rose 316.8x (baseline 1.45 to peak 458).\nOther anomalies: ts-route-service_container-memory-failures-total rose 173.5x; ts-security-service_container-memory-failures-total rose 136.2x; ts-user-service_container-memory-failures-total rose 125.4x; ts-admin-travel-service_container-memory-failures-total rose 92.0x; ts-consign-service_container-memory-failures-total rose 72.7x.\nServices involved: ts-consign-price-service, ts-route-service, ts-security-service, ts-user-service, ts-admin-travel-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "delay",
+    "t_start": 1693193415,
+    "t_end": 1693194345
+  },
+  {
+    "entry_id": "ts-route-service_delay/2",
+    "summary": "Primary anomaly: ts-user-service_container-memory-failures-total rose 304.1x (baseline 1.4 to peak 425).\nOther anomalies: ts-auth-service_container-memory-failures-total rose 176.0x; ts-route-service_istio-latency-50 rose 80.5x; ts-route-service_istio-latency-90 rose 76.4x; ts-route-service_container-memory-failures-total rose 73.2x; ts-route-service_istio-latency-99 rose 64.6x.\nServices involved: ts-user-service, ts-auth-service, ts-route-service, ts-order-service, ts-preserve-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "delay",
+    "t_start": 1693230786,
+    "t_end": 1693231716
+  },
+  {
+    "entry_id": "ts-route-service_delay/4",
+    "summary": "Primary anomaly: ts-route-service_container-memory-failures-total rose 2484.4x (baseline 1.49 to peak 3.7e+03).\nOther anomalies: ts-train-service_container-memory-failures-total rose 1904.9x; ts-auth-service_container-memory-failures-total rose 532.3x; ts-route-service_istio-latency-99 rose 53.4x; ts-route-service_istio-latency-90 rose 52.3x; ts-route-service_istio-latency-50 rose 49.3x.\nServices involved: ts-route-service, ts-train-service, ts-auth-service, ts-admin-travel-service, ts-travel2-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "delay",
+    "t_start": 1693282194,
+    "t_end": 1693283124
+  },
+  {
+    "entry_id": "ts-route-service_delay/5",
+    "summary": "Primary anomaly: ts-route-service_container-memory-failures-total rose 1678.3x (baseline 1.41 to peak 2.36e+03).\nOther anomalies: ts-auth-service_container-memory-failures-total rose 107.8x; ts-route-service_istio-latency-99 rose 48.0x; ts-route-service_istio-latency-95 rose 37.9x; ts-admin-travel-service_container-memory-failures-total rose 37.2x; ts-route-service_istio-latency-50 rose 36.6x.\nServices involved: ts-route-service, ts-auth-service, ts-admin-travel-service, ts-travel2-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "delay",
+    "t_start": 1693307021,
+    "t_end": 1693307951
+  },
+  {
+    "entry_id": "ts-route-service_disk/1",
+    "summary": "Primary anomaly: ts-route-service_container-fs-reads-total rose 31712.4x (baseline 0.033 to peak 1.05e+03).\nOther anomalies: ts-route-service_container-fs-writes-total rose 31712.4x; ts-station-service_container-fs-reads-total rose 1970.5x; ts-station-service_container-fs-writes-total rose 1970.5x; ts-food-service_container-fs-reads-total rose 1323.6x; ts-food-service_container-fs-writes-total rose 1323.6x.\nServices involved: ts-route-service, ts-station-service, ts-food-service, ts-payment-service, ts-travel-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "disk",
+    "t_start": 1702381896,
+    "t_end": 1702382586
+  },
+  {
+    "entry_id": "ts-route-service_disk/3",
+    "summary": "Primary anomaly: ts-route-service_container-fs-reads-total rose 16494.6x (baseline 0.0369 to peak 608).\nOther anomalies: ts-route-service_container-fs-writes-total rose 16494.6x; ts-admin-route-service_container-fs-reads-total rose 1025.7x; ts-admin-route-service_container-fs-writes-total rose 1025.7x; ts-admin-route-service_container-fs-reads-bytes-total rose 1025.7x; ts-admin-route-service_container-fs-writes-bytes-total rose 1025.7x.\nServices involved: ts-route-service, ts-admin-route-service, ts-station-service, ts-order-other-service, ts-food-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "disk",
+    "t_start": 1702395663,
+    "t_end": 1702396353
+  },
+  {
+    "entry_id": "ts-route-service_disk/4",
+    "summary": "Primary anomaly: ts-route-service_container-fs-reads-total rose 98600.6x (baseline 0.0377 to peak 3.72e+03).\nOther anomalies: ts-route-service_container-fs-writes-total rose 98600.6x; ts-travel-plan-service_container-fs-reads-total rose 966.6x; ts-travel-plan-service_container-fs-writes-total rose 966.6x; ts-travel-plan-service_container-fs-reads-bytes-total rose 966.6x; ts-travel-plan-service_container-fs-writes-bytes-total rose 966.6x.\nServices involved: ts-route-service, ts-travel-plan-service, ts-admin-route-service, ts-station-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "disk",
+    "t_start": 1702396684,
+    "t_end": 1702397374
+  },
+  {
+    "entry_id": "ts-route-service_disk/5",
+    "summary": "Primary anomaly: ts-route-service_container-fs-reads-total rose 38005.1x (baseline 0.029 to peak 1.1e+03).\nOther anomalies: ts-route-service_container-fs-writes-total rose 38005.1x; ts-food-service_container-fs-reads-total rose 1550.4x; ts-food-service_container-fs-writes-total rose 1550.4x; ts-station-service_container-fs-reads-total rose 1353.3x; ts-station-service_container-fs-writes-total rose 1353.3x.\nServices involved: ts-route-service, ts-food-service, ts-station-service, ts-travel-plan-service, ts-cancel-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "disk",
+    "t_start": 1702397661,
+    "t_end": 1702398351
+  },
+  {
+    "entry_id": "ts-route-service_loss/1",
+    "summary": "Primary anomaly: 192-168-45-158-9100_node-memory-active-bytes rose 575084.0x (baseline 69.4 to peak 3.99e+07).\nOther anomalies: ts-station-service_container-memory-failures-total rose 290.9x; ts-consign-service_container-memory-failures-total rose 116.4x; ts-route-service_istio-latency-99 rose 99.8x; ts-admin-travel-service_istio-latency-99 rose 84.3x; ts-route-service_container-memory-failures-total rose 70.9x.\nServices involved: 192-168-45-158-9100, ts-station-service, ts-consign-service, ts-route-service, ts-admin-travel-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "loss",
+    "t_start": 1693330096,
+    "t_end": 1693331026
+  },
+  {
+    "entry_id": "ts-route-service_loss/2",
+    "summary": "Primary anomaly: 192-168-51-251-9100_node-memory-active-bytes rose 143891.8x (baseline 139 to peak 2e+07).\nOther anomalies: ts-payment-service_container-memory-failures-total rose 144.8x; ts-admin-travel-service_istio-latency-99 rose 99.3x; ts-assurance-service_container-memory-failures-total rose 79.0x; ts-route-service_istio-latency-99 rose 77.3x; ts-route-service_istio-latency-95 rose 42.3x.\nServices involved: 192-168-51-251-9100, ts-payment-service, ts-admin-travel-service, ts-assurance-service, ts-route-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "loss",
+    "t_start": 1693233164,
+    "t_end": 1693234094
+  },
+  {
+    "entry_id": "ts-route-service_loss/4",
+    "summary": "Primary anomaly: ts-consign-service_container-memory-failures-total rose 118.4x (baseline 1.5 to peak 177).\nOther anomalies: ts-travel-service_istio-latency-99 rose 53.2x; ts-travel2-service_container-memory-failures-total rose 48.8x; ts-basic-service_container-memory-failures-total rose 48.2x; ts-admin-travel-service_istio-latency-99 rose 38.4x; ts-route-service_istio-latency-99 rose 34.6x.\nServices involved: ts-consign-service, ts-travel-service, ts-travel2-service, ts-basic-service, ts-admin-travel-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "loss",
+    "t_start": 1693284543,
+    "t_end": 1693285473
+  },
+  {
+    "entry_id": "ts-route-service_loss/5",
+    "summary": "Primary anomaly: ts-admin-travel-service_istio-latency-99 rose 111.5x (baseline 0.99 to peak 110).\nOther anomalies: ts-consign-price-service_container-memory-failures-total rose 47.8x; ts-config-service_container-memory-failures-total rose 29.3x; ts-travel2-service_container-memory-failures-total rose 19.5x; ts-food-service_istio-latency-99 rose 18.9x; ts-food-service_istio-latency-95 rose 13.8x.\nServices involved: ts-admin-travel-service, ts-consign-price-service, ts-config-service, ts-travel2-service, ts-food-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "loss",
+    "t_start": 1693309341,
+    "t_end": 1693310271
+  },
+  {
+    "entry_id": "ts-route-service_mem/1",
+    "summary": "Primary anomaly: 192-168-29-237-9100_node-memory-active-bytes rose 8222089.0x (baseline 69.4 to peak 5.71e+08).\nOther anomalies: 192-168-29-237-9100_node-disk-writes-completed-total rose 93.6x; ts-food-map-service_container-memory-failures-total rose 65.8x; ts-consign-price-service_container-memory-failures-total rose 65.0x; 192-168-29-237-9100_node-disk-written-bytes-total rose 39.5x; ts-consign-service_container-memory-failures-total rose 38.2x.\nServices involved: 192-168-29-237-9100, ts-food-map-service, ts-consign-price-service, ts-consign-service, ts-route-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "mem",
+    "t_start": 1693328902,
+    "t_end": 1693329832
+  },
+  {
+    "entry_id": "ts-route-service_mem/2",
+    "summary": "Primary anomaly: 192-168-29-237-9100_node-memory-active-bytes rose 302776.7x (baseline 208 to peak 6.31e+07).\nOther anomalies: ts-assurance-service_container-memory-failures-total rose 55.2x; ts-ticketinfo-service_container-memory-failures-total rose 52.6x; ts-inside-payment-service_container-memory-failures-total rose 49.0x; ts-basic-service_container-memory-failures-total rose 44.5x; 192-168-76-138-9100_node-disk-writes-completed-total rose 40.0x.\nServices involved: 192-168-29-237-9100, ts-assurance-service, ts-ticketinfo-service, ts-inside-payment-service, ts-basic-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "mem",
+    "t_start": 1693337370,
+    "t_end": 1693338300
+  },
+  {
+    "entry_id": "ts-route-service_mem/4",
+    "summary": "Primary anomaly: ts-route-service_container-memory-failures-total rose 91.9x (baseline 1.79e+03 to peak 1.65e+05).\nOther anomalies: 192-168-93-129-9100_node-disk-writes-completed-total rose 74.4x; ts-route-service_container-cpu-system-seconds-total rose 26.7x; 192-168-93-129-9100_node-disk-written-bytes-total rose 23.8x; ts-food-service_container-memory-failures-total rose 22.6x; ts-route-service_istio-latency-99 rose 22.4x.\nServices involved: ts-route-service, 192-168-93-129-9100, ts-food-service, ts-admin-basic-info-service, ts-price-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "mem",
+    "t_start": 1693347697,
+    "t_end": 1693348627
+  },
+  {
+    "entry_id": "ts-route-service_mem/5",
+    "summary": "Primary anomaly: ts-route-service_container-memory-failures-total rose 1508.9x (baseline 1.32 to peak 1.99e+03).\nOther anomalies: ts-admin-travel-service_container-memory-failures-total rose 341.6x; ts-station-service_container-memory-failures-total rose 145.8x; 192-168-93-129-9100_node-disk-writes-completed-total rose 77.9x; ts-route-service_istio-latency-99 rose 41.1x; ts-consign-price-service_istio-latency-99 rose 39.4x.\nServices involved: ts-route-service, ts-admin-travel-service, ts-station-service, 192-168-93-129-9100, ts-consign-price-service.",
+    "root_cause_service": "ts-route-service",
+    "fault_type": "mem",
+    "t_start": 1693351250,
+    "t_end": 1693352180
+  },
+  {
+    "entry_id": "ts-train-service_cpu/1",
+    "summary": "Primary anomaly: 192-168-93-129-9100_node-memory-active-bytes rose 97633.7x (baseline 208 to peak 2.03e+07).\nOther anomalies: ts-food-map-service_container-memory-failures-total rose 70.1x; ts-inside-payment-service_container-memory-failures-total rose 50.0x; ts-order-other-service_container-memory-failures-total rose 37.9x; ts-travel2-service_container-memory-failures-total rose 30.8x; ts-admin-basic-info-service_container-memory-failures-total rose 27.5x.\nServices involved: 192-168-93-129-9100, ts-food-map-service, ts-inside-payment-service, ts-order-other-service, ts-travel2-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "cpu",
+    "t_start": 1693197197,
+    "t_end": 1693198127
+  },
+  {
+    "entry_id": "ts-train-service_cpu/3",
+    "summary": "Primary anomaly: ts-notification-service_container-memory-failures-total rose 190.2x (baseline 1.74 to peak 332).\nOther anomalies: ts-travel-service_container-memory-failures-total rose 75.4x; ts-order-service_istio-latency-95 rose 67.9x; ts-station-service_istio-latency-99 rose 67.4x; ts-station-service_container-memory-failures-total rose 64.0x; ts-security-service_container-memory-failures-total rose 42.8x.\nServices involved: ts-notification-service, ts-travel-service, ts-order-service, ts-station-service, ts-security-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "cpu",
+    "t_start": 1693260621,
+    "t_end": 1693261551
+  },
+  {
+    "entry_id": "ts-train-service_cpu/4",
+    "summary": "Primary anomaly: ts-consign-price-service_container-memory-failures-total rose 570.5x (baseline 1.58 to peak 901).\nOther anomalies: ts-consign-service_container-memory-failures-total rose 161.8x; ts-inside-payment-service_container-memory-failures-total rose 94.4x; ts-route-service_container-memory-failures-total rose 50.3x; ts-assurance-service_container-cpu-user-seconds-total rose 35.0x; ts-admin-travel-service_container-memory-failures-total rose 34.4x.\nServices involved: ts-consign-price-service, ts-consign-service, ts-inside-payment-service, ts-route-service, ts-assurance-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "cpu",
+    "t_start": 1693285753,
+    "t_end": 1693286683
+  },
+  {
+    "entry_id": "ts-train-service_cpu/5",
+    "summary": "Primary anomaly: ts-inside-payment-service_container-memory-failures-total rose 136.8x (baseline 3.53 to peak 483).\nOther anomalies: ts-admin-travel-service_container-memory-failures-total rose 108.4x; ts-config-service_container-memory-failures-total rose 46.6x; ts-assurance-service_container-memory-failures-total rose 23.0x; ts-train-service_container-cpu-user-seconds-total rose 22.2x; ts-train-service_container-cpu-usage-seconds-total rose 19.8x.\nServices involved: ts-inside-payment-service, ts-admin-travel-service, ts-config-service, ts-assurance-service, ts-train-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "cpu",
+    "t_start": 1693310546,
+    "t_end": 1693311476
+  },
+  {
+    "entry_id": "ts-train-service_delay/2",
+    "summary": "Primary anomaly: ts-train-service_container-memory-failures-total rose 597.6x (baseline 1.43 to peak 854).\nOther anomalies: ts-auth-service_container-memory-failures-total rose 524.2x; ts-train-service_istio-latency-90 rose 186.4x; ts-train-service_istio-latency-50 rose 166.5x; ts-train-service_istio-latency-95 rose 141.1x; ts-train-service_istio-latency-99 rose 113.0x.\nServices involved: ts-train-service, ts-auth-service, ts-route-service, ts-preserve-service, ts-admin-travel-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "delay",
+    "t_start": 1693235539,
+    "t_end": 1693236469
+  },
+  {
+    "entry_id": "ts-train-service_delay/3",
+    "summary": "Primary anomaly: 192-168-45-158-9100_node-memory-active-bytes rose 1101186.0x (baseline 69.4 to peak 7.64e+07).\nOther anomalies: ts-train-service_container-memory-failures-total rose 2334.6x; ts-travel-service_container-memory-failures-total rose 1792.8x; ts-user-service_container-memory-failures-total rose 421.8x; ts-seat-service_container-memory-failures-total rose 87.7x; ts-train-service_istio-latency-50 rose 52.8x.\nServices involved: 192-168-45-158-9100, ts-train-service, ts-travel-service, ts-user-service, ts-seat-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "delay",
+    "t_start": 1693261876,
+    "t_end": 1693262806
+  },
+  {
+    "entry_id": "ts-train-service_delay/4",
+    "summary": "Primary anomaly: ts-admin-travel-service_container-memory-failures-total rose 276.8x (baseline 3.01 to peak 833).\nOther anomalies: ts-train-service_istio-latency-50 rose 62.0x; ts-train-service_istio-latency-99 rose 56.4x; ts-route-service_container-memory-failures-total rose 54.0x; ts-train-service_istio-latency-90 rose 44.3x; ts-train-service_istio-latency-95 rose 42.0x.\nServices involved: ts-admin-travel-service, ts-train-service, ts-route-service, ts-travel2-service, ts-travel-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "delay",
+    "t_start": 1693286974,
+    "t_end": 1693287904
+  },
+  {
+    "entry_id": "ts-train-service_delay/5",
+    "summary": "Primary anomaly: ts-train-service_container-memory-failures-total rose 2270.0x (baseline 1.31 to peak 2.98e+03).\nOther anomalies: ts-route-service_container-memory-failures-total rose 131.3x; ts-train-service_istio-latency-99 rose 90.1x; ts-train-service_istio-latency-90 rose 76.7x; ts-train-service_istio-latency-50 rose 75.6x; ts-train-service_istio-latency-95 rose 52.9x.\nServices involved: ts-train-service, ts-route-service, ts-travel2-service, ts-admin-travel-service, ts-travel-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "delay",
+    "t_start": 1693311753,
+    "t_end": 1693312683
+  },
+  {
+    "entry_id": "ts-train-service_disk/1",
+    "summary": "Primary anomaly: ts-train-service_container-fs-reads-total rose 109652.8x (baseline 0.0369 to peak 4.04e+03).\nOther anomalies: ts-train-service_container-fs-writes-total rose 109652.8x; ts-admin-travel-service_container-memory-failures-total rose 1137.3x; ts-route-plan-service_container-fs-reads-total rose 882.6x; ts-route-plan-service_container-fs-writes-total rose 882.6x; ts-route-plan-service_container-memory-failures-total rose 882.6x.\nServices involved: ts-train-service, ts-admin-travel-service, ts-route-plan-service, ts-preserve-other-service, ts-auth-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "disk",
+    "t_start": 1702382848,
+    "t_end": 1702383538
+  },
+  {
+    "entry_id": "ts-train-service_disk/3",
+    "summary": "Primary anomaly: ts-train-service_container-fs-reads-total rose 174178.5x (baseline 0.0228 to peak 3.97e+03).\nOther anomalies: ts-train-service_container-fs-writes-total rose 174178.5x; ts-auth-service_container-fs-reads-total rose 830.8x; ts-auth-service_container-fs-writes-total rose 830.8x; ts-train-service_container-fs-reads-bytes-total rose 741.6x; ts-train-service_container-fs-writes-bytes-total rose 741.6x.\nServices involved: ts-train-service, ts-auth-service, ts-preserve-other-service, ts-admin-user-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "disk",
+    "t_start": 1702399651,
+    "t_end": 1702400341
+  },
+  {
+    "entry_id": "ts-train-service_disk/4",
+    "summary": "Primary anomaly: ts-train-service_container-fs-reads-total rose 146942.8x (baseline 0.0262 to peak 3.85e+03).\nOther anomalies: ts-train-service_container-fs-writes-total rose 146942.8x; ts-consign-price-service_container-fs-reads-total rose 955.3x; ts-consign-price-service_container-fs-writes-total rose 955.3x; ts-auth-service_container-fs-reads-total rose 936.8x; ts-auth-service_container-fs-writes-total rose 936.8x.\nServices involved: ts-train-service, ts-consign-price-service, ts-auth-service, ts-route-plan-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "disk",
+    "t_start": 1702400655,
+    "t_end": 1702401345
+  },
+  {
+    "entry_id": "ts-train-service_disk/5",
+    "summary": "Primary anomaly: 10-192-15-226-9100_node-memory-active-bytes rose 491892.5x (baseline 138 to peak 6.77e+07).\nOther anomalies: ts-train-service_container-fs-reads-total rose 138216.2x; ts-train-service_container-fs-writes-total rose 138216.2x; ts-consign-price-service_container-memory-failures-total rose 895.5x; ts-route-plan-service_container-fs-reads-total rose 849.4x; ts-route-plan-service_container-fs-writes-total rose 849.4x.\nServices involved: 10-192-15-226-9100, ts-train-service, ts-consign-price-service, ts-route-plan-service, ts-admin-user-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "disk",
+    "t_start": 1702401627,
+    "t_end": 1702402317
+  },
+  {
+    "entry_id": "ts-train-service_loss/1",
+    "summary": "Primary anomaly: ts-train-service_container-memory-failures-total rose 1122.1x (baseline 2.99 to peak 3.36e+03).\nOther anomalies: ts-consign-price-service_container-memory-failures-total rose 448.1x; ts-train-service_istio-latency-99 rose 151.9x; ts-admin-travel-service_istio-latency-99 rose 82.3x; ts-travel2-service_istio-latency-99 rose 80.2x; ts-train-service_istio-latency-95 rose 77.8x.\nServices involved: ts-train-service, ts-consign-price-service, ts-admin-travel-service, ts-travel2-service, ts-travel-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "loss",
+    "t_start": 1693331291,
+    "t_end": 1693332221
+  },
+  {
+    "entry_id": "ts-train-service_loss/2",
+    "summary": "Primary anomaly: ts-train-service_istio-latency-99 rose 200.1x (baseline 0.0172 to peak 3.43).\nOther anomalies: ts-train-service_istio-latency-95 rose 158.3x; ts-train-service_istio-latency-90 rose 134.7x; ts-admin-travel-service_istio-latency-95 rose 66.9x; ts-admin-travel-service_istio-latency-99 rose 60.9x; ts-train-service_istio-latency-50 rose 49.4x.\nServices involved: ts-train-service, ts-admin-travel-service, ts-order-other-service, ts-consign-service, ts-seat-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "loss",
+    "t_start": 1693238446,
+    "t_end": 1693239376
+  },
+  {
+    "entry_id": "ts-train-service_loss/4",
+    "summary": "Primary anomaly: 192-168-93-129-9100_node-memory-active-bytes rose 39149.1x (baseline 1.11e+03 to peak 4.35e+07).\nOther anomalies: ts-train-service_container-memory-failures-total rose 498.2x; ts-consign-price-service_container-memory-failures-total rose 198.8x; ts-consign-service_container-memory-failures-total rose 137.8x; ts-inside-payment-service_container-memory-failures-total rose 131.2x; ts-train-service_istio-latency-99 rose 87.6x.\nServices involved: 192-168-93-129-9100, ts-train-service, ts-consign-price-service, ts-consign-service, ts-inside-payment-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "loss",
+    "t_start": 1693289833,
+    "t_end": 1693290763
+  },
+  {
+    "entry_id": "ts-train-service_loss/5",
+    "summary": "Primary anomaly: 192-168-93-129-9100_node-memory-active-bytes rose 322838.8x (baseline 208 to peak 6.72e+07).\nOther anomalies: 192-168-45-158-9100_node-memory-active-bytes rose 47870.7x; ts-station-service_container-memory-failures-total rose 425.4x; ts-assurance-service_container-memory-failures-total rose 247.0x; ts-order-other-service_container-memory-failures-total rose 199.6x; ts-train-service_istio-latency-99 rose 135.2x.\nServices involved: 192-168-93-129-9100, 192-168-45-158-9100, ts-station-service, ts-assurance-service, ts-order-other-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "loss",
+    "t_start": 1693314571,
+    "t_end": 1693315501
+  },
+  {
+    "entry_id": "ts-train-service_mem/1",
+    "summary": "Primary anomaly: ts-train-service_container-memory-failures-total rose 239.7x (baseline 1.08e+03 to peak 2.58e+05).\nOther anomalies: ts-preserve-service_container-memory-failures-total rose 178.4x; ts-config-service_container-memory-failures-total rose 142.0x; ts-inside-payment-service_container-memory-failures-total rose 75.1x; ts-train-service_container-cpu-system-seconds-total rose 67.8x; ts-food-map-service_container-memory-failures-total rose 62.7x.\nServices involved: ts-train-service, ts-preserve-service, ts-config-service, ts-inside-payment-service, ts-food-map-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "mem",
+    "t_start": 1693218517,
+    "t_end": 1693219447
+  },
+  {
+    "entry_id": "ts-train-service_mem/2",
+    "summary": "Primary anomaly: ts-train-service_container-memory-failures-total rose 31623.4x (baseline 2.9 to peak 9.17e+04).\nOther anomalies: ts-admin-travel-service_container-memory-failures-total rose 367.0x; ts-payment-service_container-memory-failures-total rose 351.2x; ts-train-service_istio-latency-99 rose 202.9x; ts-config-service_container-memory-failures-total rose 155.5x; ts-train-service_istio-latency-95 rose 127.8x.\nServices involved: ts-train-service, ts-admin-travel-service, ts-payment-service, ts-config-service, 192-168-93-129-9100.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "mem",
+    "t_start": 1693236774,
+    "t_end": 1693237704
+  },
+  {
+    "entry_id": "ts-train-service_mem/3",
+    "summary": "Primary anomaly: ts-train-service_container-memory-failures-total rose 203.8x (baseline 1.08e+03 to peak 2.19e+05).\nOther anomalies: ts-user-service_container-memory-failures-total rose 106.7x; ts-basic-service_container-memory-failures-total rose 95.5x; ts-preserve-service_container-memory-failures-total rose 77.2x; ts-order-other-service_container-memory-failures-total rose 75.9x; ts-inside-payment-service_container-memory-failures-total rose 62.4x.\nServices involved: ts-train-service, ts-user-service, ts-basic-service, ts-preserve-service, ts-order-other-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "mem",
+    "t_start": 1693263565,
+    "t_end": 1693264495
+  },
+  {
+    "entry_id": "ts-train-service_mem/4",
+    "summary": "Primary anomaly: ts-train-service_container-memory-failures-total rose 187.6x (baseline 1.2e+03 to peak 2.25e+05).\nOther anomalies: 192-168-29-237-9100_node-disk-writes-completed-total rose 57.2x; ts-train-service_container-cpu-system-seconds-total rose 40.9x; ts-food-map-service_container-memory-failures-total rose 36.0x; ts-inside-payment-service_container-memory-failures-total rose 34.2x; ts-travel2-service_container-memory-failures-total rose 30.5x.\nServices involved: ts-train-service, 192-168-29-237-9100, ts-food-map-service, ts-inside-payment-service, ts-travel2-service.",
+    "root_cause_service": "ts-train-service",
+    "fault_type": "mem",
+    "t_start": 1693288616,
+    "t_end": 1693289546
+  },
+  {
+    "entry_id": "ts-travel-service_cpu/1",
+    "summary": "Primary anomaly: 192-168-51-251-9100_node-memory-active-bytes rose 1717988.1x (baseline 69.4 to peak 1.19e+08).\nOther anomalies: ts-preserve-other-service_container-memory-failures-total rose 390.9x; ts-inside-payment-service_container-memory-failures-total rose 55.9x; ts-preserve-other-service_container-cpu-user-seconds-total rose 48.6x; ts-order-service_istio-latency-95 rose 33.7x; ts-train-service_container-memory-failures-total rose 30.1x.\nServices involved: 192-168-51-251-9100, ts-preserve-other-service, ts-inside-payment-service, ts-order-service, ts-train-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "cpu",
+    "t_start": 1693221299,
+    "t_end": 1693222229
+  },
+  {
+    "entry_id": "ts-travel-service_cpu/2",
+    "summary": "Primary anomaly: ts-contacts-service_container-memory-failures-total rose 500.7x (baseline 1.51 to peak 756).\nOther anomalies: ts-admin-basic-info-service_container-memory-failures-total rose 140.9x; ts-inside-payment-service_container-memory-failures-total rose 122.1x; ts-inside-payment-service_container-cpu-user-seconds-total rose 115.4x; ts-inside-payment-service_container-cpu-usage-seconds-total rose 90.7x; ts-notification-service_container-memory-failures-total rose 90.6x.\nServices involved: ts-contacts-service, ts-admin-basic-info-service, ts-inside-payment-service, ts-notification-service, ts-assurance-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "cpu",
+    "t_start": 1693239629,
+    "t_end": 1693240559
+  },
+  {
+    "entry_id": "ts-travel-service_cpu/3",
+    "summary": "Primary anomaly: ts-user-service_container-memory-failures-total rose 369.6x (baseline 1.44 to peak 532).\nOther anomalies: ts-notification-service_container-memory-failures-total rose 298.9x; ts-travel-service_container-memory-failures-total rose 242.6x; ts-station-service_container-memory-failures-total rose 149.1x; ts-security-service_container-memory-failures-total rose 94.7x; ts-order-service_container-memory-failures-total rose 58.2x.\nServices involved: ts-user-service, ts-notification-service, ts-travel-service, ts-station-service, ts-security-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "cpu",
+    "t_start": 1693266145,
+    "t_end": 1693267075
+  },
+  {
+    "entry_id": "ts-travel-service_cpu/4",
+    "summary": "Primary anomaly: ts-admin-travel-service_container-memory-failures-total rose 96.3x (baseline 13.5 to peak 1.3e+03).\nOther anomalies: ts-route-service_container-memory-failures-total rose 32.6x; ts-food-service_container-cpu-user-seconds-total rose 20.3x; ts-inside-payment-service_container-cpu-user-seconds-total rose 17.0x; ts-food-map-service_container-memory-failures-total rose 15.7x; ts-inside-payment-service_container-cpu-usage-seconds-total rose 14.0x.\nServices involved: ts-admin-travel-service, ts-route-service, ts-food-service, ts-inside-payment-service, ts-food-map-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "cpu",
+    "t_start": 1693291032,
+    "t_end": 1693291962
+  },
+  {
+    "entry_id": "ts-travel-service_delay/1",
+    "summary": "Primary anomaly: ts-admin-travel-service_container-memory-failures-total rose 309.8x (baseline 6.16 to peak 1.91e+03).\nOther anomalies: ts-consign-price-service_container-memory-failures-total rose 263.2x; ts-assurance-service_container-memory-failures-total rose 200.1x; ts-travel-service_container-memory-failures-total rose 171.1x; ts-notification-service_container-memory-failures-total rose 123.6x; ts-consign-service_container-memory-failures-total rose 123.6x.\nServices involved: ts-admin-travel-service, ts-consign-price-service, ts-assurance-service, ts-travel-service, ts-notification-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "delay",
+    "t_start": 1693203266,
+    "t_end": 1693204196
+  },
+  {
+    "entry_id": "ts-travel-service_delay/2",
+    "summary": "Primary anomaly: ts-order-other-service_container-memory-failures-total rose 177.7x (baseline 5.16 to peak 916).\nOther anomalies: ts-train-service_container-memory-failures-total rose 167.4x; ts-route-service_container-memory-failures-total rose 125.1x; ts-food-map-service_container-memory-failures-total rose 121.7x; ts-inside-payment-service_container-memory-failures-total rose 118.4x; ts-consign-service_container-memory-failures-total rose 84.8x.\nServices involved: ts-order-other-service, ts-train-service, ts-route-service, ts-food-map-service, ts-inside-payment-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "delay",
+    "t_start": 1693338552,
+    "t_end": 1693339482
+  },
+  {
+    "entry_id": "ts-travel-service_delay/3",
+    "summary": "Primary anomaly: ts-route-service_container-memory-failures-total rose 1946.2x (baseline 1.16 to peak 2.27e+03).\nOther anomalies: ts-travel-service_container-memory-failures-total rose 1330.4x; ts-station-service_istio-latency-95 rose 51.7x; ts-travel-service_istio-latency-50 rose 26.8x; ts-route-service_istio-latency-99 rose 25.8x; ts-train-service_istio-latency-99 rose 24.7x.\nServices involved: ts-route-service, ts-travel-service, ts-station-service, ts-train-service, ts-food-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "delay",
+    "t_start": 1693267422,
+    "t_end": 1693268352
+  },
+  {
+    "entry_id": "ts-travel-service_delay/5",
+    "summary": "Primary anomaly: 192-168-29-237-9100_node-memory-active-bytes rose 195369.0x (baseline 208 to peak 4.07e+07).\nOther anomalies: ts-route-service_container-memory-failures-total rose 130.1x; ts-admin-travel-service_container-memory-failures-total rose 67.7x; ts-train-service_container-memory-failures-total rose 66.8x; ts-auth-service_container-memory-failures-total rose 50.3x; ts-station-service_container-memory-failures-total rose 39.8x.\nServices involved: 192-168-29-237-9100, ts-route-service, ts-admin-travel-service, ts-train-service, ts-auth-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "delay",
+    "t_start": 1693316950,
+    "t_end": 1693317880
+  },
+  {
+    "entry_id": "ts-travel-service_disk/1",
+    "summary": "Primary anomaly: ts-travel-service_container-fs-reads-total rose 67595.0x (baseline 0.0349 to peak 2.36e+03).\nOther anomalies: ts-travel-service_container-fs-writes-total rose 67595.0x; ts-basic-service_container-fs-reads-total rose 1416.9x; ts-basic-service_container-fs-writes-total rose 1416.9x; ts-notification-service_container-fs-reads-total rose 809.0x; ts-notification-service_container-fs-writes-total rose 809.0x.\nServices involved: ts-travel-service, ts-basic-service, ts-notification-service, ts-user-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "disk",
+    "t_start": 1702383799,
+    "t_end": 1702384489
+  },
+  {
+    "entry_id": "ts-travel-service_disk/2",
+    "summary": "Primary anomaly: ts-travel-service_container-fs-reads-total rose 17164.8x (baseline 0.0858 to peak 1.47e+03).\nOther anomalies: ts-travel-service_container-fs-writes-total rose 17164.8x; ts-basic-service_container-fs-reads-total rose 1277.2x; ts-basic-service_container-fs-writes-total rose 1277.2x; ts-price-service_container-fs-reads-total rose 972.3x; ts-price-service_container-fs-writes-total rose 972.3x.\nServices involved: ts-travel-service, ts-basic-service, ts-price-service, ts-notification-service, ts-user-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "disk",
+    "t_start": 1702402635,
+    "t_end": 1702403325
+  },
+  {
+    "entry_id": "ts-travel-service_disk/3",
+    "summary": "Primary anomaly: ts-travel-service_container-fs-reads-total rose 95766.7x (baseline 0.0278 to peak 2.66e+03).\nOther anomalies: ts-travel-service_container-fs-writes-total rose 95766.7x; ts-basic-service_container-fs-reads-total rose 1191.5x; ts-basic-service_container-fs-writes-total rose 1191.5x; ts-price-service_container-fs-reads-total rose 904.8x; ts-price-service_container-fs-writes-total rose 904.8x.\nServices involved: ts-travel-service, ts-basic-service, ts-price-service, ts-user-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "disk",
+    "t_start": 1702403610,
+    "t_end": 1702404300
+  },
+  {
+    "entry_id": "ts-travel-service_disk/5",
+    "summary": "Primary anomaly: ts-travel-service_container-fs-reads-total rose 70123.6x (baseline 0.0361 to peak 2.53e+03).\nOther anomalies: ts-travel-service_container-fs-writes-total rose 70123.6x; ts-admin-travel-service_container-memory-failures-total rose 1738.6x; ts-user-service_container-fs-reads-total rose 768.0x; ts-user-service_container-fs-writes-total rose 768.0x; ts-price-service_container-fs-reads-total rose 662.9x.\nServices involved: ts-travel-service, ts-admin-travel-service, ts-user-service, ts-price-service, ts-notification-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "disk",
+    "t_start": 1702405600,
+    "t_end": 1702406290
+  },
+  {
+    "entry_id": "ts-travel-service_loss/2",
+    "summary": "Primary anomaly: 192-168-31-243-9100_node-memory-active-bytes rose 18350.1x (baseline 347 to peak 6.37e+06).\nOther anomalies: ts-route-service_container-memory-failures-total rose 52.7x; ts-admin-travel-service_container-memory-failures-total rose 51.5x; ts-food-map-service_container-memory-failures-total rose 50.7x; ts-config-service_container-cpu-user-seconds-total rose 42.8x; ts-config-service_container-cpu-usage-seconds-total rose 32.4x.\nServices involved: 192-168-31-243-9100, ts-route-service, ts-admin-travel-service, ts-food-map-service, ts-config-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "loss",
+    "t_start": 1693340917,
+    "t_end": 1693341847
+  },
+  {
+    "entry_id": "ts-travel-service_loss/3",
+    "summary": "Primary anomaly: ts-order-other-service_container-memory-failures-total rose 284.2x (baseline 1.44 to peak 408).\nOther anomalies: ts-admin-basic-info-service_container-memory-failures-total rose 183.6x; ts-inside-payment-service_container-memory-failures-total rose 123.3x; ts-basic-service_container-memory-failures-total rose 85.4x; ts-auth-service_container-memory-failures-total rose 60.7x; ts-config-service_container-memory-failures-total rose 44.3x.\nServices involved: ts-order-other-service, ts-admin-basic-info-service, ts-inside-payment-service, ts-basic-service, ts-auth-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "loss",
+    "t_start": 1693269826,
+    "t_end": 1693270756
+  },
+  {
+    "entry_id": "ts-travel-service_loss/4",
+    "summary": "Primary anomaly: ts-ticketinfo-service_container-memory-failures-total rose 127.1x (baseline 2.87 to peak 365).\nOther anomalies: ts-food-service_istio-latency-99 rose 114.6x; ts-food-service_istio-latency-95 rose 85.4x; ts-travel2-service_container-memory-failures-total rose 74.5x; ts-train-service_istio-latency-99 rose 40.0x; ts-train-service_container-memory-failures-total rose 38.4x.\nServices involved: ts-ticketinfo-service, ts-food-service, ts-travel2-service, ts-train-service, ts-order-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "loss",
+    "t_start": 1693294570,
+    "t_end": 1693295500
+  },
+  {
+    "entry_id": "ts-travel-service_loss/5",
+    "summary": "Primary anomaly: ts-travel2-service_container-memory-failures-total rose 67.0x (baseline 5.89 to peak 395).\nOther anomalies: ts-route-service_container-memory-failures-total rose 61.3x; ts-food-service_istio-latency-99 rose 60.3x; ts-consign-price-service_container-memory-failures-total rose 59.2x; ts-food-service_istio-latency-95 rose 54.5x; ts-route-service_istio-latency-99 rose 35.2x.\nServices involved: ts-travel2-service, ts-route-service, ts-food-service, ts-consign-price-service, ts-order-other-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "loss",
+    "t_start": 1693319258,
+    "t_end": 1693320188
+  },
+  {
+    "entry_id": "ts-travel-service_mem/1",
+    "summary": "Primary anomaly: ts-travel-service_container-memory-failures-total rose 124.0x (baseline 751 to peak 9.32e+04).\nOther anomalies: ts-travel2-service_container-memory-failures-total rose 90.1x; ts-payment-service_container-memory-failures-total rose 76.5x; ts-preserve-service_container-memory-failures-total rose 54.1x; ts-user-service_container-memory-failures-total rose 51.8x; ts-admin-basic-info-service_container-memory-failures-total rose 46.3x.\nServices involved: ts-travel-service, ts-travel2-service, ts-payment-service, ts-preserve-service, ts-user-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "mem",
+    "t_start": 1693361488,
+    "t_end": 1693362418
+  },
+  {
+    "entry_id": "ts-travel-service_mem/2",
+    "summary": "Primary anomaly: ts-travel-service_container-memory-failures-total rose 20121.9x (baseline 5.05 to peak 1.02e+05).\nOther anomalies: ts-auth-service_container-memory-failures-total rose 118.1x; ts-travel-service_container-cpu-system-seconds-total rose 51.1x; 192-168-29-237-9100_node-disk-writes-completed-total rose 46.6x; ts-admin-travel-service_container-memory-failures-total rose 31.2x; ts-food-service_istio-latency-95 rose 21.8x.\nServices involved: ts-travel-service, ts-auth-service, 192-168-29-237-9100, ts-admin-travel-service, ts-food-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "mem",
+    "t_start": 1693339736,
+    "t_end": 1693340666
+  },
+  {
+    "entry_id": "ts-travel-service_mem/4",
+    "summary": "Primary anomaly: ts-travel-service_container-memory-failures-total rose 239.0x (baseline 414 to peak 9.9e+04).\nOther anomalies: ts-station-service_container-memory-failures-total rose 196.2x; ts-order-other-service_container-memory-failures-total rose 148.6x; ts-consign-service_container-memory-failures-total rose 134.6x; ts-inside-payment-service_container-memory-failures-total rose 128.1x; ts-train-service_container-memory-failures-total rose 74.9x.\nServices involved: ts-travel-service, ts-station-service, ts-order-other-service, ts-consign-service, ts-inside-payment-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "mem",
+    "t_start": 1693348882,
+    "t_end": 1693349812
+  },
+  {
+    "entry_id": "ts-travel-service_mem/5",
+    "summary": "Primary anomaly: 192-168-25-221-9100_node-memory-active-bytes rose 3855358.7x (baseline 69.4 to peak 2.68e+08).\nOther anomalies: 192-168-80-141-9100_node-memory-active-bytes rose 239866.5x; 192-168-80-141-9100_node-disk-reads-completed-total rose 1898.4x; ts-notification-service_container-memory-failures-total rose 188.5x; 192-168-25-221-9100_node-disk-reads-completed-total rose 180.0x; ts-assurance-service_container-memory-failures-total rose 135.9x.\nServices involved: 192-168-25-221-9100, 192-168-80-141-9100, ts-notification-service, ts-assurance-service, ts-security-service.",
+    "root_cause_service": "ts-travel-service",
+    "fault_type": "mem",
+    "t_start": 1693362737,
+    "t_end": 1693363667
+  },
+  {
+    "entry_id": "user_cpu/1",
+    "summary": "Primary anomaly: user_istio-latency-99 rose 19.7x (baseline 0.00498 to peak 0.0982).\nOther anomalies: user_istio-latency-95 rose 19.1x; user_istio-latency-90 rose 18.1x; user_container-cpu-user-seconds-total rose 14.3x; user_container-memory-failures-total rose 12.6x; user_container-cpu-usage-seconds-total rose 8.3x.\nServices involved: user, carts-db, catalogue, orders-db, session-db.",
+    "root_cause_service": "user",
+    "fault_type": "cpu",
+    "t_start": 1693202762,
+    "t_end": 1693203452
+  },
+  {
+    "entry_id": "user_cpu/2",
+    "summary": "Primary anomaly: user_istio-latency-50 rose 13.4x (baseline 0.00384 to peak 0.0514).\nOther anomalies: user_istio-latency-99 rose 11.3x; user_istio-latency-90 rose 10.9x; user_istio-latency-95 rose 10.4x; user_container-cpu-user-seconds-total rose 9.9x; carts-db_container-memory-cache rose 6.0x.\nServices involved: user, carts-db, orders, rabbitmq, session-db.",
+    "root_cause_service": "user",
+    "fault_type": "cpu",
+    "t_start": 1693151547,
+    "t_end": 1693152237
+  },
+  {
+    "entry_id": "user_cpu/3",
+    "summary": "Primary anomaly: user_container-memory-failures-total rose 108.8x (baseline 1.13 to peak 123).\nOther anomalies: carts_container-memory-failures-total rose 105.9x; user_istio-latency-50 rose 14.4x; orders_istio-latency-50 rose 5.7x; 192-168-33-0-9100_node-memory-active-bytes rose 0 to 1.74e+07; catalogue-db_container-memory-failures-total rose 0 to 2.11.\nServices involved: user, carts, orders, 192-168-33-0-9100, catalogue-db.",
+    "root_cause_service": "user",
+    "fault_type": "cpu",
+    "t_start": 1693152318,
+    "t_end": 1693153008
+  },
+  {
+    "entry_id": "user_cpu/5",
+    "summary": "Primary anomaly: 192-168-2-165-9100_node-memory-active-bytes rose 387776.6x (baseline 138 to peak 5.34e+07).\nOther anomalies: user_container-memory-failures-total rose 34.3x; user_istio-latency-99 rose 12.2x; user_istio-latency-95 rose 10.1x; user_istio-latency-90 rose 10.0x; user_istio-latency-50 rose 9.5x.\nServices involved: 192-168-2-165-9100, user, orders, orders-db, carts-db.",
+    "root_cause_service": "user",
+    "fault_type": "cpu",
+    "t_start": 1693204658,
+    "t_end": 1693205348
+  },
+  {
+    "entry_id": "user_delay/1",
+    "summary": "Primary anomaly: user_istio-latency-50 rose 207.3x (baseline 0.00305 to peak 0.633).\nOther anomalies: user_istio-latency-90 rose 197.3x; user_istio-latency-95 rose 196.6x; user_container-memory-failures-total rose 153.0x; orders_istio-latency-50 rose 42.7x; orders_istio-latency-90 rose 39.1x.\nServices involved: user, orders, front-end, carts, 192-168-15-8-9100.",
+    "root_cause_service": "user",
+    "fault_type": "delay",
+    "t_start": 1693084222,
+    "t_end": 1693084912
+  },
+  {
+    "entry_id": "user_delay/2",
+    "summary": "Primary anomaly: user_istio-latency-90 rose 185.5x (baseline 0.00494 to peak 0.917).\nOther anomalies: user_istio-latency-50 rose 171.5x; user_istio-latency-95 rose 134.4x; user_istio-latency-99 rose 119.7x; orders_istio-latency-50 rose 40.9x; orders_istio-latency-90 rose 27.4x.\nServices involved: user, orders, front-end.",
+    "root_cause_service": "user",
+    "fault_type": "delay",
+    "t_start": 1693155346,
+    "t_end": 1693156036
+  },
+  {
+    "entry_id": "user_delay/4",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 129607.7x (baseline 138 to peak 1.78e+07).\nOther anomalies: user_istio-latency-95 rose 196.2x; user_istio-latency-90 rose 195.0x; user_istio-latency-50 rose 178.9x; user_istio-latency-99 rose 138.2x; user_container-memory-failures-total rose 61.1x.\nServices involved: 192-168-15-8-9100, user, orders, front-end.",
+    "root_cause_service": "user",
+    "fault_type": "delay",
+    "t_start": 1693157252,
+    "t_end": 1693157942
+  },
+  {
+    "entry_id": "user_delay/5",
+    "summary": "Primary anomaly: user_istio-latency-50 rose 176.5x (baseline 0.00308 to peak 0.544).\nOther anomalies: queue-master_container-memory-failures-total rose 113.3x; orders_istio-latency-50 rose 42.9x; front-end_istio-latency-90 rose 14.0x; carts_container-memory-failures-total rose 8.0x; rabbitmq_container-memory-failures-total rose 7.7x.\nServices involved: user, queue-master, orders, front-end, carts.",
+    "root_cause_service": "user",
+    "fault_type": "delay",
+    "t_start": 1693158023,
+    "t_end": 1693158713
+  },
+  {
+    "entry_id": "user_disk/1",
+    "summary": "Primary anomaly: user_container-memory-failures-total rose 560.6x (baseline 0.168 to peak 94.1).\nOther anomalies: user_container-memory-cache rose 180.7x; queue-master_container-memory-failures-total rose 111.6x; user_container-cpu-system-seconds-total rose 29.5x; 10-192-15-196-9100_node-disk-writes-completed-total rose 22.7x; catalogue_container-memory-failures-total rose 20.4x.\nServices involved: user, queue-master, 10-192-15-196-9100, catalogue, carts.",
+    "root_cause_service": "user",
+    "fault_type": "disk",
+    "t_start": 1702380743,
+    "t_end": 1702381433
+  },
+  {
+    "entry_id": "user_disk/2",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 1189.1x (baseline 0.774 to peak 921).\nOther anomalies: user_container-memory-failures-total rose 813.7x; user_container-memory-cache rose 180.7x; carts_container-memory-failures-total rose 118.7x; user_container-cpu-system-seconds-total rose 28.9x; 10-192-15-196-9100_node-disk-writes-completed-total rose 22.3x.\nServices involved: queue-master, user, carts, 10-192-15-196-9100.",
+    "root_cause_service": "user",
+    "fault_type": "disk",
+    "t_start": 1702381538,
+    "t_end": 1702382228
+  },
+  {
+    "entry_id": "user_disk/3",
+    "summary": "Primary anomaly: user_container-memory-cache rose 180.7x (baseline 1.23e+04 to peak 2.22e+06).\nOther anomalies: carts-db_container-memory-failures-total rose 34.8x; shipping_container-memory-failures-total rose 33.6x; user_container-cpu-system-seconds-total rose 30.0x; 10-192-15-196-9100_node-disk-writes-completed-total rose 22.1x; user_istio-latency-90 rose 9.6x.\nServices involved: user, carts-db, shipping, 10-192-15-196-9100, carts.",
+    "root_cause_service": "user",
+    "fault_type": "disk",
+    "t_start": 1702382327,
+    "t_end": 1702383017
+  },
+  {
+    "entry_id": "user_disk/5",
+    "summary": "Primary anomaly: user_container-memory-cache rose 180.7x (baseline 1.23e+04 to peak 2.22e+06).\nOther anomalies: user_container-cpu-system-seconds-total rose 29.0x; 10-192-15-196-9100_node-disk-writes-completed-total rose 22.1x; user_istio-latency-90 rose 9.9x; user_istio-latency-95 rose 9.8x; user_container-cpu-usage-seconds-total rose 8.4x.\nServices involved: user, 10-192-15-196-9100, orders-db, orders.",
+    "root_cause_service": "user",
+    "fault_type": "disk",
+    "t_start": 1702383894,
+    "t_end": 1702384584
+  },
+  {
+    "entry_id": "user_loss/1",
+    "summary": "Primary anomaly: user_istio-latency-99 rose 77.1x (baseline 0.00921 to peak 0.71).\nOther anomalies: user_istio-latency-95 rose 55.6x; user_istio-latency-90 rose 45.6x; orders_istio-latency-99 rose 11.6x; orders_istio-latency-90 rose 7.8x; orders_istio-latency-95 rose 7.6x.\nServices involved: user, orders, front-end, 192-168-33-39-9100.",
+    "root_cause_service": "user",
+    "fault_type": "loss",
+    "t_start": 1693220661,
+    "t_end": 1693221348
+  },
+  {
+    "entry_id": "user_loss/3",
+    "summary": "Primary anomaly: orders_istio-latency-50 rose 9.0x (baseline 0.0165 to peak 0.149).\nOther anomalies: 192-168-18-57-9100_node-memory-active-bytes rose 0 to 8.11e+06; 192-168-26-82-9100_node-disk-read-bytes-total rose 0 to 1.83e+05; 192-168-26-82-9100_node-disk-reads-completed-total rose 0 to 31.9; 192-168-53-168-9100_node-disk-read-bytes-total rose 0 to 1.79e+03; 192-168-53-168-9100_node-disk-reads-completed-total rose 0 to 0.0168.\nServices involved: orders, 192-168-18-57-9100, 192-168-26-82-9100, 192-168-53-168-9100, 192-168-77-58-9100.",
+    "root_cause_service": "user",
+    "fault_type": "loss",
+    "t_start": 1693254138,
+    "t_end": 1693254828
+  },
+  {
+    "entry_id": "user_loss/4",
+    "summary": "Primary anomaly: user_istio-latency-99 rose 73.6x (baseline 0.00836 to peak 0.615).\nOther anomalies: user_istio-latency-95 rose 59.3x; user_istio-latency-90 rose 44.8x; 192-168-76-116-9100_node-disk-writes-completed-total rose 17.2x; user_container-memory-failures-total rose 15.9x; front-end_container-memory-failures-total rose 10.7x.\nServices involved: user, 192-168-76-116-9100, front-end, orders, user-db.",
+    "root_cause_service": "user",
+    "fault_type": "loss",
+    "t_start": 1693164082,
+    "t_end": 1693164772
+  },
+  {
+    "entry_id": "user_loss/5",
+    "summary": "Primary anomaly: user_istio-latency-95 rose 49.2x (baseline 0.00546 to peak 0.268).\nOther anomalies: user_istio-latency-90 rose 44.9x; orders_istio-latency-50 rose 5.8x; 192-168-61-95-9100_node-memory-inactive-bytes rose 4.2x; 192-168-2-165-9100_node-memory-active-bytes rose 0 to 5.41e+07; payment_container-memory-failures-total rose 0 to 3.49.\nServices involved: user, orders, 192-168-61-95-9100, 192-168-2-165-9100, payment.",
+    "root_cause_service": "user",
+    "fault_type": "loss",
+    "t_start": 1693221434,
+    "t_end": 1693222124
+  },
+  {
+    "entry_id": "user_mem/1",
+    "summary": "Primary anomaly: 192-168-15-8-9100_node-memory-active-bytes rose 79121.1x (baseline 1.03e+03 to peak 8.17e+07).\nOther anomalies: user_container-memory-failures-total rose 4532.1x; user_istio-latency-95 rose 451.6x; user_istio-latency-90 rose 424.6x; user_istio-latency-99 rose 351.5x; user_istio-latency-50 rose 72.9x.\nServices involved: 192-168-15-8-9100, user, front-end, 192-168-76-116-9100.",
+    "root_cause_service": "user",
+    "fault_type": "mem",
+    "t_start": 1693085357,
+    "t_end": 1693085933
+  },
+  {
+    "entry_id": "user_mem/2",
+    "summary": "Primary anomaly: queue-master_container-memory-failures-total rose 464.0x (baseline 2.74 to peak 1.27e+03).\nOther anomalies: user_istio-latency-95 rose 236.4x; user_istio-latency-99 rose 207.7x; user_istio-latency-90 rose 189.2x; catalogue_istio-latency-99 rose 59.9x; user_istio-latency-50 rose 59.7x.\nServices involved: queue-master, user, catalogue, orders, front-end.",
+    "root_cause_service": "user",
+    "fault_type": "mem",
+    "t_start": 1693205428,
+    "t_end": 1693206118
+  },
+  {
+    "entry_id": "user_mem/4",
+    "summary": "Primary anomaly: 192-168-18-57-9100_node-memory-active-bytes rose 117769.4x (baseline 138 to peak 1.62e+07).\nOther anomalies: queue-master_container-memory-failures-total rose 440.4x; user_istio-latency-50 rose 43.1x; user_container-memory-rss rose 35.2x; user_container-memory-usage-bytes rose 34.0x; user_container-memory-working-set-bytes rose 34.0x.\nServices involved: 192-168-18-57-9100, queue-master, user, payment, front-end.",
+    "root_cause_service": "user",
+    "fault_type": "mem",
+    "t_start": 1693253367,
+    "t_end": 1693254057
+  },
+  {
+    "entry_id": "user_mem/5",
+    "summary": "Primary anomaly: user_container-memory-failures-total rose 4248.6x (baseline 5.97 to peak 2.53e+04).\nOther anomalies: carts-db_container-cpu-user-seconds-total rose 234.1x; user_istio-request-total rose 144.0x; carts_istio-request-total rose 94.0x; user_container-cpu-system-seconds-total rose 92.3x; carts_container-memory-failures-total rose 88.2x.\nServices involved: user, carts-db, carts, payment, orders.",
+    "root_cause_service": "user",
+    "fault_type": "mem",
+    "t_start": 1693161028,
+    "t_end": 1693161718
   }
 ]
