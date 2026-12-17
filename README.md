@@ -1,184 +1,71 @@
 # RAG-Based Fault Diagnosis Assistant for Microservice Systems
 
-A Retrieval-Augmented Generation (RAG) based system for Root Cause Analysis (RCA) in microservice environments. This project compares **Vector Retrieval** and **Vectorless Retrieval** to determine which retrieval strategy provides more accurate and explainable fault diagnosis.
+A research prototype comparing embedding-based vector retrieval with a symptom-indexed lexical tree for microservice incident diagnosis.
 
----
+## Pipeline
 
-## Overview
+1. Load RCAEval case folders.
+2. Detect anomalies in metrics and group them into incidents.
+3. Build label-free incident summaries from observable telemetry.
+4. Split cases into history and test sets.
+5. Build the knowledge base from history cases only.
+6. Retrieve similar history using vector or vectorless retrieval.
+7. Generate ranked service hypotheses with an LLM.
+8. Evaluate against held-out ground-truth labels.
 
-Modern microservice applications generate large amounts of telemetry data, including logs, metrics, and distributed traces. Identifying the root cause of failures from this data is challenging and time-consuming.
+## Methodological safeguards
 
-This project develops a RAG-based diagnosis assistant that:
+- History and test sets are disjoint and saved splits are checked against the current case inventory.
+- The same longest-detected-incident rule is used for history and test. Injection time is not used to select the primary incident.
+- Vectorless grouping is based on observable summary features, never ground-truth service or fault labels.
+- Ground-truth labels are excluded from the diagnosis prompt.
+- Injection timestamps are used only by the separate anomaly-detection diagnostic script.
+- Citation-label agreement is reported only as a proxy. It is not semantic faithfulness.
+- Preserve prior result CSVs and split files before changing experimental settings.
 
-- Detects anomalies from telemetry data.
-- Retrieves relevant historical incidents.
-- Uses a Large Language Model (LLM) to diagnose the root cause.
-- Compares vector and vectorless retrieval strategies using the RCAEval benchmark.
+## Structure
 
----
+The Python modules are at repository root: `data_loader.py`, `data_split.py`,
+`anamoly_detection.py`, `incident_summary.py`, `knowledge_base.py`,
+`vector_retrieval.py`, `vectorless_retrieval.py`, `Diagnosis.py`,
+`Evaluate.py`, and `run_anamoly_detection.py`.
 
-## Objectives
+## Setup (Windows PowerShell)
 
-- Develop a RAG-based fault diagnosis assistant.
-- Compare Vector Retrieval and Vectorless Retrieval.
-- Generate explainable root-cause diagnoses.
-- Evaluate performance using standard RCAEval metrics.
+Python 3.11 is recommended.
 
----
-
-## Project Architecture
-
-```
-Telemetry
-    │
-    ▼
-Dataset Loader
-    │
-    ▼
-Anomaly Detection
-    │
-    ▼
-Incident Summary
-    │
-    ▼
-Knowledge Base
-    │
-    ├──────────────┐
-    ▼              ▼
-Vector         Vectorless
-Retrieval      Retrieval
-    │              │
-    └──────┬───────┘
-           ▼
-      Prompt Builder
-           ▼
-      Llama 3.3 (Ollama)
-           ▼
-Root Cause + Explanation
-           ▼
-      Performance Evaluation
+```powershell
+conda create -n rca python=3.11 -y
+conda activate rca
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+ollama pull llama3.2:3b
 ```
 
----
+Place the dataset under `data/RE1/`. Evaluate each available dataset separately:
 
-## Features
-
-- RCAEval Dataset Support
-- Rolling Z-Score Anomaly Detection
-- Incident Formation
-- Retrieval Window Generation
-- Vector Retrieval using FAISS
-- Vectorless Hierarchical Retrieval
-- Llama 3.3 Integration via Ollama
-- Citation-Based Explanations
-- AC@1, AC@3 and Avg@5 Evaluation
-
----
-
-## Tech Stack
-
-### Programming Language
-
-- Python 3.11+
-
-### Libraries
-
-- Pandas
-- NumPy
-- FAISS
-- LangChain
-- Sentence Transformers
-- Ollama
-- Hugging Face Transformers
-
-### Dataset
-
-- RCAEval Benchmark
-
-### LLM
-
-- Llama 3.3 8B (Local via Ollama)
-
----
-
-## Repository Structure
-
-```
-rag-rca-assistant/
-│
-├── data/
-│
-├── docs/
-│
-├── src/
-│   ├── data_loader.py
-│   ├── anomaly_detection.py
-│   ├── run_anomaly_detection.py
-│   ├── knowledge_base.py
-│   ├── vector_index.py
-│   ├── vectorless_index.py
-│   ├── retriever.py
-│   ├── prompt_builder.py
-│   ├── llm.py
-│   ├── evaluation.py
-│   └── main.py
-│
-├── tests/
-│
-├── notebooks/
-│
-├── requirements.txt
-│
-└── README.md
+```powershell
+python Evaluate.py "data/RE1/RE1-OB" --model llama3.2:3b
+python Evaluate.py "data/RE1/RE1-SS" --model llama3.2:3b
 ```
 
----
+Use `--limit 3` for a smoke test only. Do not report smoke-test scores as final results.
 
-## Workflow
+Anomaly detector diagnostic:
 
-1. Load RCAEval dataset
-2. Detect anomalies using rolling Z-score
-3. Form incidents
-4. Create retrieval windows
-5. Build knowledge base
-6. Retrieve similar historical incidents
-7. Generate diagnosis using Llama 3.3
-8. Evaluate using RCAEval metrics
+```powershell
+python run_anamoly_detection.py --dataset-root "data/RE1/RE1-OB"
+```
 
----
+## Metrics
 
-## Evaluation Metrics
+- AC@1, AC@3, AC@5: whether the correct root-cause service appears in the first k predictions.
+- Avg@5: mean of cumulative AC@1 through AC@5. This is not the same as AC@5.
+- Citation agreement proxy: fraction of cited historical entries whose stored service label matches the model's top prediction. This is a label-agreement proxy, not proof that the cited text semantically supports the answer.
+- Citation coverage: cited evidence references divided by retrieved evidence count.
 
-- AC@1
-- AC@3
-- Avg@5
-- Explanation Quality
-- Retrieval Latency
+Do not compare results produced with different splits, prompts, models, dataset subsets, or detector settings as one controlled experiment.
 
----
+## Vectorless method scope
 
-## Team Members
-
-| Name | Responsibility |
-|------|----------------|
-| Member 1 | Dataset Preparation & Anomaly Detection |
-| Member 2 | Knowledge Base & Vector Retrieval |
-| Member 3 | Vectorless Retrieval |
-| Member 4 | LLM Integration & Evaluation |
-
----
-
-## Future Improvements
-
-- Fine-tuned embedding models
-- Hybrid retrieval
-- Real-time streaming support
-- Knowledge Graph integration
-- Multi-agent diagnosis
-- Production deployment with Kubernetes
-
----
-
-## License
-
-This project is developed for academic research and educational purposes.
+The vectorless retriever is a deterministic symptom-indexed tree with lexical ranking and an optional LLM branch chooser. It does not perform recursive summarization and should not be described as RAPTOR.
