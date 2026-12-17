@@ -1,113 +1,107 @@
-"""
-Vectorless retrieval -- retrieval MODE 2 (structure-aware). Your contribution.
+"""Label-independent hierarchical lexical retrieval.
 
-Instead of embedding incidents into vectors and comparing similarity, this
-mode organizes the knowledge base into a TREE and has the LLM navigate it,
-the way a reader uses a table of contents (this is the RAPTOR idea, applied
-to fault diagnosis).
-
-Tree shape (built from the HISTORY entries, using their known labels):
-
-    root
-    |- adservice
-    |   |- cpu   -> [adservice_cpu/1, adservice_cpu/2, ...]
-    |   \\- mem   -> [adservice_mem/1, ...]
-    |- cartservice
-    |   |- cpu   -> [...]
-    ...
-
-Navigation (Algorithm 1 in the proposal):
-    node = root
-    while node is not a leaf:
-        show the child headings + the query summary to the LLM
-        node = the child the LLM judges most relevant
-    return the incidents in that leaf
-
-Only the query's SUMMARY TEXT is used to navigate -- never its label (which
-is unknown at test time). The headings come from the history labels, which is
-legitimate because history is the known knowledge base.
-
-Same interface as VectorRetriever: retrieve(query_summary, k) -> [(entry, score)].
-So the diagnosis engine treats both modes identically, which is what makes the
-comparison fair.
-
-The 'chooser' (which child to descend into) is swappable. The default uses a
-local LLM via Ollama; a keyword chooser is provided for testing without an LLM.
+The tree is derived only from observable incident-summary text. Ground-truth
+root-cause service and fault labels are never used to build or navigate it.
+This is a deterministic symptom-indexed tree with lexical ranking, not RAPTOR.
 """
 from __future__ import annotations
 
+import re
+from collections import Counter
 from dataclasses import dataclass, field
 
 from knowledge_base import KBEntry, load_kb
+
+_TOKEN_RE = re.compile(r"[a-z][a-z0-9_+-]*", re.I)
+_STOP = {"the", "and", "with", "from", "that", "this", "were", "was",
+         "into", "during", "after", "before", "around", "services",
+         "service", "baseline", "peak", "other", "anomalies"}
+
+
+def _tokens(text: str) -> list[str]:
+    return [t.lower() for t in _TOKEN_RE.findall(text) if t.lower() not in _STOP]
+
+
+def _signal_key(summary: str) -> str:
+    """Extract an observable metric family and direction from the summary."""
+    first = summary.splitlines()[0] if summary else ""
+    metric_match = re.search(r"Primary anomaly:\s*([\w.-]+)", first, re.I)
+    direction_match = re.search(r"\b(rose|fell|increased|decreased)\b", first, re.I)
+    metric = metric_match.group(1).lower() if metric_match else "unspecified_metric"
+    direction = direction_match.group(1).lower() if direction_match else "unspecified_direction"
+    # Remove service identity from the metric name; retain its metric family.
+    metric = metric.rsplit("_", 1)[-1] if "_" in metric else metric
+    return f"{metric} | {direction}"
 
 
 @dataclass
 class TreeNode:
     heading: str
     children: list["TreeNode"] = field(default_factory=list)
-    entries: list[KBEntry] = field(default_factory=list)  # only at leaves
+    entries: list[KBEntry] = field(default_factory=list)
 
     def is_leaf(self) -> bool:
         return not self.children
 
 
 def build_tree(entries: list[KBEntry]) -> TreeNode:
-    """root -> service -> fault -> [entries]."""
-    by_service: dict[str, dict[str, list[KBEntry]]] = {}
-    for e in entries:
-        by_service.setdefault(e.root_cause_service, {}) \
-                  .setdefault(e.fault_type, []).append(e)
-
+    """Build root -> observable symptom group -> entries; never inspect labels."""
     root = TreeNode("root")
-    for svc in sorted(by_service):
-        svc_node = TreeNode(svc)
-        for flt in sorted(by_service[svc]):
-            svc_node.children.append(TreeNode(flt, entries=by_service[svc][flt]))
-        root.children.append(svc_node)
+    groups: dict[str, list[KBEntry]] = {}
+    for entry in entries:
+        groups.setdefault(_signal_key(entry.summary), []).append(entry)
+    for heading in sorted(groups):
+        root.children.append(TreeNode(heading, entries=sorted(
+            groups[heading], key=lambda e: e.entry_id)))
     return root
 
 
-# ---- choosers (decide which child heading to descend into) ----
+def _lexical_score(query: str, document: str) -> float:
+    q = Counter(_tokens(query))
+    d = Counter(_tokens(document))
+    if not q or not d:
+        return 0.0
+    overlap = sum(min(count, d[token]) for token, count in q.items())
+    # Bounded overlap score; deterministic and independent of labels.
+    return overlap / max(1, sum(q.values()))
+
 
 def keyword_chooser(query: str, headings: list[str]) -> str:
-    """No-LLM stand-in: pick the heading mentioned most in the query text.
-    Good enough to test navigation mechanics."""
-    ql = query.lower()
-    scored = sorted(headings, key=lambda h: ql.count(h.lower()), reverse=True)
-    return scored[0] if ql.count(scored[0].lower()) > 0 else headings[0]
+    if not headings:
+        raise ValueError("No child headings available")
+    q = set(_tokens(query))
+    def score(h: str) -> tuple[int, str]:
+        return (len(q.intersection(_tokens(h))), h)
+    return max(headings, key=score)
 
 
-def make_ollama_chooser(model: str = "llama3.1:8b"):
-    """Default chooser: ask a local LLM which heading is most relevant.
-    Set `model` to whatever tag you pulled in Ollama (e.g. the proposal's
-    Llama model). Requires `pip install ollama` and Ollama running."""
+def make_ollama_chooser(model: str = "llama3.2:3b"):
     import ollama
 
     def choose(query: str, headings: list[str]) -> str:
+        if not headings:
+            raise ValueError("No child headings available")
         prompt = (
-            "An incident was observed with these symptoms:\n"
-            f"{query}\n\n"
-            "Which ONE of the following categories is the most likely match?\n"
-            f"Options: {', '.join(headings)}\n"
-            "Answer with exactly one option name and nothing else."
+            "Choose the symptom category best supported by the telemetry. "
+            "Do not infer a root-cause label. Return exactly one listed option.\n"
+            f"Telemetry summary:\n{query[:5000]}\n"
+            f"Options: {headings}\nOption:"
         )
-        resp = ollama.generate(model=model, prompt=prompt)
-        text = resp["response"].strip().lower()
-        for h in headings:                    # tolerant match
-            if h.lower() in text:
-                return h
-        return headings[0]                    # fallback
-
+        answer = ollama.generate(model=model, prompt=prompt)["response"].strip()
+        for heading in headings:
+            if answer.casefold() == heading.casefold():
+                return heading
+        # Invalid LLM output must not silently select the first branch.
+        return keyword_chooser(query, headings)
     return choose
 
 
 class VectorlessRetriever:
-    def __init__(self, choose_fn=None, model: str = "llama3.1:8b"):
-        # choose_fn=None -> real LLM via Ollama (lazy). Inject one for tests.
+    def __init__(self, choose_fn=None, model: str = "llama3.2:3b"):
         self._choose_fn = choose_fn
         self._model = model
         self.tree: TreeNode | None = None
-        self.last_path: list[str] = []        # headings taken on the last query
+        self.last_path: list[str] = []
 
     def _chooser(self):
         if self._choose_fn is None:
@@ -115,35 +109,35 @@ class VectorlessRetriever:
         return self._choose_fn
 
     def build(self, entries: list[KBEntry]) -> "VectorlessRetriever":
-        self.tree = build_tree(entries)
+        self.tree = build_tree(list(entries))
         return self
 
     def retrieve(self, query_summary: str, k: int = 5) -> list[tuple[KBEntry, float]]:
         if self.tree is None:
             raise RuntimeError("call build() first")
-        choose = self._chooser()
-        node = self.tree
-        self.last_path = []
-        while not node.is_leaf():
-            headings = [c.heading for c in node.children]
-            chosen = choose(query_summary, headings)
-            self.last_path.append(chosen)
-            node = next((c for c in node.children if c.heading == chosen),
-                        node.children[0])
-        # vectorless has no similarity score; report 1.0 for interface parity
-        return [(e, 1.0) for e in node.entries[:k]]
+        if k <= 0:
+            raise ValueError("k must be positive")
+        if not self.tree.children:
+            return []
+        headings = [c.heading for c in self.tree.children]
+        chosen = self._chooser()(query_summary, headings)
+        node = next((c for c in self.tree.children if c.heading == chosen), None)
+        if node is None:
+            node = next(c for c in self.tree.children
+                        if c.heading == keyword_chooser(query_summary, headings))
+        self.last_path = [node.heading]
+        ranked = sorted(
+            ((entry, _lexical_score(query_summary, entry.summary)) for entry in node.entries),
+            key=lambda pair: (-pair[1], pair[0].entry_id),
+        )
+        return ranked[:k]
 
 
 if __name__ == "__main__":
     entries = load_kb("knowledge_base.json")
-    print(f"Loaded {len(entries)} KB entries. Building tree...")
-    r = VectorlessRetriever(model="llama3.2:3b").build(entries)
-
-    q = entries[0]
-    print(f"\nQuery = {q.entry_id} (true: {q.root_cause_service}, {q.fault_type})")
-    print("Navigating tree with the LLM...")
-    results = r.retrieve(q.summary, k=5)
-    print(f"Path taken: root -> {' -> '.join(r.last_path)}")
-    print("Retrieved incidents:")
-    for e, _ in results:
-        print(f"  {e.entry_id:<24} ({e.root_cause_service}, {e.fault_type})")
+    retriever = VectorlessRetriever(model="llama3.2:3b").build(entries)
+    if entries:
+        results = retriever.retrieve(entries[0].summary, k=5)
+        print("Path:", " -> ".join(retriever.last_path))
+        for entry, score in results:
+            print(f"{score:.3f} {entry.entry_id}")
