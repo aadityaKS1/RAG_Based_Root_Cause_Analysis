@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+vector_index/
+knowledge_base_*.json
+split_*.json
+evaluation_results_*.csv
+anomaly_detection_report_*.csv
