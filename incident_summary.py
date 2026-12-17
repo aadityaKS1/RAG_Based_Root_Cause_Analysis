@@ -204,6 +204,7 @@ def rank_incidents(incidents: list[Incident]) -> list[Incident]:
     return sorted(
         incidents,
         key=lambda inc: (
+            bool(inc.affected_services and inc.affected_services[0].startswith("node:")),
             -inc.severity,
             -len({metric_family(c) for c in inc.affected_columns}),
             -len(inc.affected_columns),
