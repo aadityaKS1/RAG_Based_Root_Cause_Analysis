@@ -1,13 +1,15 @@
 """Controlled evaluation of no-retrieval, vector, and vectorless diagnosis."""
 from __future__ import annotations
+
 import argparse
 import csv
 import os
+
 from data_loader import discover_cases, Case
 from anamoly_detection import detect_anomalous_points, form_incidents
-from incident_summary import build_incident_summary
+from incident_summary import build_case_summary
 from data_split import get_or_create_split, dataset_tag
-from knowledge_base import build_knowledge_base, _pick_representative
+from knowledge_base import build_knowledge_base
 from vector_retrieval import VectorRetriever
 from vectorless_retrieval import VectorlessRetriever
 from Diagnosis import DiagnosisEngine
@@ -26,7 +28,6 @@ def ac_at_k(ranked: list[str], true: str, k: int) -> float:
 
 
 def avg_at_k(ranked: list[str], true: str, k: int = 5) -> float:
-    """Mean of cumulative AC@1..AC@k; distinct from AC@k."""
     return sum(ac_at_k(ranked, true, j) for j in range(1, k + 1)) / k
 
 
@@ -42,16 +43,16 @@ def citation_agreement_proxy(dx, retrieved) -> float | None:
 
 
 def build_query(case: Case, buffer_seconds: int = 60) -> str | None:
+    """Build test query with the same label-free pipeline used for KB entries."""
     df = case.load_metrics()
     anomalies = detect_anomalous_points(
-        df, window=WINDOW, theta=THETA, min_columns=MIN_COLUMNS)
+        df, window=WINDOW, theta=THETA, min_columns=MIN_COLUMNS
+    )
     incidents = form_incidents(anomalies, gap_seconds=GAP_SECONDS)
-    if not incidents:
-        return None
-    incident = _pick_representative(incidents)
-    return build_incident_summary(
-        incident, df, buffer_seconds=buffer_seconds,
-        logs_df=case.load_logs(), traces_df=case.load_traces())
+    return build_case_summary(
+        incidents, df, buffer_seconds=buffer_seconds, max_incidents=5,
+        logs_df=case.load_logs(), traces_df=case.load_traces(),
+    )
 
 
 def run_evaluation(dataset_root: str, model: str = MODEL, k: int = 5,
@@ -62,7 +63,18 @@ def run_evaluation(dataset_root: str, model: str = MODEL, k: int = 5,
         raise ValueError("k must be at least 1")
     tag = dataset_tag(dataset_root)
     split_path = split_path or f"split_{tag}.json"
-    out_csv = out_csv or f"evaluation_results_{tag}.csv"
+    if out_csv is None:
+        prefix = "evaluation_smoke" if limit is not None else "evaluation_results"
+        base = f"{prefix}_{tag}"
+        out_csv = f"{base}.csv"
+        if os.path.exists(out_csv):
+            suffix = "_corrected" if limit is None else "_smoke_rerun"
+            candidate = f"{base}{suffix}.csv"
+            counter = 2
+            while os.path.exists(candidate):
+                candidate = f"{base}{suffix}_{counter}.csv"
+                counter += 1
+            out_csv = candidate
     cases = discover_cases(dataset_root)
     if not cases:
         raise RuntimeError(f"No cases found under {dataset_root!r}")
@@ -73,11 +85,13 @@ def run_evaluation(dataset_root: str, model: str = MODEL, k: int = 5,
         test_cases = test_cases[:limit]
     print(f"{len(cases)} cases -> {len(history_cases)} history, {len(test_cases)} test")
 
-    kb = build_knowledge_base(history_cases, buffer_seconds=buffer_seconds, verbose=False)
+    kb = build_knowledge_base(history_cases, buffer_seconds=buffer_seconds, verbose=True)
     if not kb:
         raise RuntimeError("History split produced an empty knowledge base.")
     vector = VectorRetriever(embed_fn=vector_embed_fn).build(kb)
-    vectorless = VectorlessRetriever(choose_fn=vectorless_choose_fn, model=model).build(kb)
+    vectorless = VectorlessRetriever(
+        choose_fn=vectorless_choose_fn, model=model
+    ).build(kb)
     engine = DiagnosisEngine(llm_fn=llm_fn, model=model)
     configs = ("no_retrieval", "vector", "vectorless")
     rows = []
@@ -88,24 +102,34 @@ def run_evaluation(dataset_root: str, model: str = MODEL, k: int = 5,
             query = build_query(case, buffer_seconds)
             if not query:
                 skipped += 1
+                print(f"[skip] {case.service_fault_dir}/{case.case_id}: no incidents detected")
                 continue
-            row = {"dataset": tag, "case": f"{case.service_fault_dir}/{case.case_id}",
-                   "true_service": case.root_cause_service, "true_fault": case.fault_type}
+            row = {
+                "dataset": tag,
+                "case": f"{case.service_fault_dir}/{case.case_id}",
+                "true_service": case.root_cause_service,
+                "true_fault": case.fault_type,
+            }
             for cfg in configs:
                 retrieved = [] if cfg == "no_retrieval" else (
                     vector.retrieve(query, k=k) if cfg == "vector"
-                    else vectorless.retrieve(query, k=k))
+                    else vectorless.retrieve(query, k=k)
+                )
                 diagnosis = engine.diagnose(query, retrieved)
                 ranked = diagnosis.ranked_services
                 row[f"{cfg}_pred"] = ranked[0] if ranked else "unknown"
                 for cutoff in (1, 3, 5):
-                    row[f"{cfg}_ac{cutoff}"] = ac_at_k(ranked, case.root_cause_service, cutoff)
+                    row[f"{cfg}_ac{cutoff}"] = ac_at_k(
+                        ranked, case.root_cause_service, cutoff
+                    )
                 row[f"{cfg}_avg5"] = avg_at_k(ranked, case.root_cause_service, 5)
                 proxy = citation_agreement_proxy(diagnosis, retrieved)
                 row[f"{cfg}_citation_agreement_proxy"] = "" if proxy is None else proxy
+                valid_evidence_ids = {f"E{i+1}" for i in range(len(retrieved))}
+                cited_valid = set(diagnosis.citations) & valid_evidence_ids
                 row[f"{cfg}_citation_coverage"] = (
-                    len(set(c for c in diagnosis.citations if c.startswith("E")
-                             and c[1:].isdigit())) / len(retrieved) if retrieved else 0.0)
+                    len(cited_valid) / len(retrieved) if retrieved else 0.0
+                )
             rows.append(row)
             print(f"[{n}/{len(test_cases)}] {row['case']}: "
                   f"vector AC@1={row['vector_ac1']:.0f}, "
@@ -146,21 +170,18 @@ def _print_report(rows, configs):
               f"agreement proxy={_mean(proxy_vals):.3f}")
 
 
-def _print_per_dataset_summary(all_rows, configs):
-    for dataset in sorted({r["dataset"] for r in all_rows}):
-        subset = [r for r in all_rows if r["dataset"] == dataset]
-        print(f"{dataset} (n={len(subset)}): " + ", ".join(
-            f"{cfg} AC@1={_mean([r[f'{cfg}_ac1'] for r in subset]):.3f}"
-            for cfg in configs))
-
-
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="Evaluate no-retrieval, vector, and vectorless diagnosis."
+    )
     parser.add_argument("dataset_root", nargs="*", default=["data/RE1/RE1-OB"])
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--k", type=int, default=5)
-    parser.add_argument("--limit", type=int)
+    parser.add_argument("--limit", type=int, help="Smoke-test limit; do not report as final.")
+    parser.add_argument("--output", help="Output CSV path (default: evaluation_results_<dataset>.csv).")
+    parser.add_argument("--split", help="Saved split JSON path.")
     args = parser.parse_args()
+
     all_rows = []
     configs = ("no_retrieval", "vector", "vectorless")
     for root in args.dataset_root:
@@ -168,14 +189,13 @@ if __name__ == "__main__":
             print(f"[skip] Dataset folder not found: {root}")
             continue
         try:
-            all_rows.extend(run_evaluation(root, model=args.model, k=args.k, limit=args.limit))
+            output = args.output if len(args.dataset_root) == 1 else None
+            split = args.split if len(args.dataset_root) == 1 else None
+            all_rows.extend(run_evaluation(
+                root, model=args.model, k=args.k, limit=args.limit,
+                out_csv=output, split_path=split,
+            ))
         except Exception as exc:
             print(f"[error] {root}: {exc}")
     if not all_rows:
         raise SystemExit("No datasets produced results. Check dataset paths and logs above.")
-    if len(args.dataset_root) > 1:
-        _print_per_dataset_summary(all_rows, configs)
-        with open("evaluation_results_combined.csv", "w", newline="", encoding="utf-8") as fh:
-            writer = csv.DictWriter(fh, fieldnames=list(all_rows[0]))
-            writer.writeheader()
-            writer.writerows(all_rows)

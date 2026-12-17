@@ -1,8 +1,7 @@
-"""Label-independent hierarchical lexical retrieval.
+"""Label-independent symptom-indexed lexical retrieval.
 
-The tree is derived only from observable incident-summary text. Ground-truth
-root-cause service and fault labels are never used to build or navigate it.
-This is a deterministic symptom-indexed tree with lexical ranking, not RAPTOR.
+The tree is built from observable metric families and directions only.
+It does not use ground-truth labels and is not RAPTOR.
 """
 from __future__ import annotations
 
@@ -11,11 +10,15 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from knowledge_base import KBEntry, load_kb
+from anamoly_detection import metric_family
 
 _TOKEN_RE = re.compile(r"[a-z][a-z0-9_+-]*", re.I)
-_STOP = {"the", "and", "with", "from", "that", "this", "were", "was",
-         "into", "during", "after", "before", "around", "services",
-         "service", "baseline", "peak", "other", "anomalies"}
+_STOP = {
+    "the", "and", "with", "from", "that", "this", "were", "was",
+    "into", "during", "after", "before", "around", "services",
+    "service", "baseline", "peak", "other", "anomalies", "incident",
+    "candidate", "primary", "metric", "families", "detection", "severity",
+}
 
 
 def _tokens(text: str) -> list[str]:
@@ -23,15 +26,13 @@ def _tokens(text: str) -> list[str]:
 
 
 def _signal_key(summary: str) -> str:
-    """Extract an observable metric family and direction from the summary."""
-    first = summary.splitlines()[0] if summary else ""
-    metric_match = re.search(r"Primary anomaly:\s*([\w.-]+)", first, re.I)
-    direction_match = re.search(r"\b(rose|fell|increased|decreased)\b", first, re.I)
-    metric = metric_match.group(1).lower() if metric_match else "unspecified_metric"
-    direction = direction_match.group(1).lower() if direction_match else "unspecified_direction"
-    # Remove service identity from the metric name; retain its metric family.
-    metric = metric.rsplit("_", 1)[-1] if "_" in metric else metric
-    return f"{metric} | {direction}"
+    """Extract observable metric family and direction, not service identity."""
+    first = summary.splitlines()[1] if summary.startswith("INCIDENT CANDIDATE") and len(summary.splitlines()) > 1 else summary.splitlines()[0] if summary else ""
+    match = re.search(r"Primary anomaly:\s*([\w.-]+)", first, re.I)
+    direction = re.search(r"\b(rose|fell|increased|decreased)\b", first, re.I)
+    metric = metric_family(match.group(1)) if match else "unspecified"
+    trend = direction.group(1).lower() if direction else "unspecified"
+    return f"{metric}|{trend}"
 
 
 @dataclass
@@ -45,14 +46,24 @@ class TreeNode:
 
 
 def build_tree(entries: list[KBEntry]) -> TreeNode:
-    """Build root -> observable symptom group -> entries; never inspect labels."""
     root = TreeNode("root")
     groups: dict[str, list[KBEntry]] = {}
     for entry in entries:
-        groups.setdefault(_signal_key(entry.summary), []).append(entry)
+        # Each summary may contain multiple candidate incidents. Index it under
+        # each observed family/direction so retrieval can find a useful match.
+        keys = set()
+        for line in entry.summary.splitlines():
+            if "Primary anomaly:" in line:
+                keys.add(_signal_key(line))
+        if not keys:
+            keys.add(_signal_key(entry.summary))
+        for heading in sorted(keys):
+            groups.setdefault(heading, []).append(entry)
     for heading in sorted(groups):
-        root.children.append(TreeNode(heading, entries=sorted(
-            groups[heading], key=lambda e: e.entry_id)))
+        unique = {entry.entry_id: entry for entry in groups[heading]}
+        root.children.append(TreeNode(
+            heading, entries=sorted(unique.values(), key=lambda e: e.entry_id)
+        ))
     return root
 
 
@@ -62,17 +73,13 @@ def _lexical_score(query: str, document: str) -> float:
     if not q or not d:
         return 0.0
     overlap = sum(min(count, d[token]) for token, count in q.items())
-    # Bounded overlap score; deterministic and independent of labels.
     return overlap / max(1, sum(q.values()))
 
 
 def keyword_chooser(query: str, headings: list[str]) -> str:
     if not headings:
         raise ValueError("No child headings available")
-    q = set(_tokens(query))
-    def score(h: str) -> tuple[int, str]:
-        return (len(q.intersection(_tokens(h))), h)
-    return max(headings, key=score)
+    return max(headings, key=lambda h: (_lexical_score(query, h), h))
 
 
 def make_ollama_chooser(model: str = "llama3.2:3b"):
@@ -83,15 +90,13 @@ def make_ollama_chooser(model: str = "llama3.2:3b"):
             raise ValueError("No child headings available")
         prompt = (
             "Choose the symptom category best supported by the telemetry. "
-            "Do not infer a root-cause label. Return exactly one listed option.\n"
-            f"Telemetry summary:\n{query[:5000]}\n"
-            f"Options: {headings}\nOption:"
+            "Return exactly one listed option and do not infer root-cause labels.\n"
+            f"Telemetry summary:\n{query[:5000]}\nOptions: {headings}\nOption:"
         )
         answer = ollama.generate(model=model, prompt=prompt)["response"].strip()
         for heading in headings:
             if answer.casefold() == heading.casefold():
                 return heading
-        # Invalid LLM output must not silently select the first branch.
         return keyword_chooser(query, headings)
     return choose
 
@@ -109,6 +114,8 @@ class VectorlessRetriever:
         return self._choose_fn
 
     def build(self, entries: list[KBEntry]) -> "VectorlessRetriever":
+        if not entries:
+            raise ValueError("Cannot build a vectorless index from an empty knowledge base.")
         self.tree = build_tree(list(entries))
         return self
 
@@ -119,12 +126,15 @@ class VectorlessRetriever:
             raise ValueError("k must be positive")
         if not self.tree.children:
             return []
-        headings = [c.heading for c in self.tree.children]
+
+        headings = [child.heading for child in self.tree.children]
+        # Select a branch with observable symptom features, then score every
+        # entry indexed under that branch. The LLM chooser remains optional.
         chosen = self._chooser()(query_summary, headings)
-        node = next((c for c in self.tree.children if c.heading == chosen), None)
+        node = next((child for child in self.tree.children if child.heading == chosen), None)
         if node is None:
-            node = next(c for c in self.tree.children
-                        if c.heading == keyword_chooser(query_summary, headings))
+            node = next(child for child in self.tree.children
+                        if child.heading == keyword_chooser(query_summary, headings))
         self.last_path = [node.heading]
         ranked = sorted(
             ((entry, _lexical_score(query_summary, entry.summary)) for entry in node.entries),
@@ -137,7 +147,5 @@ if __name__ == "__main__":
     entries = load_kb("knowledge_base.json")
     retriever = VectorlessRetriever(model="llama3.2:3b").build(entries)
     if entries:
-        results = retriever.retrieve(entries[0].summary, k=5)
-        print("Path:", " -> ".join(retriever.last_path))
-        for entry, score in results:
+        for entry, score in retriever.retrieve(entries[0].summary, k=5):
             print(f"{score:.3f} {entry.entry_id}")

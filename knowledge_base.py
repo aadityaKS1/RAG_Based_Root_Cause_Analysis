@@ -7,7 +7,7 @@ from pathlib import Path
 
 from data_loader import Case
 from anamoly_detection import detect_anomalous_points, form_incidents
-from incident_summary import build_incident_summary
+from incident_summary import build_case_summary
 from data_split import case_key
 
 
@@ -22,10 +22,18 @@ class KBEntry:
 
 
 def _pick_representative(incidents):
-    """Choose the longest detected incident, without using injection metadata."""
+    """Return the strongest label-free incident for backward compatibility."""
     if not incidents:
         raise ValueError("Cannot select an incident from an empty list.")
-    return max(incidents, key=lambda inc: (inc.t_end - inc.t_start, -inc.t_start))
+    return max(
+        incidents,
+        key=lambda inc: (
+            inc.severity,
+            len(inc.affected_columns),
+            inc.t_end - inc.t_start,
+            -inc.t_start,
+        ),
+    )
 
 
 def build_knowledge_base(history_cases: list[Case], buffer_seconds: int = 60,
@@ -35,19 +43,19 @@ def build_knowledge_base(history_cases: list[Case], buffer_seconds: int = 60,
         try:
             df = case.load_metrics()
             incidents = form_incidents(detect_anomalous_points(df))
-            if not incidents:
+            summary = build_case_summary(
+                incidents, df, buffer_seconds=buffer_seconds, max_incidents=5,
+                logs_df=case.load_logs(), traces_df=case.load_traces(),
+            )
+            if not summary:
                 skipped += 1
                 continue
-            incident = _pick_representative(incidents)
-            summary = build_incident_summary(
-                incident, df, buffer_seconds=buffer_seconds,
-                logs_df=case.load_logs(), traces_df=case.load_traces())
-            if not summary.strip():
-                skipped += 1
-                continue
-            entries.append(KBEntry(case_key(case), summary,
-                                   case.root_cause_service, case.fault_type,
-                                   incident.t_start, incident.t_end))
+            starts = [inc.t_start for inc in incidents]
+            ends = [inc.t_end for inc in incidents]
+            entries.append(KBEntry(
+                case_key(case), summary, case.root_cause_service, case.fault_type,
+                min(starts), max(ends),
+            ))
         except Exception as exc:
             skipped += 1
             if verbose:
