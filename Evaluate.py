@@ -65,7 +65,16 @@ def run_evaluation(dataset_root: str, model: str = MODEL, k: int = 5,
     split_path = split_path or f"split_{tag}.json"
     if out_csv is None:
         prefix = "evaluation_smoke" if limit is not None else "evaluation_results"
-        out_csv = f"{prefix}_{tag}.csv"
+        base = f"{prefix}_{tag}"
+        out_csv = f"{base}.csv"
+        if os.path.exists(out_csv):
+            suffix = "_corrected" if limit is None else "_smoke_rerun"
+            candidate = f"{base}{suffix}.csv"
+            counter = 2
+            while os.path.exists(candidate):
+                candidate = f"{base}{suffix}_{counter}.csv"
+                counter += 1
+            out_csv = candidate
     cases = discover_cases(dataset_root)
     if not cases:
         raise RuntimeError(f"No cases found under {dataset_root!r}")
