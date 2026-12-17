@@ -15,7 +15,7 @@ from Diagnosis import DiagnosisEngine
 MODEL = "llama3.2:3b"
 WINDOW = 60
 THETA = 3.0
-MIN_COLUMNS = 3
+MIN_COLUMNS = 1
 GAP_SECONDS = 60
 
 
