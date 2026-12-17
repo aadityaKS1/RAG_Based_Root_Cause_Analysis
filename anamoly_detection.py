@@ -1,21 +1,13 @@
-"""
-Anomaly Detection module -- Section 3.2.1 of the proposal.
-
-Implements:
-  Eq 3-1: rolling mean / std over a window W
-  Eq 3-2: rolling z-score
-  Eq 3-3: anomaly flag when |z(t)| > theta
-  Eq 3-4: merge nearby flagged points into one incident, gap G
-  Eq 3-5: retrieval window = incident interval extended by buffer b
-
-This module only detects and localizes. It does not diagnose.
-"""
+"""Rolling-z-score anomaly detection and incident grouping."""
 from __future__ import annotations
-
-from dataclasses import dataclass, field
-
+from dataclasses import dataclass
 import numpy as np
 import pandas as pd
+
+DEFAULT_WINDOW = 60
+DEFAULT_THETA = 3.0
+DEFAULT_MIN_COLUMNS = 3
+DEFAULT_GAP_SECONDS = 60
 
 
 @dataclass
@@ -26,144 +18,101 @@ class Incident:
     affected_columns: list[str]
 
     def retrieval_window(self, buffer_seconds: int) -> tuple[int, int]:
-        """Eq 3-5: window = [t_start - b, t_end + b]."""
-        return (self.t_start - buffer_seconds, self.t_end + buffer_seconds)
+        if buffer_seconds < 0:
+            raise ValueError("buffer_seconds cannot be negative")
+        return self.t_start-buffer_seconds, self.t_end+buffer_seconds
 
 
-def rolling_zscore(series: pd.Series, window: int) -> pd.Series:
-    """Eq 3-1 and 3-2. Uses the trailing `window` samples, excluding
-    the current point, so the baseline isn't contaminated by the point
-    being scored."""
-    mu = series.shift(1).rolling(window=window, min_periods=max(3, window // 2)).mean()
-    sigma = series.shift(1).rolling(window=window, min_periods=max(3, window // 2)).std()
-    sigma_safe = sigma.replace(0, np.nan)
-    z = (series - mu) / sigma_safe
-    return z.fillna(0)
+def rolling_zscore(series: pd.Series, window: int = DEFAULT_WINDOW) -> pd.Series:
+    if window < 3:
+        raise ValueError("window must be at least 3")
+    values = pd.to_numeric(series, errors="coerce").replace([np.inf, -np.inf], np.nan)
+    prior = values.shift(1)
+    min_periods = max(3, window // 2)
+    mean = prior.rolling(window=window, min_periods=min_periods).mean()
+    std = prior.rolling(window=window, min_periods=min_periods).std()
+    delta = values - mean
+    z = delta / std.replace(0, np.nan)
+    # A constant historical baseline should flag a real change, not hide it.
+    z = z.mask((std == 0) & (delta != 0), np.sign(delta) * 50.0)
+    return z.replace([np.inf, -np.inf], np.nan).fillna(0.0)
 
 
-def detect_anomalous_points(
-    df: pd.DataFrame,
-    time_col: str = "time",
-    window: int = 60,
-    theta: float = 3.0,
-    exclude_cols: tuple[str, ...] = (),
-    min_columns: int = 3,
-) -> pd.DataFrame:
-    """
-    Eq 3-1 to 3-3. Runs rolling z-score over every metric column.
-
-    IMPORTANT: with ~50-70 metric columns per case, requiring only ONE
-    column to exceed theta triggers on noise almost every row (each
-    column has its own ~2-6% false positive rate in real telemetry,
-    which compounds across many columns: P(at least one fires) climbs
-    fast). `min_columns` requires several metrics to exceed theta AT
-    THE SAME TIMESTAMP before the row counts as anomalous, which is a
-    much better real-world corroboration rule than "any one column".
-
-    Returns a DataFrame indexed the same as df, with:
-      - one z-score column per metric (suffix "_z")
-      - "n_triggering": how many columns exceeded theta at that row
-      - "is_anomaly": bool, True if n_triggering >= min_columns
-      - "anomaly_columns": list of metric names that triggered
-    """
+def detect_anomalous_points(df: pd.DataFrame, time_col: str = "time",
+                            window: int = DEFAULT_WINDOW, theta: float = DEFAULT_THETA,
+                            exclude_cols: tuple[str, ...] = (),
+                            min_columns: int = DEFAULT_MIN_COLUMNS) -> pd.DataFrame:
+    if df.empty:
+        raise ValueError("Telemetry dataframe is empty")
+    if time_col not in df.columns:
+        raise ValueError(f"Missing time column {time_col!r}")
+    if window < 3 or theta <= 0 or min_columns < 1:
+        raise ValueError("Invalid detector parameters")
+    times = pd.to_numeric(df[time_col], errors="coerce")
+    if times.isna().any():
+        raise ValueError("Time column contains non-numeric or missing values")
     metric_cols = [c for c in df.columns if c != time_col and c not in exclude_cols]
-
-    # Build every z-score series first, then assemble the DataFrame in one
-    # shot (pd.concat) instead of inserting columns one at a time -- the
-    # per-column insert pattern fragments the DataFrame's internal block
-    # layout and gets quadratically slower as metric_cols grows (pandas
-    # warns about exactly this: "highly fragmented ... calling frame.insert
-    # many times").
-    z_series = {f"{col}_z": rolling_zscore(df[col], window=window) for col in metric_cols}
-    z_scores = pd.concat(
-        [df[[time_col]], pd.DataFrame(z_series, index=df.index)], axis=1
-    ).copy()  # de-fragment: consolidate into a single contiguous block
-
-    z_cols = [f"{c}_z" for c in metric_cols]
-    exceed = z_scores[z_cols].abs() > theta
-
-    z_scores["n_triggering"] = exceed.sum(axis=1)
-    z_scores["is_anomaly"] = z_scores["n_triggering"] >= min_columns
-    z_scores["anomaly_columns"] = exceed.apply(
-        lambda row: [metric_cols[i] for i, v in enumerate(row) if v], axis=1
-    )
-    return z_scores
+    if not metric_cols:
+        raise ValueError("No metric columns found")
+    z_data = {f"{c}_z": rolling_zscore(df[c], window) for c in metric_cols}
+    result = pd.concat([times.rename(time_col), pd.DataFrame(z_data, index=df.index)], axis=1)
+    z_cols = list(z_data)
+    exceed = result[z_cols].abs() > theta
+    result["n_triggering"] = exceed.sum(axis=1)
+    result["is_anomaly"] = result["n_triggering"] >= min_columns
+    result["anomaly_columns"] = exceed.apply(
+        lambda row: [metric_cols[i] for i, flag in enumerate(row) if flag], axis=1)
+    return result
 
 
-def form_incidents(
-    z_scores: pd.DataFrame,
-    time_col: str = "time",
-    gap_seconds: int = 60,
-) -> list[Incident]:
-    """
-    Eq 3-4. Merge flagged points closer than `gap_seconds` into a single
-    incident. affected_services is derived from the service prefix of
-    each triggering column (e.g. "frontend_cpu_z" -> "frontend").
-    """
-    flagged = z_scores[z_scores["is_anomaly"]].copy()
+def _service_from_column(column: str) -> str:
+    for suffix in ("_latency-90", "_latency", "_workload", "_error",
+                   "_cpu", "_mem", "_disk", "_load"):
+        if column.endswith(suffix):
+            return column[:-len(suffix)]
+    return column.rsplit("_", 1)[0] if "_" in column else column
+
+
+def _build_incident(start, end, columns):
+    return Incident(int(start), int(end),
+                    sorted({_service_from_column(c) for c in columns}),
+                    sorted(columns))
+
+
+def form_incidents(z_scores: pd.DataFrame, time_col: str = "time",
+                   gap_seconds: int = DEFAULT_GAP_SECONDS) -> list[Incident]:
+    if gap_seconds < 0:
+        raise ValueError("gap_seconds cannot be negative")
+    required = {time_col, "is_anomaly", "anomaly_columns"}
+    if not required.issubset(z_scores.columns):
+        raise ValueError(f"Missing required columns: {sorted(required-set(z_scores.columns))}")
+    flagged = z_scores[z_scores["is_anomaly"]].sort_values(time_col)
     if flagged.empty:
         return []
-
-    flagged = flagged.sort_values(time_col).reset_index(drop=True)
-    incidents: list[Incident] = []
-
-    cur_start = flagged.loc[0, time_col]
-    cur_end = flagged.loc[0, time_col]
-    cur_cols: set[str] = set(flagged.loc[0, "anomaly_columns"])
-
-    for i in range(1, len(flagged)):
-        t = flagged.loc[i, time_col]
-        if t - cur_end < gap_seconds:
-            cur_end = t
-            cur_cols.update(flagged.loc[i, "anomaly_columns"])
+    incidents = []
+    start = end = flagged.iloc[0][time_col]
+    columns = set(flagged.iloc[0]["anomaly_columns"])
+    for _, row in flagged.iloc[1:].iterrows():
+        timestamp = row[time_col]
+        if timestamp - end <= gap_seconds:
+            end = timestamp
+            columns.update(row["anomaly_columns"])
         else:
-            incidents.append(_build_incident(cur_start, cur_end, cur_cols))
-            cur_start = t
-            cur_end = t
-            cur_cols = set(flagged.loc[i, "anomaly_columns"])
-
-    incidents.append(_build_incident(cur_start, cur_end, cur_cols))
+            incidents.append(_build_incident(start, end, columns))
+            start = end = timestamp
+            columns = set(row["anomaly_columns"])
+    incidents.append(_build_incident(start, end, columns))
     return incidents
 
 
-def _build_incident(t_start: int, t_end: int, cols: set[str]) -> Incident:
-    services = sorted({_service_from_column(c) for c in cols})
-    return Incident(
-        t_start=int(t_start),
-        t_end=int(t_end),
-        affected_services=services,
-        affected_columns=sorted(cols),
-    )
-
-
-def _service_from_column(col: str) -> str:
-    """'frontend_cpu' -> 'frontend'. Strips the trailing metric suffix."""
-    known_suffixes = ("_cpu", "_mem", "_workload", "_error", "_latency")
-    for suf in known_suffixes:
-        if col.endswith(suf):
-            return col[: -len(suf)]
-    return col.rsplit("_", 1)[0]
-
-
-def evaluate_against_ground_truth(
-    incidents: list[Incident],
-    inject_time: int,
-    tolerance_seconds: int = 120,
-) -> dict:
-    """
-    Sanity-check: did we detect an incident near the real fault
-    injection time? Not a proposal metric, just a debugging aid while
-    the detector is being tuned.
-    """
+def evaluate_against_ground_truth(incidents, inject_time, tolerance_seconds=120):
+    if tolerance_seconds < 0:
+        raise ValueError("tolerance_seconds cannot be negative")
     if not incidents:
         return {"detected": False, "delay_seconds": None, "n_incidents": 0}
-
-    best = min(incidents, key=lambda inc: abs(inc.t_start - inject_time))
-    delay = best.t_start - inject_time
-    detected = abs(delay) <= tolerance_seconds or (best.t_start <= inject_time <= best.t_end)
-    return {
-        "detected": detected,
-        "delay_seconds": delay,
-        "n_incidents": len(incidents),
-        "matched_incident": best,
-    }
+    best = min(incidents, key=lambda item: abs(item.t_start-inject_time))
+    delay = best.t_start-inject_time
+    detected = (abs(delay) <= tolerance_seconds or
+                best.t_start <= inject_time <= best.t_end)
+    return {"detected": detected, "delay_seconds": delay,
+            "n_incidents": len(incidents), "matched_incident": best}
