@@ -54,12 +54,12 @@ def service_from_metric(column: str) -> str:
 def metric_family(column: str) -> str:
     """Map detailed metric names to a stable, label-free metric family."""
     name = str(column).lower()
+    if "_container-spec-cpu-" in name:
+        return "cpu_config"
     if "_container-cpu-" in name or name.endswith("_cpu"):
         return "cpu"
     if "_container-memory-" in name or "_container-spec-memory-" in name or name.endswith("_mem"):
         return "memory"
-    if "_container-spec-cpu-" in name:
-        return "cpu_config"
     if "_istio-latency-" in name or "_latency-" in name or name.endswith("_latency"):
         return "latency"
     if "_istio-request-" in name or "request-total" in name:
