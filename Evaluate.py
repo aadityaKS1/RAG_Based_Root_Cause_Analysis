@@ -63,7 +63,9 @@ def run_evaluation(dataset_root: str, model: str = MODEL, k: int = 5,
         raise ValueError("k must be at least 1")
     tag = dataset_tag(dataset_root)
     split_path = split_path or f"split_{tag}.json"
-    out_csv = out_csv or f"evaluation_results_{tag}.csv"
+    if out_csv is None:
+        prefix = "evaluation_smoke" if limit is not None else "evaluation_results"
+        out_csv = f"{prefix}_{tag}.csv"
     cases = discover_cases(dataset_root)
     if not cases:
         raise RuntimeError(f"No cases found under {dataset_root!r}")
