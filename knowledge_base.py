@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, asdict
-from typing import Optional
+
 
 from data_loader import Case
 from anamoly_detection import Incident, detect_anomalous_points, form_incidents
@@ -42,17 +42,16 @@ class KBEntry:
     t_end: int
 
 
-def _pick_representative(incidents: list[Incident],
-                         inject_time: Optional[int]) -> Incident:
-    """The incident that actually matches the injected fault: the one whose
-    window contains inject_time, else the one whose start is nearest to it.
-    Falls back to the longest incident if inject_time is unknown."""
-    if inject_time is None:
-        return max(incidents, key=lambda inc: inc.t_end - inc.t_start)
-    for inc in incidents:
-        if inc.t_start <= inject_time <= inc.t_end:
-            return inc
-    return min(incidents, key=lambda inc: abs(inc.t_start - inject_time))
+def _pick_representative(incidents: list[Incident]) -> Incident:
+    """
+    Select the longest detected incident.
+
+    This selection rule does not use injection time or ground-truth labels.
+    """
+    if not incidents:
+        raise ValueError("Cannot select an incident from an empty list.")
+
+    return max(incidents, key=lambda inc: inc.t_end - inc.t_start)
 
 
 def build_knowledge_base(
@@ -80,7 +79,7 @@ def build_knowledge_base(
             skipped += 1
             continue
 
-        inc = _pick_representative(incidents, case.inject_time)
+        inc = _pick_representative(incidents)
         logs_df = case.load_logs()      # None for RE1 cases -- summary just omits the section
         traces_df = case.load_traces()  # None for RE1 cases
         summary = build_incident_summary(

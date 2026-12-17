@@ -68,7 +68,7 @@ def build_query(case: Case, buffer_seconds: int = 60) -> str | None:
     incidents = form_incidents(detect_anomalous_points(df))
     if not incidents:
         return None
-    inc = _pick_representative(incidents, None)   # inject_time=None -> no peeking
+    inc = _pick_representative(incidents)   # inject_time=None -> no peeking
     logs_df = case.load_logs()      # None for RE1 cases -- summary just omits the section
     traces_df = case.load_traces()  # None for RE1 cases
     return build_incident_summary(
