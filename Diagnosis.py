@@ -25,23 +25,34 @@ class Diagnosis:
 def _build_prompt(query_summary: str, retrieved: list[tuple[KBEntry, float]]) -> str:
     evidence = []
     for i, (entry, score) in enumerate(retrieved, start=1):
-        # Never expose root_cause_service or fault_type from KB metadata.
         evidence.append(f"[E{i}] Similar historical telemetry:\n{entry.summary}")
     evidence_text = "\n\n".join(evidence) if evidence else "(No historical evidence retrieved.)"
     return (
         "You are diagnosing a microservice incident from telemetry. "
         "Ground your answer only in the current telemetry and the evidence below. "
         "Historical evidence contains no verified labels. Do not assume its "
-        "root cause; infer from symptoms. Do not invent service names.\n\n"
+        "root cause; infer from symptoms. Do not invent service names. "
+        "Return service names only, not objects or explanations.\n\n"
         f"CURRENT INCIDENT:\n{query_summary}\n\n"
         f"HISTORICAL TELEMETRY EVIDENCE:\n{evidence_text}\n\n"
-        "Return only valid JSON with keys ranked_services (array, most likely first), "
-        "fault_type (string or unknown), explanation (string), citations (array "
-        "containing only evidence tags such as E1). If evidence is insufficient, "
-        "return an empty ranked_services array.\n"
-        '{"ranked_services":[],"fault_type":"unknown","explanation":"",'
-        '"citations":[]}'
+        "Return only valid JSON with keys ranked_services (array of service-name strings, "
+        "most likely first), fault_type (string or unknown), explanation (string), "
+        "citations (array containing only evidence tags such as E1). If evidence is "
+        "insufficient, return an empty ranked_services array.\n"
+        '{"ranked_services":[],"fault_type":"unknown","explanation":"","citations":[]}'
     )
+
+
+def _service_name(value) -> str:
+    """Accept model service strings and common object-shaped JSON outputs."""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        for key in ("service", "service_name", "name", "root_cause_service"):
+            candidate = value.get(key)
+            if isinstance(candidate, str) and candidate.strip():
+                return candidate.strip()
+    return ""
 
 
 def _parse_diagnosis(text: str) -> Diagnosis:
@@ -55,31 +66,47 @@ def _parse_diagnosis(text: str) -> Diagnosis:
         return Diagnosis([], "unknown", "Model returned invalid JSON.", [], raw)
     if not isinstance(obj, dict):
         return Diagnosis([], "unknown", "Model JSON must be an object.", [], raw)
+
     services = obj.get("ranked_services", [])
-    if isinstance(services, str):
+    if isinstance(services, (str, dict)):
         services = [services]
     if not isinstance(services, list):
         services = []
     clean_services = []
-    for service in services:
-        name = str(service).strip()
-        if name and name.casefold() not in {x.casefold() for x in clean_services}:
+    seen = set()
+    for item in services:
+        name = _service_name(item)
+        if name and name.casefold() not in seen:
             clean_services.append(name)
+            seen.add(name.casefold())
+
     citations = obj.get("citations", [])
     if isinstance(citations, str):
         citations = [citations]
     if not isinstance(citations, list):
         citations = []
-    clean_citations = [str(c).strip() for c in citations
-                       if re.fullmatch(r"E\d+", str(c).strip())]
-    return Diagnosis(clean_services, str(obj.get("fault_type", "unknown")),
-                     str(obj.get("explanation", "")), clean_citations, raw)
+    clean_citations = [
+        str(c).strip() for c in citations
+        if re.fullmatch(r"E\d+", str(c).strip())
+    ]
+    fault_type = obj.get("fault_type", "unknown")
+    explanation = obj.get("explanation", "")
+    return Diagnosis(
+        clean_services,
+        str(fault_type) if fault_type is not None else "unknown",
+        str(explanation) if explanation is not None else "",
+        clean_citations,
+        raw,
+    )
 
 
 def make_ollama_llm(model: str = "llama3.2:3b"):
     import ollama
+
     def llm(prompt: str) -> str:
-        return ollama.generate(model=model, prompt=prompt)["response"]
+        response = ollama.generate(model=model, prompt=prompt)
+        return response["response"]
+
     return llm
 
 
