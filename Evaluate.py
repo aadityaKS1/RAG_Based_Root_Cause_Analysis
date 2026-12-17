@@ -116,9 +116,10 @@ def run_evaluation(dataset_root: str, model: str = MODEL, k: int = 5,
                 row[f"{cfg}_avg5"] = avg_at_k(ranked, case.root_cause_service, 5)
                 proxy = citation_agreement_proxy(diagnosis, retrieved)
                 row[f"{cfg}_citation_agreement_proxy"] = "" if proxy is None else proxy
+                valid_evidence_ids = {f"E{i+1}" for i in range(len(retrieved))}
+                cited_valid = set(diagnosis.citations) & valid_evidence_ids
                 row[f"{cfg}_citation_coverage"] = (
-                    len(set(c for c in diagnosis.citations if c.startswith("E")
-                             and c[1:].isdigit())) / len(retrieved) if retrieved else 0.0
+                    len(cited_valid) / len(retrieved) if retrieved else 0.0
                 )
             rows.append(row)
             print(f"[{n}/{len(test_cases)}] {row['case']}: "
@@ -164,7 +165,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Evaluate no-retrieval, vector, and vectorless diagnosis."
     )
-    parser.add_argument("dataset_root", nargs="+")
+    parser.add_argument("dataset_root", nargs="*", default=["data/RE1/RE1-OB"])
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--limit", type=int, help="Smoke-test limit; do not report as final.")
