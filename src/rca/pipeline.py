@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,6 +8,7 @@ from .data import discover_cases
 from .features import extract_features, enrich_with_logs_traces
 from .split import make_split
 from .retrieval import CaseRetriever
+from .structured_retrieval import StructuredCaseRetriever
 from .diagnosis import diagnose
 
 
@@ -25,6 +25,7 @@ def analyze_case(case, settings: Settings):
     )
 
     start = case.inject_time
+
     end = (
         start + settings.incident_seconds
         if start is not None
@@ -43,7 +44,9 @@ def analyze_case(case, settings: Settings):
         "summary": summary,
         "features": result.get("features", []),
         "service_scores": result.get("service_scores", []),
-        "unreliable_features": result.get("unreliable_features", []),
+        "unreliable_features": result.get(
+            "unreliable_features", []
+        ),
     }
 
 
@@ -53,8 +56,15 @@ def run(
     limit=None,
     use_ollama=False,
     output=None,
+    method="vector",
 ):
     settings = settings or Settings()
+
+    if method not in {"vector", "vectorless"}:
+        raise ValueError(
+            f"Unknown method: {method}. "
+            "Choose 'vector' or 'vectorless'."
+        )
 
     cases = discover_cases(dataset_root)
 
@@ -80,6 +90,7 @@ def run(
     if limit is not None:
         test = test[:limit]
 
+    print(f"Method: {method}")
     print(
         f"Discovered {len(cases)} cases; "
         f"history={len(history)}, test={len(test)}"
@@ -87,7 +98,6 @@ def run(
 
     # Build historical evidence using training cases only.
     history_entries = []
-
     history_failures = []
 
     for case in history:
@@ -98,6 +108,8 @@ def run(
                 history_entries.append({
                     "summary": result["summary"],
                     "service_scores": result["service_scores"],
+                    "features": result["features"],
+                    "case_id": str(case.folder),
                 })
 
         except Exception as exc:
@@ -114,7 +126,12 @@ def run(
             "Check metrics and injection timestamps."
         )
 
-    retriever = CaseRetriever().fit(history_entries)
+    # Select retrieval method.
+    if method == "vector":
+        retriever = CaseRetriever().fit(history_entries)
+
+    else:
+        retriever = StructuredCaseRetriever().fit(history_entries)
 
     # Candidate services come from training telemetry.
     history_services = {
@@ -124,17 +141,23 @@ def run(
     }
 
     rows = []
-
     test_failures = []
 
     for index, case in enumerate(test, 1):
         try:
             result = analyze_case(case, settings)
 
-            retrieved = retriever.retrieve(
-                result["summary"],
-                settings.retrieval_k,
-            )
+            # Retrieve historical cases using the selected method.
+            if method == "vector":
+                retrieved = retriever.retrieve(
+                    result["summary"],
+                    settings.retrieval_k,
+                )
+            else:
+                retrieved = retriever.retrieve(
+                    result["features"],
+                    settings.retrieval_k,
+                )
 
             candidates = sorted(
                 history_services
@@ -161,6 +184,7 @@ def run(
             predicted = ranked[0] if ranked else "unknown"
 
             row = {
+                "method": method,
                 "dataset": case.dataset,
                 "subset": case.subset,
                 "case": (
@@ -203,6 +227,7 @@ def run(
             })
 
             rows.append({
+                "method": method,
                 "dataset": case.dataset,
                 "subset": case.subset,
                 "case": (
@@ -238,7 +263,7 @@ def run(
 
     out = Path(
         output
-        or f"prototype4_{root.name.lower()}_results.csv"
+        or f"prototype4_{method}_{root.name.lower()}_results.csv"
     )
 
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -275,6 +300,7 @@ def run(
 
     print("\nEvaluation results")
     print("------------------")
+    print(f"Method: {method}")
     print(f"Total test cases: {total_test}")
     print(f"Successful: {successful}")
     print(f"Failed: {failed}")
@@ -282,7 +308,6 @@ def run(
     print(f"AC@1: {ac1:.3f}")
     print(f"AC@3: {ac3:.3f}")
     print(f"AC@5: {ac5:.3f}")
-
     print(f"\nResults saved to: {out.resolve()}")
 
     if test_failures:
