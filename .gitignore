@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.env
+*.pyc
+outputs/
+artifacts/
+data/
+
+# Research data and backup files
+*.zip
+prototype4_*_results.csv
+results/hybrid_rag_baseline_raw/
+
+# Jupyter temporary files
+.ipynb_checkpoints/

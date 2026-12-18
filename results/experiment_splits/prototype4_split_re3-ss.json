@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "test_fraction": 0.2,
+  "stratified": false,
+  "history": [
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f4\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f3\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f1\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f1\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f3\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f2\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f3\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f1\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f4\\4",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f1\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f1\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f1\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f3\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f1\\4",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f1\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f3\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f3\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f4\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f3\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f3\\4",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f4\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f1\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f3\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f3\\3"
+  ],
+  "test": [
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f4\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f2\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\orders_f1\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\front-end_f2\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f4\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-SS\\carts_f4\\2"
+  ]
+}

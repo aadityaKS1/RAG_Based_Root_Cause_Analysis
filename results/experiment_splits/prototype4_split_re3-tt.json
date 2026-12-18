@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "test_fraction": 0.2,
+  "stratified": false,
+  "history": [
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f3_1\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f4\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f4\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f1\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f2\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f1\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f2\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f4\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f3\\4",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f3\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f1\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f1\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f4\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f1\\4",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f3\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f4\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f2\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f3_1\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f2\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f2\\4",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f3\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f4\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f2\\2",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f2\\3"
+  ],
+  "test": [
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f3_1\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f1\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f3\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-route-service_f1\\3",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f3\\1",
+    "C:\\Users\\greeN\\Documents\\Prototype4\\Prototype4\\data\\RE3\\RE3-TT\\ts-auth-service_f3\\2"
+  ]
+}
