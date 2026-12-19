@@ -368,7 +368,47 @@ The comparison script computes each accuracy metric over successful rows. Execut
 - Review failed cases, unreliable metrics, timestamp assumptions, and dataset documentation before making causal claims.
 - Preserve the original CSV outputs and split JSON files when conducting follow-up experiments.
 
-## 12. Useful commands
+## 12. Running the TraceRoot dashboard
+
+The React dashboard uses the FastAPI service in `server.py`. Run both processes from the repository root in separate PowerShell terminals.
+
+### Backend
+
+```powershell
+conda activate greeN
+pip install -r requirements.txt
+uvicorn server:app --reload --host 127.0.0.1 --port 8000
+```
+
+Check the API at:
+
+- Health: `http://127.0.0.1:8000/api/health`
+- API documentation: `http://127.0.0.1:8000/docs`
+
+The API lists available datasets and only the saved held-out test cases. It supports `vector`, `vectorless`, and `llm_only` analysis. Vector RAG and Vectorless RAG build historical evidence from the training partition. LLM-only receives current telemetry and does not retrieve historical cases. Ground-truth labels are not included in the analysis response.
+
+### Frontend
+
+In a second terminal:
+
+```powershell
+cd dashboard
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+Keep Ollama running for LLM-only analysis. The default model is `llama3.2:3b`:
+
+```powershell
+ollama serve
+ollama list
+```
+
+The optional Ollama explanation for Vector RAG and Vectorless RAG explains the existing deterministic ranking; it does not change the ranking.
+
+## 13. Useful commands
 
 ```powershell
 # Run tests
