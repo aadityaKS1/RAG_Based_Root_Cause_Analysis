@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,7 +10,7 @@ from .features import extract_features, enrich_with_logs_traces
 from .split import make_split
 from .retrieval import CaseRetriever
 from .structured_retrieval import StructuredCaseRetriever
-from .diagnosis import diagnose
+from .diagnosis import diagnose, ollama_diagnosis
 
 
 def analyze_case(case, settings: Settings):
@@ -25,7 +26,6 @@ def analyze_case(case, settings: Settings):
     )
 
     start = case.inject_time
-
     end = (
         start + settings.incident_seconds
         if start is not None
@@ -60,10 +60,12 @@ def run(
 ):
     settings = settings or Settings()
 
-    if method not in {"vector", "vectorless"}:
+    valid_methods = {"vector", "vectorless", "llm_only"}
+
+    if method not in valid_methods:
         raise ValueError(
             f"Unknown method: {method}. "
-            "Choose 'vector' or 'vectorless'."
+            "Choose vector, vectorless, or llm_only."
         )
 
     cases = discover_cases(dataset_root)
@@ -88,6 +90,8 @@ def run(
     )
 
     if limit is not None:
+        if limit <= 0:
+            raise ValueError("limit must be greater than zero")
         test = test[:limit]
 
     print(f"Method: {method}")
@@ -96,49 +100,57 @@ def run(
         f"history={len(history)}, test={len(test)}"
     )
 
-    # Build historical evidence using training cases only.
+    # LLM-only must not process or retrieve historical cases.
     history_entries = []
     history_failures = []
+    history_services = set()
+    retriever = None
 
-    for case in history:
-        try:
-            result = analyze_case(case, settings)
+    if method != "llm_only":
 
-            if result["features"]:
-                history_entries.append({
-                    "summary": result["summary"],
-                    "service_scores": result["service_scores"],
-                    "features": result["features"],
-                    "case_id": str(case.folder),
+        # Build historical evidence using training cases only.
+        for case in history:
+            try:
+                result = analyze_case(case, settings)
+
+                if result["features"]:
+                    history_entries.append({
+                        "summary": result["summary"],
+                        "service_scores": result["service_scores"],
+                        "features": result["features"],
+                        "case_id": str(case.folder),
+                    })
+
+            except Exception as exc:
+                history_failures.append({
+                    "case": str(case.folder),
+                    "error": str(exc),
                 })
 
-        except Exception as exc:
-            history_failures.append({
-                "case": str(case.folder),
-                "error": str(exc),
-            })
+                print(f"[history skip] {case.folder}: {exc}")
 
-            print(f"[history skip] {case.folder}: {exc}")
+        if not history_entries:
+            raise RuntimeError(
+                "No usable history entries. "
+                "Check metrics and injection timestamps."
+            )
 
-    if not history_entries:
-        raise RuntimeError(
-            "No usable history entries. "
-            "Check metrics and injection timestamps."
-        )
+        # Select historical retrieval method.
+        if method == "vector":
+            retriever = CaseRetriever().fit(history_entries)
+        else:
+            retriever = StructuredCaseRetriever().fit(
+                history_entries
+            )
 
-    # Select retrieval method.
-    if method == "vector":
-        retriever = CaseRetriever().fit(history_entries)
+        history_services = {
+            service
+            for entry in history_entries
+            for service, _ in entry.get("service_scores", [])
+        }
 
     else:
-        retriever = StructuredCaseRetriever().fit(history_entries)
-
-    # Candidate services come from training telemetry.
-    history_services = {
-        service
-        for entry in history_entries
-        for service, _ in entry.get("service_scores", [])
-    }
+        print("LLM-only mode: historical retrieval disabled.")
 
     rows = []
     test_failures = []
@@ -147,39 +159,82 @@ def run(
         try:
             result = analyze_case(case, settings)
 
-            # Retrieve historical cases using the selected method.
-            if method == "vector":
-                retrieved = retriever.retrieve(
-                    result["summary"],
-                    settings.retrieval_k,
-                )
-            else:
-                retrieved = retriever.retrieve(
-                    result["features"],
-                    settings.retrieval_k,
-                )
+            if method == "llm_only":
 
-            candidates = sorted(
-                history_services
-                | {
+                # Candidate services come only from current telemetry.
+                candidates = sorted({
                     service
                     for service, _ in result.get(
                         "service_scores", []
                     )
-                }
-            )
+                })
 
-            diagnosis_result, ranked = diagnose(
-                result["summary"],
-                retrieved,
-                candidates,
-                use_ollama=use_ollama,
-                model=settings.ollama_model,
-                url=settings.ollama_url,
-                current_service_scores=result.get(
-                    "service_scores", []
-                ),
-            )
+                # No historical cases are retrieved or supplied.
+                retrieved = []
+
+                diagnosis_result = ollama_diagnosis(
+                    query=result["summary"],
+                    retrieved=[],
+                    candidates=candidates,
+                    model=settings.ollama_model,
+                    url=settings.ollama_url,
+                )
+
+                ranked = []
+
+                likely = diagnosis_result.get(
+                    "likely_service", "unknown"
+                )
+
+                if likely in candidates:
+                    ranked.append(likely)
+
+                alternatives = diagnosis_result.get(
+                    "alternatives", []
+                )
+
+                for service in alternatives:
+                    if (
+                        service in candidates
+                        and service not in ranked
+                    ):
+                        ranked.append(service)
+
+            else:
+
+                # Retrieve historical cases using the selected method.
+                if method == "vector":
+                    retrieved = retriever.retrieve(
+                        result["summary"],
+                        settings.retrieval_k,
+                    )
+                else:
+                    retrieved = retriever.retrieve(
+                        result["features"],
+                        settings.retrieval_k,
+                    )
+
+                candidates = sorted(
+                    history_services
+                    | {
+                        service
+                        for service, _ in result.get(
+                            "service_scores", []
+                        )
+                    }
+                )
+
+                diagnosis_result, ranked = diagnose(
+                    result["summary"],
+                    retrieved,
+                    candidates,
+                    use_ollama=use_ollama,
+                    model=settings.ollama_model,
+                    url=settings.ollama_url,
+                    current_service_scores=result.get(
+                        "service_scores", []
+                    ),
+                )
 
             predicted = ranked[0] if ranked else "unknown"
 
@@ -199,6 +254,9 @@ def run(
                 "ac_at_5": int(case.service in ranked[:5]),
                 "rationale": diagnosis_result.get(
                     "rationale", ""
+                ),
+                "confidence": diagnosis_result.get(
+                    "confidence", "low"
                 ),
                 "unreliable_metric_count": len(
                     result.get("unreliable_features", [])
@@ -241,6 +299,7 @@ def run(
                 "ac_at_3": 0,
                 "ac_at_5": 0,
                 "rationale": "",
+                "confidence": "low",
                 "unreliable_metric_count": 0,
                 "evaluation_status": "failed",
                 "error": error,
@@ -268,6 +327,25 @@ def run(
 
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    fieldnames = [
+        "method",
+        "dataset",
+        "subset",
+        "case",
+        "true_service",
+        "predicted_service",
+        "ranked_services",
+        "retrieved_cases",
+        "ac_at_1",
+        "ac_at_3",
+        "ac_at_5",
+        "rationale",
+        "confidence",
+        "unreliable_metric_count",
+        "evaluation_status",
+        "error",
+    ]
+
     with out.open(
         "w",
         newline="",
@@ -276,7 +354,7 @@ def run(
 
         writer = csv.DictWriter(
             fh,
-            fieldnames=list(rows[0].keys()),
+            fieldnames=fieldnames,
         )
 
         writer.writeheader()

@@ -1,3 +1,4 @@
+
 import argparse
 
 from rca.pipeline import run
@@ -6,12 +7,12 @@ from rca.config import Settings
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Prototype4 multi-dataset RCA pipeline"
+        description="Prototype4 multi-method RCA pipeline"
     )
 
     parser.add_argument(
         "dataset_root",
-        help="For example data/RE2/RE2-OB"
+        help="For example: data/RE2/RE2-OB"
     )
 
     parser.add_argument(
@@ -24,24 +25,26 @@ def main():
     parser.add_argument(
         "--ollama",
         action="store_true",
-        help="Add local Ollama explanation"
+        help="Add Ollama explanation to the RAG diagnosis"
     )
 
     parser.add_argument(
         "--model",
-        default="llama3.2:3b"
+        default="llama3.2:3b",
+        help="Ollama model name"
     )
 
     parser.add_argument(
         "--output",
-        default=None
+        default=None,
+        help="Output CSV path"
     )
 
     parser.add_argument(
         "--method",
-        choices=["vector", "vectorless"],
+        choices=["vector", "vectorless", "llm_only"],
         default="vector",
-        help="Historical retrieval method"
+        help="RCA method to evaluate"
     )
 
     args = parser.parse_args()
