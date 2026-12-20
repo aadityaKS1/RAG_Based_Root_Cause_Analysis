@@ -177,7 +177,7 @@ function App() {
 
             <section className="panel explanation-panel">
               <div className="panel-head"><div><div className="eyebrow">04 / EVIDENCE INTERPRETATION</div><h2>Diagnosis explanation</h2></div><div className="ai-mark"><Bot size={18}/></div></div>
-              <div className="confidence-row"><span className="confidence"><i/> {(diagnosis?.confidence || "low").toUpperCase()} CONFIDENCE</span><span className="muted">{result.method === "llm_only" ? "Independent LLM diagnosis" : explain ? "Ollama explanation" : "Deterministic ranking"}</span></div>
+              <div className="confidence-row"><span className="confidence"><i/> {String(diagnosis?.confidence ?? "low").toUpperCase()} CONFIDENCE</span><span className="muted">{result.method === "llm_only" ? "Independent LLM diagnosis" : explain ? "Ollama explanation" : "Deterministic ranking"}</span></div>
               <p className="reason-text">{diagnosis?.rationale || "No explanation returned."}</p>
               <div className="caution"><AlertTriangle size={16}/><p><b>Interpretation note</b><br/>A ranked service is a candidate, not proof of the underlying fault. Validate using logs, traces and deployment history.</p></div>
             </section>
