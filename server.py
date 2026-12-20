@@ -24,7 +24,7 @@ from rca.structured_retrieval import StructuredCaseRetriever
 DATA_ROOT = ROOT / "data"
 settings = Settings()
 
-app = FastAPI(title="TraceRoot API", version="1.0.0")
+app = FastAPI(title="Diagnova API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
