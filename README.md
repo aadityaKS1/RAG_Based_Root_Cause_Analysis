@@ -368,7 +368,7 @@ The comparison script computes each accuracy metric over successful rows. Execut
 - Review failed cases, unreliable metrics, timestamp assumptions, and dataset documentation before making causal claims.
 - Preserve the original CSV outputs and split JSON files when conducting follow-up experiments.
 
-## 12. Running the TraceRoot dashboard
+## 12. Running the Diagnova dashboard
 
 The React dashboard uses the FastAPI service in `server.py`. Run both processes from the repository root in separate PowerShell terminals.
 
