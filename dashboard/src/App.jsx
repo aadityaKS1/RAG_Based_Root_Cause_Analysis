@@ -193,7 +193,8 @@ function App() {
           </section>
         </>}
 
-        {!result && !loading && <section className="panel empty-state"><div className="empty-orbit"><div className="ai-mark"><Bot size={22}/></div><span/><i/></div><div className="eyebrow">AWAITING INVESTIGATION</div><h2>Ready to inspect an incident</h2><p>Select a held-out test case, choose a diagnosis method and start the RCA pipeline. Service signals and evidence will populate here.</p><div className="empty-steps"><span><b>01</b> Select case</span><span><b>02</b> Choose method</span><span><b>03</b> Run analysis</span></div></section><section className="panel loading-state"><span className="spinner large-spinner"/><div><div className="eyebrow">PIPELINE EXECUTION</div><h2>Analyzing incident telemetry</h2><p>Running {methods.find(m => m[0] === method)?.[1]} against {caseId}.</p></div></section>}
+        {!result && !loading && <section className="panel empty-state"><div className="empty-orbit"><div className="ai-mark"><Bot size={22}/></div><span/><i/></div><div className="eyebrow">AWAITING INVESTIGATION</div><h2>Ready to inspect an incident</h2><p>Select a held-out test case, choose a diagnosis method and start the RCA pipeline. Service signals and evidence will populate here.</p><div className="empty-steps"><span><b>01</b> Select case</span><span><b>02</b> Choose method</span><span><b>03</b> Run analysis</span></div></section>}
+        {loading && <section className="panel loading-state"><span className="spinner large-spinner"/><div><div className="eyebrow">PIPELINE EXECUTION</div><h2>Analyzing incident telemetry</h2><p>Running {methods.find(m => m[0] === method)?.[1]} against {caseId}.</p></div></section>}
         <footer><span>Diagnova <b>Prototype 5</b></span><span>Microservice RCA · Research prototype</span></footer>
       </div>
     </main>
