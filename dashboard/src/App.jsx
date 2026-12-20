@@ -102,7 +102,7 @@ function App() {
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <div className="brand"><div className="brand-mark"><Activity size={21}/></div><div><b>traceroot</b><small>RCA WORKSPACE</small></div></div>
+      <div className="brand"><div className="brand-mark"><Activity size={21}/></div><div><b>diagnova</b><small>DIAGNOSTIC INTELLIGENCE</small></div></div>
       <div className="nav-label">WORKSPACE</div>
       <button className="nav active"><Layers3 size={17}/> Investigations <span className="nav-count">{cases.length}</span></button>
       <button className="nav"><Activity size={17}/> Service health</button>
@@ -112,7 +112,7 @@ function App() {
       <button className="nav"><Server size={17}/> API & models</button>
       <div className="side-bottom">
         <div className="model-status"><span className="pulse"/><div><b>Ollama · {health?.ollama?.status || "checking"}</b><small>{health?.ollama?.models?.join(", ") || "llama3.2:3b"}</small></div></div>
-        <div className="user"><div className="avatar">AK</div><div><b>RCA Researcher</b><small>Prototype 5</small></div><ChevronDown size={15}/></div>
+        <div className="user"><div className="avatar">AK</div><div><b>Research workspace</b><small>Prototype 5</small></div><ChevronDown size={15}/></div>
       </div>
     </aside>
 
@@ -123,7 +123,7 @@ function App() {
       </div></header>
 
       <div className="content">
-        <div className="page-heading"><div><div className="eyebrow">OBSERVABILITY / ROOT CAUSE ANALYSIS</div><h1>Investigation workspace</h1><p>Run the original RCA pipeline against a held-out benchmark case.</p></div></div>
+        <div className="page-heading"><div><div className="eyebrow">DIAGNOSTIC INTELLIGENCE / MICROSERVICES</div><h1>Diagnova workspace</h1><p>Investigate benchmark incidents with three comparable root-cause diagnosis methods.</p></div></div>
 
         <div className="summary-strip">
           <div><span className="summary-icon"><Database size={17}/></span><div><small>TEST CASES</small><b>{cases.length} <em>{subset || "Loading subset"}</em></b></div></div>
@@ -181,7 +181,7 @@ function App() {
         </>}
 
         {!result && !loading && <section className="panel empty-state"><div className="ai-mark"><Bot size={22}/></div><h2>No analysis run yet</h2><p>Select a held-out test case and run one of the three RCA methods. Results will appear here.</p></section>}
-        <footer><span>TraceRoot <b>Prototype 5</b></span><span>Research interface · Original RCA pipeline</span></footer>
+        <footer><span>Diagnova <b>Prototype 5</b></span><span>Research platform · Evidence-led diagnosis</span></footer>
       </div>
     </main>
   </div>;
