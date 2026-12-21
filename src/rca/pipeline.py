@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import csv
+import json
 
 from .config import Settings
 from .data import discover_cases
@@ -48,6 +49,20 @@ def analyze_case(case, settings: Settings):
             "unreliable_features", []
         ),
     }
+
+
+def serialize_evidence(retrieved):
+    """Preserve retrieved historical evidence for later verification."""
+    evidence = []
+
+    for entry, score in retrieved:
+        evidence.append({
+            "summary": entry.get("summary", ""),
+            "similarity": float(score),
+            "case_id": str(entry.get("case_id", "")),
+        })
+
+    return json.dumps(evidence, ensure_ascii=False)
 
 
 def run(
@@ -159,6 +174,9 @@ def run(
         try:
             result = analyze_case(case, settings)
 
+            # Preserve the exact current telemetry summary.
+            telemetry_evidence = result["summary"]
+
             if method == "llm_only":
 
                 # Candidate services come only from current telemetry.
@@ -202,7 +220,7 @@ def run(
 
             else:
 
-                # Retrieve historical cases using the selected method.
+                # Retrieve historical cases using selected method.
                 if method == "vector":
                     retrieved = retriever.retrieve(
                         result["summary"],
@@ -249,18 +267,30 @@ def run(
                 "predicted_service": predicted,
                 "ranked_services": " | ".join(ranked),
                 "retrieved_cases": len(retrieved),
+
                 "ac_at_1": int(case.service in ranked[:1]),
                 "ac_at_3": int(case.service in ranked[:3]),
                 "ac_at_5": int(case.service in ranked[:5]),
+
+                # Generated explanation.
                 "rationale": diagnosis_result.get(
                     "rationale", ""
                 ),
+
+                # Evidence used for explanation verification.
+                "telemetry_evidence": telemetry_evidence,
+                "historical_evidence": serialize_evidence(
+                    retrieved
+                ),
+
                 "confidence": diagnosis_result.get(
                     "confidence", "low"
                 ),
+
                 "unreliable_metric_count": len(
                     result.get("unreliable_features", [])
                 ),
+
                 "evaluation_status": "success",
                 "error": "",
             }
@@ -299,6 +329,8 @@ def run(
                 "ac_at_3": 0,
                 "ac_at_5": 0,
                 "rationale": "",
+                "telemetry_evidence": "",
+                "historical_evidence": "[]",
                 "confidence": "low",
                 "unreliable_metric_count": 0,
                 "evaluation_status": "failed",
@@ -340,6 +372,8 @@ def run(
         "ac_at_3",
         "ac_at_5",
         "rationale",
+        "telemetry_evidence",
+        "historical_evidence",
         "confidence",
         "unreliable_metric_count",
         "evaluation_status",

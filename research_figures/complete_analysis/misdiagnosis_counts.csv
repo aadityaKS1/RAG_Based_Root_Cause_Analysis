@@ -1,0 +1,12 @@
+true_service,predicted_service,Count
+adservice,redis,1
+checkoutservice,emailservice,1
+checkoutservice,recommendationservice,1
+checkoutservice,redis,1
+currencyservice,redis,1
+emailservice,cartservice,1
+emailservice,redis,1
+productcatalogservice,redis,1
+ts-auth-service,ts-config-mongo,1
+ts-train-service,ts-consign-price-service,1
+user,queue-master,1

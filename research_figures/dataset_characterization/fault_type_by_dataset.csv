@@ -1,0 +1,10 @@
+dataset,inferred_fault_type,Number of cases
+RE1,cpu,1
+RE1,disk,2
+RE1,loss,2
+RE2,cpu,2
+RE2,delay,2
+RE2,socket,1
+RE3,f1,2
+RE3,f3,1
+RE3,f5,2
