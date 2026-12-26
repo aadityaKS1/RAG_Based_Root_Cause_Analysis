@@ -1,8 +1,8 @@
 
 import argparse
 
-from rca.pipeline import run
-from rca.config import Settings
+from src.rca.pipeline import run
+from src.rca.config import Settings
 
 
 def main():

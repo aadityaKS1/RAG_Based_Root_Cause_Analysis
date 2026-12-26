@@ -13,13 +13,13 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from rca.config import Settings
-from rca.data import discover_cases
-from rca.diagnosis import diagnose, ollama_diagnosis
-from rca.pipeline import analyze_case
-from rca.retrieval import CaseRetriever
-from rca.split import make_split
-from rca.structured_retrieval import StructuredCaseRetriever
+from src.rca.config import Settings
+from src.rca.data import discover_cases
+from src.rca.diagnosis import diagnose, ollama_diagnosis
+from src.rca.pipeline import analyze_case
+from src.rca.retrieval import CaseRetriever
+from src.rca.split import make_split
+from src.rca.structured_retrieval import StructuredCaseRetriever
 
 DATA_ROOT = ROOT / "data"
 settings = Settings()
